@@ -1,0 +1,95 @@
+# 团队等级与成员等级上限
+menu-version: 7
+resource-version: 9
+title: '团队等级'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<gradient:#69F0AE:#40C4FF>◆ 一起成长</gradient>'
+      - '<gray>团队等级：</gray><aqua><team_level>/10</aqua>'
+      - '<gray>成长值：</gray><white><team_experience>/<team_required></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<team_progress_bar> <gray><team_progress_percent>%</gray>'
+      - ''
+      - '<gradient:#FF8A80:#FFD180>◆ 当前福利</gradient>'
+      - '<gray>等级上限：</gray><yellow><member_level_cap> 级</yellow>'
+      - '<gray>额外生命：</gray><red>+<health_bonus></red>'
+    custom-model-data: 0
+    action: NONE
+  level:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>当前等级</bold></gradient>'
+    lore:
+      - '<gradient:#69F0AE:#40C4FF>◆ 距离下一步</gradient>'
+      - '<gray>等级：</gray><aqua><team_level>/10</aqua>'
+      - '<gray>成长：</gray><white><team_experience>/<team_required></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<team_progress_bar> <gray><team_progress_percent>%</gray>'
+      - ''
+      - '<gray>还需成长：</gray><yellow><team_remaining_experience></yellow>'
+    custom-model-data: 0
+    action: NONE
+  member-cap:
+    slot: 22
+    material: ARMOR_STAND
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>成员等级上限</bold></gradient>'
+    lore:
+      - '<gradient:#80DEEA:#B388FF>◆ 个人成长空间</gradient>'
+      - '<gray>当前上限：</gray><aqua><member_level_cap>/100</aqua>'
+      - ''
+      - '<gray>团队每升 1 级</gray>'
+      - '<gray>成员等级上限增加 10 级</gray>'
+      - '<gray>10 级团队可成长至 100 级</gray>'
+    custom-model-data: 0
+    action: NONE
+  health:
+    slot: 24
+    material: GOLDEN_APPLE
+    isEnchant: false
+    name: '<gradient:#FF8A80:#FFD180><bold>生命加成</bold></gradient>'
+    lore:
+      - '<gradient:#FF8A80:#FFD180>◆ 同伴的祝福</gradient>'
+      - '<gray>当前加成：</gray><red>+<health_bonus> 生命</red>'
+      - '<gray>最高加成：</gray><gold>+20 生命</gold>'
+      - ''
+      - '<gray>团队每升 1 级，增加 2 点生命</gray>'
+      - '<gray>离开团队后不再享有加成</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回团队详情</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队详情</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

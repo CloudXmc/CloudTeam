@@ -1,0 +1,1 @@
+RuntimeFixture只用于本机隔离开发，禁止放正式服。脚本依赖JDK、Maven生成的target/runtime-classpath.txt及验证工作区；运行前应构建当前源码。不会将测试源码或三方依赖打入业务Jar。

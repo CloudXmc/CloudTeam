@@ -1,0 +1,28 @@
+# 仅用于精确识别 0.12.13 内置任务侧栏；不是玩家配置。
+# 简约浅青/淡紫配色，默认 9 行；lines 为显示顺序，最多 15 行，允许重复空行。
+# 可用行：rule/task/profession/target/spacer-progress/progress/bar/spacer-time/remaining/started/deadline/quit-rule。
+# target（完整目标）、started（开始时刻）默认不显示，需要时可加入 lines；菜单仍展示完整目标。
+lines: [task, profession, spacer-progress, progress, bar, spacer-time, remaining, deadline, quit-rule]
+title: '<gradient:#9AD9EA:#B7AFE9><bold>团队任务</bold></gradient>'
+rule: '<dark_gray> ──────────────── </dark_gray>'
+task: ' <white>{task}</white>'
+# {profession} 职业；{tier} 档位；{unit} 行为计数单位。
+profession: ' <#9AD9EA>{profession}</#9AD9EA> <dark_gray>·</dark_gray> <#B7AFE9>{tier}</#B7AFE9>'
+target: ' <gray>{target}</gray>'
+# 两个独立空行使用不同的行 ID，不会合并或出现右侧红色分数。
+spacer-progress: ''
+progress: ' <gray>进度</gray> <white>{progress}</white><dark_gray> / </dark_gray><white>{goal}{unit}</white>'
+bar: ' {bar} <#9AD9EA>{percent}%</#9AD9EA>'
+spacer-time: ''
+remaining: ' <gray>剩余</gray> {remaining}'
+started: ' <dark_gray>开始 {started}</dark_gray>'
+deadline: ' <gray>截止</gray> <#B7AFE9>{deadline}</#B7AFE9>'
+quit-rule: ' <dark_gray>离线即放弃</dark_gray>'
+# 12 格进度条单格样式；支持 MiniMessage，不要加入占位符。
+bar-filled: '<#9AD9EA>▰</#9AD9EA>'
+bar-empty: '<#454B58>▱</#454B58>'
+# 剩余时间：正常、剩余五分钟以内、剩余一分钟以内，{time} 为分:秒。
+time-normal: '<#9AD9EA>{time}</#9AD9EA>'
+time-warning: '<#E6C58A>{time}</#E6C58A>'
+time-urgent: '<#E899A4>{time}</#E899A4>'
+legacy-profession: '通用任务'
