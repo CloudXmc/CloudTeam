@@ -1,0 +1,90 @@
+# 队标设置：选择主手物品 → 预览 → 确认；空手使用自己的头颅
+menu-version: 9
+resource-version: 8
+title: '队标设置'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  current:
+    slot: 4
+    material: MAP
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>队标实物预览</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队外观 · 当前图标</dark_gray>'
+      - '<gray>队标名称</gray> <white><logo_name></white>'
+      - '<gray>当前来源</gray> <white><logo_current_source></white>'
+      - '<gray>最近更新</gray> <white><logo_updated_at></white>'
+      - '<gray>队标只会在菜单中显示，不会发给玩家</gray>'
+    custom-model-data: 0
+    action: NONE
+  held-item:
+    slot: 20
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>使用手持物品</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队标来源 · 手持物品</dark_gray>'
+      - '<gray>将主手物品保存为团队队标</gray>'
+      - '<gray>主手为空时使用玩家自己的头颅</gray>'
+      - '<gray>支持原版物品与 CraftEngine 自定义模型</gray>'
+      - '<gray>保存时会固定为 1 个，并保留完整外观</gray>'
+      - '<gray>状态</gray> <white><logo_selection_status></white>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击预览手持物品</gradient>'
+    custom-model-data: 0
+    action: PREVIEW_HELD_LOGO
+  selection:
+    slot: 22
+    material: WRITTEN_BOOK
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>队标预览状态</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 当前选择 · 保存前预览</dark_gray>'
+      - '<gray>当前队标</gray> <white><logo_name></white>'
+      - '<gray>本次预览</gray> <white><logo_preview_name></white>'
+      - '<gray>选择状态</gray> <white><logo_selection_status></white>'
+      - '<gray><logo_pending_hint></gray>'
+    custom-model-data: 0
+    action: NONE
+  confirm:
+    slot: 24
+    material: LIME_CONCRETE
+    isEnchant: false
+    name: '<green><bold>确认更换</bold></green>'
+    lore:
+      - '<dark_gray>◆ 队标确认</dark_gray>'
+      - '<gray>当前预览</gray> <white><logo_preview_name></white>'
+      - '<gray>操作结果</gray> <green>立即应用到全部团队菜单</green>'
+      - ''
+      - '<green>➥ 点击保存队标</green>'
+    custom-model-data: 0
+    action: CONFIRM_LOGO
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回团队管理</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回上一级菜单并放弃未保存预览</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

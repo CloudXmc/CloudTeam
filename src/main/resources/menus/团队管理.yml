@@ -1,0 +1,181 @@
+# 团队管理：仅队长可进入，十个管理功能在中间两排按 5 × 2 对齐
+menu-version: 7
+resource-version: 6
+title: '团队管理'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: LECTERN
+    isEnchant: false
+    name: '<gradient:#FF8A80:#FFD180><bold><team_name> · 队长管理</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队长专属 · 10 项管理功能</dark_gray>'
+      - '<gray>当前队长</gray> <white><leader_name></white>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>待处理申请</gray> <white><application_count></white>'
+      - '<gray>普通成员只能查看团队公开信息</gray>'
+      - '<gray>查看团队记录与当前管理状态</gray>'
+    custom-model-data: 0
+    action: NONE
+  applications:
+    slot: 20
+    material: REDSTONE_TORCH
+    isEnchant: false
+    name: '<gradient:#FF8A80:#FFD180><bold>入队申请</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 申请审批</dark_gray>'
+      - '<gray>待处理申请</gray> <yellow><application_count></yellow>'
+      - '<gray>同意或拒绝玩家提交的申请</gray>'
+      - ''
+      - '<gradient:#FF8A80:#FFD180>➥ 点击查看入队申请</gradient>'
+    custom-model-data: 0
+    action: OPEN_APPLICATIONS
+  members:
+    slot: 21
+    material: CHEST
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>成员管理</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 成员名册</dark_gray>'
+      - '<gray>查看身份、在线状态与成员等级</gray>'
+      - '<gray>队长可以转让队长或移出成员</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击管理团队成员</gradient>'
+    custom-model-data: 0
+    action: OPEN_MEMBERS
+  invite:
+    slot: 22
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>邀请成员</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 邀请玩家</dark_gray>'
+      - '<gray>邀请在线玩家加入团队</gray>'
+      - '<gray>邀请会在 60 秒后自动失效</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击邀请在线玩家</gradient>'
+    custom-model-data: 0
+    action: OPEN_INVITE_PLAYER
+  notice:
+    slot: 23
+    material: PAINTING
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>团队公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 今日公告</dark_gray>'
+      - '<gray>当前公告</gray>'
+      - '<white><team_notice></white>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看或修改公告</gradient>'
+    custom-model-data: 0
+    action: OPEN_NOTICE
+  logs:
+    slot: 24
+    material: WRITTEN_BOOK
+    isEnchant: false
+    name: '<gradient:#D9C7FF:#9D7BFF><bold>团队日志</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 操作审计</dark_gray>'
+      - '<gray>查看加入、退出、踢出与改名记录</gray>'
+      - '<gray>记录仅供查看，不可删除</gray>'
+      - ''
+      - '<gradient:#D9C7FF:#9D7BFF>➥ 点击查看团队日志</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_LOGS
+  settings:
+    slot: 29
+    material: COMPARATOR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>基础设置</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 队伍设置</dark_gray>'
+      - '<gray>修改队名、描述、加入方式与友伤</gray>'
+      - '<gray>控制团队成员聊天频道</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击打开基础设置</gradient>'
+    custom-model-data: 0
+    action: OPEN_SETTINGS
+  logo:
+    slot: 30
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>队标设置</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 团队外观</dark_gray>'
+      - '<gray>选择主手物品，空手则使用自己的头颅</gray>'
+      - '<gray>完整保留 CraftEngine 自定义模型</gray>'
+      - ''
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击设置团队队标</gradient>'
+    custom-model-data: 0
+    action: OPEN_LOGO
+  team-tier:
+    slot: 31
+    material: GOLDEN_HELMET
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>团队档位</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队规模 · 成员上限</dark_gray>'
+      - '<gray>当前档位</gray> <yellow><member_limit> 人</yellow>'
+      - '<gray>队长可付费升级至 4 人或 5 人</gray>'
+      - '<gray>只允许升级，不支持降级</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击查看档位升级</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_TIER
+  recruiting:
+    slot: 32
+    material: BELL
+    isEnchant: false
+    name: '<gradient:#69F0AE:#FFD180><bold>招募开关</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队招募 · 列表排序</dark_gray>'
+      - '<gray>当前状态</gray> <white><recruiting_state></white>'
+      - '<gray>停止招募后会排到团队列表后方</gray>'
+      - '<gray>停止期间无法接受新申请或邀请</gray>'
+      - ''
+      - '<gradient:#69F0AE:#FFD180>➥ 点击切换招募状态</gradient>'
+    custom-model-data: 0
+    action: TOGGLE_RECRUITING
+  disband:
+    slot: 33
+    material: TNT
+    isEnchant: false
+    name: '<gradient:#FF5252:#B71C1C><bold>解散团队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 危险操作 · 永久解散</dark_gray>'
+      - '<gray>所有成员都会离开当前团队</gray>'
+      - '<red>所有成员的个人等级与职业等级都会清空</red>'
+      - ''
+      - '<red>➥ 点击进入解散确认</red>'
+    custom-model-data: 0
+    action: REQUEST_DISBAND
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回我的团队</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

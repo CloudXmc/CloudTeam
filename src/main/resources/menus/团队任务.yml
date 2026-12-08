@@ -1,0 +1,94 @@
+# 团队任务：只展示任务，签到功能统一从团队主页进入
+menu-version: 7
+resource-version: 7
+title: '团队任务'
+size: 45
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: TARGET
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>今日团队任务</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 每次只能接受一个任务</dark_gray>'
+      - '<gray>当前任务</gray> <white><task_active_name></white>'
+      - '<gray>任务状态</gray> <white><task_active_status></white>'
+      - '<gray>当前进度</gray> <aqua><task_active_progress></aqua>'
+      - '<gray>剩余时间</gray> <yellow><task_active_remaining></yellow>'
+      - '<gray>截止时间</gray> <white><task_active_deadline></white>'
+      - ''
+      - '<gray>退出游戏视为中途放弃，任务进度不保留</gray>'
+      - ''
+      - '<red>➥ 点击确认放弃当前任务</red>'
+    custom-model-data: 0
+    action: REQUEST_ABANDON_TASK
+  task-chat:
+    slot: 20
+    material: BELL
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>团队协作</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队任务 · 团队聊天</dark_gray>'
+      - '<gray>目标</gray> <white>发送 20 条团队消息</white>'
+      - '<gray>限时</gray> <yellow>120 分钟</yellow>'
+      - '<gray>退出游戏后任务立即结束</gray>'
+      - ''
+      - '<green>➥ 点击接受任务</green>'
+    custom-model-data: 0
+    action: 'ACCEPT_TEAM_TASK:CHAT'
+  task-profession:
+    slot: 22
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业锻炼</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队任务 · 职业成长</dark_gray>'
+      - '<gray>目标</gray> <white>获得 100 点职业经验</white>'
+      - '<gray>限时</gray> <yellow>120 分钟</yellow>'
+      - '<gray>所有职业有效行为均会累计</gray>'
+      - ''
+      - '<green>➥ 点击接受任务</green>'
+    custom-model-data: 0
+    action: 'ACCEPT_TEAM_TASK:PROFESSION'
+  task-online:
+    slot: 24
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>在线陪伴</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队任务 · 在线时间</dark_gray>'
+      - '<gray>目标</gray> <white>在线累计 10 分钟</white>'
+      - '<gray>限时</gray> <yellow>60 分钟</yellow>'
+      - '<gray>仅统计当前子服的在线时间</gray>'
+      - ''
+      - '<green>➥ 点击接受任务</green>'
+    custom-model-data: 0
+    action: 'ACCEPT_TEAM_TASK:ONLINE'
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回我的团队</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队主页</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
