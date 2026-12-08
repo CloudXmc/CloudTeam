@@ -1,0 +1,149 @@
+# CloudTeam 0.5.0
+
+CloudTeam（云朵小队）是面向养老生存服的 3-5 人小型团队插件，基准目标为
+Bukkit 标准 API、Paper/Folia 1.21.11 和 Java 21。
+
+开发者：xWtree  
+项目组织：https://github.com/CloudXmc
+
+## 当前已实现
+
+- Folia 调度封装：业务代码不直接调用传统 BukkitScheduler。
+- 23 个独立 YAML 菜单，支持重载、MiniMessage、边框、槽位、Lore 和点击动作。
+- SQLite 默认存储与自动建表。
+- MySQL 配置预留：切换到 `storage.type: mysql` 时自动下载 MariaDB JDBC 单 Jar。
+- Vault 经济接入；XConomy 通过 Vault 提供经济服务。
+- LuckPerms 主组读取，VIP / SVIP 签到倍率。
+- 主职业选择与保存。
+- 3 / 4 / 5 人团队档位创建。
+- 队名可见长度 6、颜色代码不计入长度、违规词检查、危险字符拦截。
+- 创建团队时的唯一索引保护、玩家创建锁、支付日志和失败退款。
+- 每日团队签到，只增加团队等级成长值。
+- 团队等级、成长值和成员等级上限计算。
+- 团队等级额外生命上限应用与退出清理。
+- 聊天输入队名强制拦截，不会广播到公共聊天栏。
+- 动态团队列表、成员列表、邀请、申请和团队日志。
+- 邀请、申请、同意、拒绝、职位调整、转让队长、踢出、退出与解散。
+- 公告、描述、队名和队标持久化。
+- 友伤、加入方式和团队聊天设置实际生效。
+- `/cloudteam chat` 个人公共/团队频道切换。
+- 同队成员友伤根据团队设置自动拦截。
+- 十个职业独立等级、经验和每日经验上限。
+- 建造、钓鱼、采矿、农耕、狩猎、烹饪、锻造、附魔、村民交易与群系探索成长。
+- 切换主职业后保留各职业独立进度。
+- 玩家放置的方块不会为采矿或农耕重复提供经验。
+- PlaceholderAPI 团队、职业、等级、人数与权限组变量。
+- 原版 `TextDisplay` 团队实时榜，可配置位置、视距与刷新间隔。
+- `/cloudteam menu [玩家]` 管理员代开菜单。
+- Tab 补全、热重载、SQLite/队名规则逻辑验证。
+
+## 命令
+
+```text
+/cloudteam
+/cloudteam menu [玩家]
+/cloudteam create <3|4|5> <队名>
+/cloudteam profession <职业ID>
+/cloudteam checkin
+/cloudteam chat
+/cloudteam invite <在线玩家>
+/cloudteam apply <团队名> [留言]
+/cloudteam accept|decline <团队名>
+/cloudteam approve|reject <玩家>
+/cloudteam role <成员> <deputy|member>
+/cloudteam transfer|kick <成员>
+/cloudteam leave
+/cloudteam disband confirm
+/cloudteam notice|description <文本>
+/cloudteam holo set|remove|refresh
+/cloudteam reload
+```
+
+## 前置与软依赖
+
+- 必需：Paper 或 Folia 1.21.11。
+- 创建付费团队：Vault 与一个已注册到 Vault 的经济插件。
+- 权限加成：LuckPerms；未安装时使用默认组。
+- 可选：PlaceholderAPI、CraftEngine、KaleidoscopeCookeryPlugin。
+- SQLite 驱动由 Paper 在首次启动时自动下载。
+- MySQL 驱动仅在启用 MySQL 后延迟下载。
+
+## PlaceholderAPI
+
+```text
+%cloudteam_team_name%
+%cloudteam_team_name_plain%
+%cloudteam_team_name_bracketed%
+%cloudteam_leader_name%
+%cloudteam_member_count%
+%cloudteam_member_limit%
+%cloudteam_team_level%
+%cloudteam_team_required%
+%cloudteam_member_level%
+%cloudteam_member_level_cap%
+%cloudteam_health_bonus%
+%cloudteam_profession%
+%cloudteam_profession_name%
+%cloudteam_profession_level%
+%cloudteam_profession_experience%
+%cloudteam_lp_group%
+%cloudteam_checkin_status%
+```
+
+默认团队名变量不带方括号，只有 `team_name_bracketed` 会使用配置中的括号。
+
+## 数据库
+
+默认生成：
+
+```text
+plugins/CloudTeam/cloudteam.db
+```
+
+当前核心表：
+
+```text
+cloudteam_teams
+cloudteam_members
+cloudteam_player_profiles
+cloudteam_checkins
+cloudteam_creation_payments
+cloudteam_invitations
+cloudteam_applications
+cloudteam_logs
+```
+
+## 已开放但尚待继续实现
+
+以下功能仍在后续迭代中：
+
+- 职业等级奖励的实际物品/称号发放。
+- 成员个人等级升级。
+- 森罗物语厨房专用出餐事件和 CraftEngine 专用物品事件联动。
+- MySQL 跨服实时事件同步和群组服消息同步。
+
+## 构建
+
+在 Windows PowerShell 运行：
+
+```powershell
+.\build.ps1
+```
+
+成品：
+
+```text
+target/CloudTeam-0.5.0.jar
+```
+
+## 验证
+
+本轮已完成：
+
+- Maven Java 21 编译通过。
+- Folia 1.21.11 实际启动并启用插件。
+- 23/23 菜单加载成功。
+- SQLite 自动建表成功。
+- 队名长度、颜色、违规词和注入字符逻辑测试通过。
+- SQLite 核心表结构测试通过。
+- 邀请、申请、职位、转让、踢出、退出和解散的临时 SQLite 生命周期测试通过。
