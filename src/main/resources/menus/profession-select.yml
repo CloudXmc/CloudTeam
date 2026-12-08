@@ -1,0 +1,210 @@
+# 创建或加入小队前的职业选择菜单
+menu-version: 1
+title: '<gradient:#8DEBFF:#B9A7FF><bold>选择职业</bold></gradient>'
+size: 54
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>选择你的主职业</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 小队前置 · 生存方向</dark_gray>'
+      - '<gray>每名玩家拥有一个当前主职业</gray>'
+      - '<gray>职业最高 10 级，通过对应玩法成长</gray>'
+      - '<red>退出或被移出团队会清空职业等级</red>'
+      - '<gray>选择后会继续完成创建或加入操作</gray>'
+    custom-model-data: 0
+    action: NONE
+  architect:
+    slot: 20
+    material: BRICKS
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>建筑师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 建造专精</dark_gray>'
+      - '<gray>通过放置方块积累职业经验</gray>'
+      - '<gray>适合热爱建筑与营地建设的玩家</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>放置方块</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击选择建筑师</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: ARCHITECT
+  fisher:
+    slot: 21
+    material: FISHING_ROD
+    isEnchant: false
+    name: '<gradient:#80DEEA:#40C4FF><bold>钓鱼佬</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 垂钓专精</dark_gray>'
+      - '<gray>成功钓到鱼类或宝藏时获得经验</gray>'
+      - '<gray>空杆和取消钓鱼不会计入成长</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>成功钓获</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#80DEEA:#40C4FF>➥ 点击选择钓鱼佬</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: FISHER
+  miner:
+    slot: 22
+    material: IRON_PICKAXE
+    isEnchant: false
+    name: '<gradient:#B0BEC5:#78909C><bold>采矿家</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 矿业专精</dark_gray>'
+      - '<gray>挖掘自然生成的矿石获得经验</gray>'
+      - '<gray>玩家重复放置的矿石不会计入</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>挖掘自然矿石</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#B0BEC5:#78909C>➥ 点击选择采矿家</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: MINER
+  farmer:
+    slot: 23
+    material: WHEAT
+    isEnchant: false
+    name: '<gradient:#AED581:#7CB342><bold>农场主</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 农耕专精</dark_gray>'
+      - '<gray>收获成熟作物时获得职业经验</gray>'
+      - '<gray>未成熟作物和踩踏破坏不会计入</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>收获成熟作物</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#AED581:#7CB342>➥ 点击选择农场主</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: FARMER
+  hunter:
+    slot: 24
+    material: BOW
+    isEnchant: false
+    name: '<gradient:#FF8A80:#D84315><bold>狩猎者</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 战斗专精</dark_gray>'
+      - '<gray>击杀敌对生物时获得职业经验</gray>'
+      - '<gray>养殖动物与队友召唤物不会计入</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>击杀敌对生物</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#FF8A80:#D84315>➥ 点击选择狩猎者</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: HUNTER
+  chef:
+    slot: 29
+    material: CAMPFIRE
+    isEnchant: false
+    name: '<gradient:#FFCC80:#FF8A65><bold>料理师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 烹饪专精</dark_gray>'
+      - '<gray>完成森罗物语厨房料理或原版烹饪</gray>'
+      - '<gray>锅具、汤锅和烤架成功出餐均会计入</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>完成森罗料理 / 原版烹饪</white>'
+      - '<gray>联动状态</gray> <green>安装森罗厨房后自动启用</green>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#FFCC80:#FF8A65>➥ 点击选择料理师</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: CHEF
+  blacksmith:
+    slot: 30
+    material: ANVIL
+    isEnchant: false
+    name: '<gradient:#CFD8DC:#90A4AE><bold>锻造师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 装备专精</dark_gray>'
+      - '<gray>制作或修复工具、武器和盔甲</gray>'
+      - '<gray>帮助小队维持耐久与装备供应</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>制作与修复装备</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#CFD8DC:#90A4AE>➥ 点击选择锻造师</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: BLACKSMITH
+  enchanter:
+    slot: 31
+    material: ENCHANTING_TABLE
+    isEnchant: false
+    name: '<gradient:#B388FF:#7C4DFF><bold>附魔师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 附魔专精</dark_gray>'
+      - '<gray>成功附魔物品时获得职业经验</gray>'
+      - '<gray>创造一本无附魔结果时不会计入</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>成功附魔</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#B388FF:#7C4DFF>➥ 点击选择附魔师</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: ENCHANTER
+  merchant:
+    slot: 32
+    material: EMERALD
+    isEnchant: false
+    name: '<gradient:#69F0AE:#00BFA5><bold>杂货商</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 交易专精</dark_gray>'
+      - '<gray>完成村民交易时获得职业经验</gray>'
+      - '<gray>适合经营村庄与物资流通</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>完成村民交易</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#69F0AE:#00BFA5>➥ 点击选择杂货商</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: MERCHANT
+  explorer:
+    slot: 33
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>探险家</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 生存职业 · 探索专精</dark_gray>'
+      - '<gray>首次到达不同生物群系获得经验</gray>'
+      - '<gray>重复经过同一群系不会重复计数</gray>'
+      - ''
+      - '<gray>成长行为</gray> <white>发现新群系</white>'
+      - '<gray>等级上限</gray> <yellow>10 级</yellow>'
+      - ''
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击选择探险家</gradient>'
+    custom-model-data: 0
+    action: SELECT_PROFESSION
+    profession: EXPLORER
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回云朵小队主菜单</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

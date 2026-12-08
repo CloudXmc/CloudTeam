@@ -1,0 +1,29 @@
+package com.cloudxmc.cloudteam.model;
+
+public record TeamOperationResult(
+        Status status,
+        TeamRecord team,
+        long cost,
+        long balance
+) {
+    public enum Status {
+        SUCCESS,
+        ALREADY_IN_TEAM,
+        NAME_DUPLICATE,
+        INVALID_NAME,
+        PROFESSION_REQUIRED,
+        INVALID_TIER,
+        CREATION_IN_PROGRESS,
+        ECONOMY_UNAVAILABLE,
+        INSUFFICIENT_FUNDS,
+        STORAGE_ERROR
+    }
+
+    public boolean success() {
+        return status == Status.SUCCESS;
+    }
+
+    public static TeamOperationResult failure(Status status) {
+        return new TeamOperationResult(status, null, 0L, 0L);
+    }
+}
