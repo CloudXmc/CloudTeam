@@ -1,0 +1,130 @@
+# 团队设置菜单
+menu-version: 1
+title: '<gradient:#FFD180:#FF8A65><bold>团队设置</bold></gradient>'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: COMPARATOR
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队管理 · 基础设置</dark_gray>'
+      - '<gray>当前队长</gray> <white><leader_name></white>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>队标状态</gray> <white><logo_status></white>'
+    custom-model-data: 0
+    action: NONE
+  logo:
+    slot: 20
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>更换队标</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队外观 · 自定义图标</dark_gray>'
+      - '<gray>当前队标</gray> <white><logo_name></white>'
+      - '<gray>支持手持物品、队长头颅与默认图标</gray>'
+      - ''
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击设置队标</gradient>'
+    custom-model-data: 0
+    action: OPEN_LOGO
+  rename:
+    slot: 22
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>修改队名</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队信息 · 唯一名称</dark_gray>'
+      - '<gray>当前队名</gray> <white><team_name></white>'
+      - '<gray>新队名不能与其他团队重复</gray>'
+      - '<gray>可见长度最多 6 个字符，颜色代码不计入</gray>'
+      - '<gray>新队名需要通过违规词与敏感内容检查</gray>'
+      - '<gray>修改后所有成员立即看到新名称</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击输入新队名</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_NAME
+  description:
+    slot: 24
+    material: OAK_SIGN
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>修改描述</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队信息 · 队伍介绍</dark_gray>'
+      - '<gray>当前描述</gray>'
+      - '<white><team_description></white>'
+      - '<gray>最多支持 48 个可见字符</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击输入新描述</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_DESCRIPTION
+  friendly-fire:
+    slot: 29
+    material: IRON_SWORD
+    isEnchant: false
+    name: '<gradient:#FF8A80:#D84315><bold>队友伤害</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队规则 · 战斗安全</dark_gray>'
+      - '<gray>当前状态</gray> <white><friendly_fire_state></white>'
+      - '<gray>关闭后成员之间无法造成直接伤害</gray>'
+      - '<gray>爆炸和火焰等间接伤害按服务器配置处理</gray>'
+      - ''
+      - '<gradient:#FF8A80:#D84315>➥ 点击切换状态</gradient>'
+    custom-model-data: 0
+    action: TOGGLE_FRIENDLY_FIRE
+  invite-mode:
+    slot: 31
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>加入方式</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队规则 · 招募模式</dark_gray>'
+      - '<gray>当前模式</gray> <white><join_mode></white>'
+      - '<gray>邀请模式：只能由成员邀请加入</gray>'
+      - '<gray>申请模式：玩家可提交加入申请</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击切换加入方式</gradient>'
+    custom-model-data: 0
+    action: TOGGLE_JOIN_MODE
+  team-chat:
+    slot: 33
+    material: PAPER
+    isEnchant: false
+    name: '<aqua><bold>团队消息</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 团队通信 · 消息格式</dark_gray>'
+      - '<gray>当前状态</gray> <white><team_chat_state></white>'
+      - '<gray>控制成员聊天时是否默认进入团队频道</gray>'
+      - ''
+      - '<aqua>➥ 点击切换团队频道</aqua>'
+    custom-model-data: 0
+    action: TOGGLE_TEAM_CHAT
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队主页</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
