@@ -1,0 +1,43 @@
+name: CloudTeam
+version: '${project.version}'
+main: com.cloudxmc.cloudteam.CloudTeamPlugin
+api-version: '1.21'
+folia-supported: true
+authors: [xWtree]
+website: https://github.com/CloudXmc
+description: 团队系统 - 3-5 人小型团队插件
+softdepend:
+  - Vault
+  - LuckPerms
+  - PlaceholderAPI
+  - CraftEngine
+  - KaleidoscopeCookeryPlugin
+libraries:
+  - org.xerial:sqlite-jdbc:3.49.1.0
+
+commands:
+  cloudteam:
+    description: 打开团队系统菜单
+    usage: /cloudteam menu [玩家]
+    aliases: [cteam]
+    permission: cloudteam.command
+
+permissions:
+  cloudteam.command:
+    description: 允许玩家使用 CloudTeam 主命令
+    default: true
+  cloudteam.menu:
+    description: 允许玩家打开团队菜单
+    default: true
+  cloudteam.menu.others:
+    description: 允许管理员为其他玩家打开菜单
+    default: op
+  cloudteam.admin:
+    description: 允许执行重载和管理命令
+    default: op
+  cloudteam.create:
+    description: 允许创建团队
+    default: true
+  cloudteam.checkin:
+    description: 允许进行团队签到
+    default: true
