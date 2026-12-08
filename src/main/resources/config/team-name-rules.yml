@@ -1,0 +1,39 @@
+# 团队名称规则
+team-name:
+  min-visible-length: 2
+  max-visible-length: 6
+  allow-color-codes: true
+  color-codes-count-toward-length: false
+  trim-whitespace: true
+  collapse-consecutive-spaces: true
+  strip-invisible-characters: true
+  unicode-normal-form: NFKC
+  blocked-characters:
+    - '%'
+    - '{'
+    - '}'
+  allowed-mini-message-tags:
+    - color
+    - colour
+    - gradient
+    - rainbow
+    - reset
+    - bold
+    - italic
+    - underlined
+    - strikethrough
+
+  uniqueness:
+    ignore-case: true
+    compare-plain-text: true
+    normalize-whitespace: true
+
+  banned-word:
+    enabled: true
+    ignore-case: true
+    remove-spaces-when-checking: true
+    remove-punctuation-when-checking: true
+    words:
+      - 示例违规词
+      - badword_example
+    patterns: []
