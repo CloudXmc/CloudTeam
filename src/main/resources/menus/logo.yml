@@ -1,0 +1,99 @@
+# 团队队标设置菜单：三种来源与确认操作全部保持中轴对称
+menu-version: 2
+title: '<gradient:#8DEBFF:#B9A7FF><bold>队标设置</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  current:
+    slot: 4
+    material: MAP
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>当前队标</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队外观 · 当前图标</dark_gray>'
+      - '<gray>队标名称</gray> <white><logo_name></white>'
+      - '<gray>更新时间</gray> <white><logo_updated_at></white>'
+      - '<gray>队标只会在菜单中显示，不会发给玩家</gray>'
+    custom-model-data: 0
+    action: NONE
+  held-item:
+    slot: 20
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>使用手持物品</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队标来源 · 手持物品</dark_gray>'
+      - '<gray>将主手物品保存为团队队标</gray>'
+      - '<gray>支持原版物品与 CraftEngine 自定义模型</gray>'
+      - '<gray>保存时会固定为 1 个，并保留完整外观</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击预览手持物品</gradient>'
+    custom-model-data: 0
+    action: PREVIEW_HELD_LOGO
+  leader-head:
+    slot: 22
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>使用队长头颅</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队标来源 · 队长头像</dark_gray>'
+      - '<gray>使用当前队长的玩家皮肤作为队标</gray>'
+      - '<gray>队长更换皮肤后重新设置即可更新</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击预览队长头颅</gradient>'
+    custom-model-data: 0
+    action: PREVIEW_LEADER_HEAD
+  default-logo:
+    slot: 24
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<aqua><bold>恢复默认队标</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 队标来源 · 默认图标</dark_gray>'
+      - '<gray>恢复服务器配置的默认队标</gray>'
+      - '<gray>不会影响队名、描述与成员数据</gray>'
+      - ''
+      - '<aqua>➥ 点击预览默认队标</aqua>'
+    custom-model-data: 0
+    action: PREVIEW_DEFAULT_LOGO
+  confirm:
+    slot: 30
+    material: LIME_CONCRETE
+    isEnchant: false
+    name: '<green><bold>确认更换</bold></green>'
+    lore:
+      - '<dark_gray>◆ 队标确认</dark_gray>'
+      - '<gray>当前预览</gray> <white><logo_preview_name></white>'
+      - '<gray>确认后立即更新所有团队菜单</gray>'
+      - ''
+      - '<green>➥ 点击保存队标</green>'
+    custom-model-data: 0
+    action: CONFIRM_LOGO
+  cancel:
+    slot: 32
+    material: RED_CONCRETE
+    isEnchant: false
+    name: '<red><bold>取消返回</bold></red>'
+    lore:
+      - '<dark_gray>◆ 放弃修改</dark_gray>'
+      - '<gray>当前队标保持不变</gray>'
+      - ''
+      - '<red>➥ 点击取消</red>'
+    custom-model-data: 0
+    action: BACK
