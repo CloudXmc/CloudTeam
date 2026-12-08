@@ -1,0 +1,103 @@
+# 团队任务：主职业三档委托；图标、名称、目标由 config/profession-tasks.yml 提供。
+# 每档每天完成一次，北京时间次日 0:00 重置；槽位使用从 0 开始的编号。
+menu-version: 9
+resource-version: 9
+title: '团队任务'
+size: 45
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: TARGET
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>今日团队任务</bold></gradient>'
+    lore:
+      - '<gradient:#FFD180:#FF8A65>◆ 正在进行的委托</gradient>'
+      - '<gray>职业：</gray><white><profession_name></white>'
+      - '<gray>任务：</gray><white><task_active_name></white>'
+      - '<gray>状态：</gray><white><task_active_status></white>'
+      - '<gray>进度：</gray><aqua><task_active_progress></aqua>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>◆ 委托时限</gradient>'
+      - '<gray>剩余：</gray><yellow><task_active_remaining></yellow>'
+      - '<gray>截止：</gray><white><task_active_deadline></white>'
+      - '<gray>退服即放弃，本次进度不保留</gray>'
+      - ''
+      - '<red>➥ 点击进入放弃确认</red>'
+    custom-model-data: 0
+    action: REQUEST_ABANDON_TASK
+  task-1:
+    slot: 20
+    material: BELL
+    isEnchant: false
+    name: '<gradient:#A8E6CF:#70C1B3><bold><task_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ <profession_name> · <task_tier></dark_gray>'
+      - '<gray>目标：</gray><white><task_objective></white>'
+      - '<gray>限时：</gray><yellow><task_minutes> 分钟</yellow>'
+      - '<gray>今日：</gray><white><task_daily_status></white>'
+      - ''
+      - '<gray>每档每日一次 · 北京时间 00:00 重置</gray>'
+      - ''
+      - '<task_click_hint>'
+    custom-model-data: 0
+    action: NONE
+  task-2:
+    slot: 22
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#FFE5A3:#F2BF70><bold><task_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ <profession_name> · <task_tier></dark_gray>'
+      - '<gray>目标：</gray><white><task_objective></white>'
+      - '<gray>限时：</gray><yellow><task_minutes> 分钟</yellow>'
+      - '<gray>今日：</gray><white><task_daily_status></white>'
+      - ''
+      - '<gray>每档每日一次 · 北京时间 00:00 重置</gray>'
+      - ''
+      - '<task_click_hint>'
+    custom-model-data: 0
+    action: NONE
+  task-3:
+    slot: 24
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#E9BCDB:#C999C5><bold><task_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ <profession_name> · <task_tier></dark_gray>'
+      - '<gray>目标：</gray><white><task_objective></white>'
+      - '<gray>限时：</gray><yellow><task_minutes> 分钟</yellow>'
+      - '<gray>今日：</gray><white><task_daily_status></white>'
+      - ''
+      - '<gray>每档每日一次 · 北京时间 00:00 重置</gray>'
+      - ''
+      - '<task_click_hint>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回我的团队</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

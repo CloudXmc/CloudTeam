@@ -1,0 +1,66 @@
+[CloudTeamCacheSafetyVerification]
+Cache safety PASS: stale read/selection/quit/rejoin/stop, concurrent cleanup, hard capacity, conservative overflow and expiry.
+[CloudTeamTaskVarietyVerification]
+Task variety PASS: 30 distinct/harder goals, source/material/level/dimension filters, concurrent biome dedup/lifecycle, legacy/custom migration, Chinese identities.
+[CloudTeamProfessionTaskVerification]
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11月 12, 2026 7:05:13 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam profession tasks: 10 professions, 30 tasks, daily tiers, midnight, team reset and concurrency OK
+[CloudTeamTaskSessionVerification]
+CloudTeam task session OK
+[CloudTeamLifecycleVerification]
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11月 12, 2026 7:05:13 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam lifecycle OK
+[CloudTeamCooldownVerification]
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11月 12, 2026 7:05:14 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam cooldown OK
+[CloudTeamPaginationVerification]
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11月 12, 2026 7:05:15 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam pagination OK
+[CloudTeamEmptySlotVerification]
+CloudTeam empty slot: all click types, partial lists, bound teams, other dynamic lists and static navigation PASS
+[CloudTeamMenuVerification]
+CloudTeam menus OK: 25
+[MenuStyleAudit]
+CloudTeam LiPet style OK
+[MenuBackNavigationAudit]
+CloudTeam back navigation OK
+[MenuActionClosureAudit]
+CloudTeam menu action closure OK
+[CloudTeamChatVerification]
+CloudTeam chat: interval, rolling window, duplicate, normalization, permission, concurrency and cleanup OK
