@@ -1,0 +1,52 @@
+package com.cloudxmc.cloudteam.command;
+
+import com.cloudxmc.cloudteam.model.ProfessionType;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public final class TeamTabCompleter implements TabCompleter {
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command,
+                                      String alias, String[] args) {
+        if (args.length == 1) {
+            return filter(List.of(
+                    "menu", "create", "profession", "checkin", "invite", "apply",
+                    "accept", "decline", "approve", "reject", "role", "transfer",
+                    "kick", "leave", "disband", "notice", "description", "reload"), args[0]);
+        }
+        if (args.length == 2) {
+            return switch (args[0].toLowerCase(Locale.ROOT)) {
+                case "menu" -> filter(Bukkit.getOnlinePlayers().stream()
+                        .map(Player::getName).toList(), args[1]);
+                case "invite" -> filter(Bukkit.getOnlinePlayers().stream()
+                        .map(Player::getName).toList(), args[1]);
+                case "create" -> filter(List.of("3", "4", "5"), args[1]);
+                case "profession" -> filter(java.util.Arrays.stream(ProfessionType.values())
+                        .map(type -> type.id()).toList(), args[1]);
+                case "disband" -> filter(List.of("confirm"), args[1]);
+                default -> List.of();
+            };
+        }
+        if (args.length == 3 && "role".equalsIgnoreCase(args[0])) {
+            return filter(List.of("deputy", "member"), args[2]);
+        }
+        return List.of();
+    }
+
+    private List<String> filter(List<String> values, String prefix) {
+        String normalized = prefix == null ? "" : prefix.toLowerCase(Locale.ROOT);
+        List<String> result = new ArrayList<>();
+        for (String value : values) {
+            if (value.toLowerCase(Locale.ROOT).startsWith(normalized)) result.add(value);
+        }
+        return result;
+    }
+}

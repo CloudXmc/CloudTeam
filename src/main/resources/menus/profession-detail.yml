@@ -1,0 +1,114 @@
+# 单个职业详情与成长进度
+menu-version: 1
+title: '<gradient:#80DEEA:#B388FF><bold>职业详情</bold></gradient>'
+size: 54
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold><profession_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 职业档案 · 成长总览</dark_gray>'
+      - '<gray>当前等级</gray> <yellow><level>/10</yellow>'
+      - '<gray>当前经验</gray> <white><experience>/<required_experience></white>'
+      - '<gray>是否主职业</gray> <white><is_primary></white>'
+      - '<gray>成长来源</gray> <white><profession_source></white>'
+      - '<red>退出团队会清空职业等级与经验</red>'
+    custom-model-data: 0
+    action: NONE
+  progress:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>等级进度</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 当前经验 · 下一等级</dark_gray>'
+      - '<gray>等级</gray> <yellow><level>/10</yellow>'
+      - '<gray>经验</gray> <white><experience>/<required_experience></white>'
+      - '<gradient:#69F0AE:#40C4FF><progress_bar></gradient>'
+      - '<gray>完成度</gray> <white><progress_percent>%</white>'
+      - '<gray>还差</gray> <yellow><remaining_experience></yellow> <gray>经验升级</gray>'
+    custom-model-data: 0
+    action: NONE
+  source:
+    slot: 22
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>成长方式</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 职业经验来源</dark_gray>'
+      - '<gray><profession_source></gray>'
+      - '<gray>每次有效行为获得</gray> <yellow><experience_per_action></yellow> <gray>经验</gray>'
+      - '<gray>异常或重复行为不会计入</gray>'
+      - '<gray>每日经验上限</gray> <yellow><daily_cap></yellow>'
+    custom-model-data: 0
+    action: NONE
+  next-level:
+    slot: 24
+    material: BEACON
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>下一等级</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 升级预览</dark_gray>'
+      - '<gray>当前等级</gray> <white><level>/10</white>'
+      - '<gray>下一等级</gray> <yellow><next_level>/10</yellow>'
+      - '<gray>升级解锁</gray> <white><next_level_unlock></white>'
+      - '<gray>升级说明</gray> <gray><next_level_description></gray>'
+    custom-model-data: 0
+    action: NONE
+  milestones:
+    slot: 29
+    material: LADDER
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>等级里程碑</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 1-10 级成长轨迹</dark_gray>'
+      - '<milestone_bar>'
+      - '<gray>已解锁</gray> <green><unlocked_levels></green>'
+      - '<gray>下一目标</gray> <yellow><next_level></yellow>'
+    custom-model-data: 0
+    action: NONE
+  rewards:
+    slot: 31
+    material: CHEST
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>等级奖励</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 职业里程碑奖励</dark_gray>'
+      - '<gray><reward_summary></gray>'
+      - '<gray>具体奖励由服务器配置</gray>'
+    custom-model-data: 0
+    action: NONE
+  integration:
+    slot: 33
+    material: CRAFTING_TABLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>玩法联动</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 外部插件状态</dark_gray>'
+      - '<gray><integration_status></gray>'
+      - '<gray>未安装联动插件时自动使用原版行为</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回职业列表</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回十个职业总览</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

@@ -1,0 +1,119 @@
+# 团队等级与成员等级上限
+menu-version: 1
+title: '<gradient:#69F0AE:#40C4FF><bold>团队等级</bold></gradient>'
+size: 54
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队成长 · 等级总览</dark_gray>'
+      - '<gray>团队等级</gray> <aqua><team_level>/10</aqua>'
+      - '<gray>等级成长</gray> <white><team_experience>/<team_required></white>'
+      - '<gray>成员等级上限</gray> <yellow><member_level_cap>/100</yellow>'
+      - '<gray>生命加成</gray> <red>+<health_bonus></red>'
+    custom-model-data: 0
+    action: NONE
+  level:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>当前等级</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队等级 · 进度</dark_gray>'
+      - '<gray>等级</gray> <aqua><team_level>/10</aqua>'
+      - '<gray>等级成长</gray> <white><team_experience>/<team_required></white>'
+      - '<gradient:#69F0AE:#40C4FF><team_progress_bar></gradient> <gray><team_progress_percent>%</gray>'
+      - '<gray>距离升级还差</gray> <yellow><team_remaining_experience></yellow>'
+    custom-model-data: 0
+    action: NONE
+  member-cap:
+    slot: 22
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>成员等级上限</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队等级 × 10</dark_gray>'
+      - '<gray>1 级团队</gray> <white>成员最高 10 级</white>'
+      - '<gray>5 级团队</gray> <white>成员最高 50 级</white>'
+      - '<gray>10 级团队</gray> <white>成员最高 100 级</white>'
+      - ''
+      - '<gray>当前上限</gray> <yellow><member_level_cap>/100</yellow>'
+    custom-model-data: 0
+    action: NONE
+  health:
+    slot: 24
+    material: GOLDEN_APPLE
+    isEnchant: false
+    name: '<gradient:#FF8A80:#FFD180><bold>生命加成</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队福利 · 生命上限</dark_gray>'
+      - '<gray>每级团队等级增加</gray> <red>+2 生命上限</red>'
+      - '<gray>当前加成</gray> <red>+<health_bonus></red>'
+      - '<gray>最高加成</gray> <red>+20</red>'
+      - '<gray>仅在玩家处于团队时生效</gray>'
+    custom-model-data: 0
+    action: NONE
+  milestones:
+    slot: 29
+    material: LADDER
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>等级里程碑</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 1-10 级团队轨迹</dark_gray>'
+      - '<team_level_bar>'
+      - '<gray>已解锁等级</gray> <green>1-<team_level></green>'
+      - '<gray>下一级</gray> <yellow><next_team_level></yellow>'
+    custom-model-data: 0
+    action: NONE
+  source:
+    slot: 31
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>团队等级成长来源</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 成员活跃 · 共同成长</dark_gray>'
+      - '<gray>成员获得职业经验时</gray>'
+      - '<gray>按比例转化为团队等级成长值</gray>'
+      - '<gray>成员每日签到会直接提供等级成长值</gray>'
+      - '<gray>签到奖励不会增加成员个人等级</gray>'
+      - '<gray>主城子服可关闭本服职业经验提升</gray>'
+    custom-model-data: 0
+    action: NONE
+  reset-rule:
+    slot: 33
+    material: BARRIER
+    isEnchant: false
+    name: '<red><bold>重置规则</bold></red>'
+    lore:
+      - '<dark_red>◆ 离开团队 · 等级清空</dark_red>'
+      - '<red>成员退出或被踢后：</red>'
+      - '<gray>成员等级与经验清空</gray>'
+      - '<gray>全部职业等级与经验清空</gray>'
+      - '<gray>已领取的职业里程碑清空</gray>'
+      - '<red>重新加入后从 1 级开始</red>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回小队主页</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回小队主页</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
