@@ -1,0 +1,206 @@
+package com.cloudxmc.cloudteam.listener;
+
+import com.cloudxmc.cloudteam.CloudTeamPlugin;
+import com.cloudxmc.cloudteam.model.ProfessionType;
+import com.cloudxmc.cloudteam.scheduler.SchedulerUtil;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.entity.Enemy;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.enchantment.EnchantItemEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.FurnaceExtractEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerItemMendEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.MerchantInventory;
+
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class ProfessionEventListener implements Listener {
+
+    private static final Set<Material> ORES = EnumSet.of(
+            Material.COAL_ORE, Material.DEEPSLATE_COAL_ORE,
+            Material.IRON_ORE, Material.DEEPSLATE_IRON_ORE,
+            Material.COPPER_ORE, Material.DEEPSLATE_COPPER_ORE,
+            Material.GOLD_ORE, Material.DEEPSLATE_GOLD_ORE,
+            Material.REDSTONE_ORE, Material.DEEPSLATE_REDSTONE_ORE,
+            Material.LAPIS_ORE, Material.DEEPSLATE_LAPIS_ORE,
+            Material.DIAMOND_ORE, Material.DEEPSLATE_DIAMOND_ORE,
+            Material.EMERALD_ORE, Material.DEEPSLATE_EMERALD_ORE,
+            Material.NETHER_QUARTZ_ORE, Material.NETHER_GOLD_ORE,
+            Material.ANCIENT_DEBRIS);
+    private static final Set<Material> INSTANT_CROPS = EnumSet.of(
+            Material.PUMPKIN, Material.MELON, Material.SWEET_BERRY_BUSH,
+            Material.COCOA);
+
+    private final CloudTeamPlugin plugin;
+    private final ConcurrentHashMap<UUID, Long> mendCooldowns = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, String> lastBiomes = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, Long> biomeCheckTimes = new ConcurrentHashMap<>();
+
+    public ProfessionEventListener(CloudTeamPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockPlace(BlockPlaceEvent event) {
+        plugin.antiFarmService().markPlaced(event.getBlockPlaced());
+        if (!event.getBlockPlaced().getType().isSolid()) return;
+        plugin.professionProgressionService().award(
+                event.getPlayer(), ProfessionType.ARCHITECT);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockBreak(BlockBreakEvent event) {
+        Block block = event.getBlock();
+        boolean playerPlaced = plugin.antiFarmService().consumePlayerPlaced(block);
+        if (playerPlaced) return;
+        if (ORES.contains(block.getType())) {
+            plugin.professionProgressionService().award(
+                    event.getPlayer(), ProfessionType.MINER);
+            return;
+        }
+        if (isMatureCrop(block)) {
+            plugin.professionProgressionService().award(
+                    event.getPlayer(), ProfessionType.FARMER);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH) {
+            plugin.professionProgressionService().award(
+                    event.getPlayer(), ProfessionType.FISHER);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onEntityDeath(EntityDeathEvent event) {
+        Player killer = event.getEntity().getKiller();
+        if (killer == null) return;
+        LivingEntity entity = event.getEntity();
+        if (!(entity instanceof Enemy)) return;
+        SchedulerUtil.runAtEntity(killer, () ->
+                plugin.professionProgressionService().award(
+                        killer, ProfessionType.HUNTER));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onEnchant(EnchantItemEvent event) {
+        plugin.professionProgressionService().award(
+                event.getEnchanter(), ProfessionType.ENCHANTER);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCraft(CraftItemEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        Material result = event.getRecipe().getResult().getType();
+        if (!isEquipment(result)) return;
+        plugin.professionProgressionService().award(
+                player, ProfessionType.BLACKSMITH);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMend(PlayerItemMendEvent event) {
+        long now = System.currentTimeMillis();
+        long previous = mendCooldowns.getOrDefault(event.getPlayer().getUniqueId(), 0L);
+        if (now - previous < 2000L) return;
+        mendCooldowns.put(event.getPlayer().getUniqueId(), now);
+        plugin.professionProgressionService().award(
+                event.getPlayer(), ProfessionType.BLACKSMITH);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFurnaceExtract(FurnaceExtractEvent event) {
+        if (!event.getItemType().isEdible()) return;
+        Player player = event.getPlayer();
+        SchedulerUtil.runAtEntity(player, () -> {
+            int amount = Math.max(1, Math.min(64, event.getItemAmount()));
+            for (int index = 0; index < amount; index++) {
+                plugin.professionProgressionService().award(
+                        player, ProfessionType.CHEF);
+            }
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMerchantTake(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        if (!(event.getView().getTopInventory() instanceof MerchantInventory)) return;
+        if (event.getRawSlot() != 2 || event.getCurrentItem() == null) return;
+        plugin.professionProgressionService().award(
+                player, ProfessionType.MERCHANT);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMove(PlayerMoveEvent event) {
+        if (event.getTo() == null) return;
+        long now = System.currentTimeMillis();
+        UUID playerUuid = event.getPlayer().getUniqueId();
+        long previous = biomeCheckTimes.getOrDefault(playerUuid, 0L);
+        if (now - previous < 1000L) return;
+        biomeCheckTimes.put(playerUuid, now);
+        String biome = event.getTo().getBlock().getBiome().getKey().toString();
+        String oldBiome = lastBiomes.put(playerUuid, biome);
+        if (biome.equals(oldBiome)) return;
+        String playerName = event.getPlayer().getName();
+        plugin.teamService().discoverBiome(playerUuid, biome)
+                .whenComplete((firstDiscovery, throwable) -> {
+                    if (throwable != null || !Boolean.TRUE.equals(firstDiscovery)) return;
+                    Player player = plugin.getServer().getPlayer(playerUuid);
+                    if (player == null) return;
+                    SchedulerUtil.runAtEntity(player, () ->
+                            plugin.professionProgressionService().award(
+                                    playerUuid, playerName, ProfessionType.EXPLORER));
+                });
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        plugin.professionProgressionService().refresh(
+                event.getPlayer().getUniqueId(), event.getPlayer().getName());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        UUID playerUuid = event.getPlayer().getUniqueId();
+        plugin.professionProgressionService().clear(playerUuid);
+        mendCooldowns.remove(playerUuid);
+        lastBiomes.remove(playerUuid);
+        biomeCheckTimes.remove(playerUuid);
+    }
+
+    private boolean isMatureCrop(Block block) {
+        if (INSTANT_CROPS.contains(block.getType())) return true;
+        return block.getBlockData() instanceof Ageable ageable
+                && ageable.getAge() >= ageable.getMaximumAge();
+    }
+
+    private boolean isEquipment(Material material) {
+        String name = material.name();
+        return name.endsWith("_SWORD")
+                || name.endsWith("_PICKAXE")
+                || name.endsWith("_AXE")
+                || name.endsWith("_SHOVEL")
+                || name.endsWith("_HOE")
+                || name.endsWith("_HELMET")
+                || name.endsWith("_CHESTPLATE")
+                || name.endsWith("_LEGGINGS")
+                || name.endsWith("_BOOTS");
+    }
+}
