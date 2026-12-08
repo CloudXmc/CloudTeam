@@ -1,0 +1,22 @@
+# 团队创建档位与付费规则
+team-creation:
+  economy-provider: Vault
+  require-capacity-selection: true
+  confirmation-timeout-seconds: 60
+  refund-on-create-failure: true
+  # 成功创建或加入团队后的操作冷却，单位秒；3600 表示一小时。
+  # 冷却存储在数据库中，退出团队、重启服务器或切换子服都不会绕过。
+  membership-cooldown-seconds: 3600
+  per-player-creation-lock: true
+  persist-payment-state: true
+
+  tiers:
+    '3':
+      member-limit: 3
+      cost: 1000
+    '4':
+      member-limit: 4
+      cost: 5000
+    '5':
+      member-limit: 5
+      cost: 10000
