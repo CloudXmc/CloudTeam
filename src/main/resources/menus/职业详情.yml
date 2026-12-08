@@ -1,0 +1,97 @@
+# 单个职业详情与成长进度
+menu-version: 7
+resource-version: 8
+title: '职业详情'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold><profession_name></bold></gradient>'
+    lore:
+      - '<gradient:#69F0AE:#40C4FF>◆ 成长档案</gradient>'
+      - '<gray>职业：</gray><white><profession_name></white>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      - '<gradient:#69F0AE:#40C4FF><progress_bar></gradient> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>◆ 当前方向</gradient>'
+      - '<gray>主职业：</gray><white><is_primary></white>'
+      - '<gray>成长：</gray><white><profession_source></white>'
+    custom-model-data: 0
+    action: NONE
+  progress:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>等级进度</bold></gradient>'
+    lore:
+      - '<gradient:#69F0AE:#40C4FF>◆ 下一步的期待</gradient>'
+      - '<gray>当前等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      - '<gradient:#69F0AE:#40C4FF><progress_bar></gradient> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+    custom-model-data: 0
+    action: NONE
+  source:
+    slot: 22
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>更换职业</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 换个方向 · 重新开始</dark_gray>'
+      - '<gray>更换费用：</gray><yellow><profession_change_cost> 金币</yellow>'
+      - '<gray>新职业从 0 级、0 经验开始</gray>'
+      - '<gray>换回旧职业同样重新成长</gray>'
+      - ''
+      - '<gray>当前职业任务将结束</gray>'
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击选择新的职业</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_CHANGE
+  milestones:
+    slot: 24
+    material: LADDER
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>等级里程碑</bold></gradient>'
+    lore:
+      - '<gradient:#80DEEA:#B388FF>◆ 走过的每一步</gradient>'
+      - '<milestone_bar>'
+      - '<gray>已达等级：</gray><aqua><unlocked_levels></aqua>'
+      - '<gray>下一目标：</gray><white><milestone_next_level></white>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>◆ 成长奖励</gradient>'
+      - '<gray><reward_summary></gray>'
+      - '<gray>配置的等级奖励在升级时发放</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回职业列表</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回职业列表</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

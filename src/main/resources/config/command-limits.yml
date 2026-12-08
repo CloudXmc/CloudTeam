@@ -1,0 +1,9 @@
+# 团队指令防刷；修改后 /cloudteam reload。仅影响 cloudteam 与其别名，不影响 Tab 补全。
+command-limits:
+  # 是否启用玩家指令限速；true/false，控制台始终不限制。
+  enabled: true
+  # 同一玩家任意两条团队指令的最小间隔，单位毫秒，范围 0～60000；0 关闭，默认 1000（1 秒）。
+  # 所有子指令和别名共用间隔；菜单点击仍使用原菜单事务与点击防重复机制。
+  interval-millis: 1000
+  # cloudteam.admin 玩家是否绕过限速；true/false，默认 false，同样保护管理员误操作。
+  bypass-admin: false

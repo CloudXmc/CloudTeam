@@ -1,0 +1,222 @@
+# 职业委托：仅展示主职业对应的三个档位，一次只能接受一个任务。
+# 各档每天可完成一次，北京时间次日 0:00 重置；换职业/团队不刷新次数。
+# 按有效行为计数，职业满级或经验日上限不影响任务；主城成长总开关关闭则不推进。
+# 不额外发放金币/物品；行为按原职业配置成长，完成后自动收起侧栏。
+# 退出/掉线/被踢即放弃；切换职业需放弃旧委托，才能接受新职业委托。
+# 探险家只统计此前未发现的群系，已有群系不能反复刷取。
+# 已接受的目标和截止时间存入数据库，改配置不会改变进行中的任务。
+#
+# tiers：固定档位 1/2/3 的显示名称；MiniMessage 文本，建议 2～8 个可见字符。
+tiers:
+  1: '日常委托'
+  2: '进阶委托'
+  3: '挑战委托'
+
+# professions：固定职业 ID，不可改名；以下文字均支持 MiniMessage。
+# objective：目标说明，{goal} 替换为任务的目标数量。
+# unit：计数单位，建议 1～3 个可见字符。
+# tasks：固定档位 1/2/3；name 为任务名，建议 2～8 个可见字符。
+# target：行为次数，整数 1～1000000；duration-minutes：限时，整数 1～1440 分钟。
+# material：任务菜单原版物品 ID，无效值使用 PAPER，不读取玩家背包。
+professions:
+  # 建筑师的三档委托。
+  architect:
+    objective: '放置 {goal} 个有效实心方块'
+    unit: '个'
+    tasks:
+      1:
+        name: '筑屋小工'
+        target: 64
+        duration-minutes: 30
+        material: BRICKS
+      2:
+        name: '营造匠心'
+        target: 128
+        duration-minutes: 60
+        material: STONE_BRICKS
+      3:
+        name: '筑梦大师'
+        target: 256
+        duration-minutes: 120
+        material: QUARTZ_BLOCK
+  # 钓鱼佬的三档委托。
+  fisher:
+    objective: '成功钓获 {goal} 次'
+    unit: '次'
+    tasks:
+      1:
+        name: '闲塘垂钓'
+        target: 8
+        duration-minutes: 30
+        material: COD
+      2:
+        name: '满篓而归'
+        target: 16
+        duration-minutes: 60
+        material: FISHING_ROD
+      3:
+        name: '渔获达人'
+        target: 32
+        duration-minutes: 120
+        material: TROPICAL_FISH
+  # 采矿家的三档委托。
+  miner:
+    objective: '挖掘 {goal} 块自然矿石'
+    unit: '块'
+    tasks:
+      1:
+        name: '矿洞初探'
+        target: 16
+        duration-minutes: 30
+        material: COAL_ORE
+      2:
+        name: '深岩寻宝'
+        target: 32
+        duration-minutes: 60
+        material: IRON_ORE
+      3:
+        name: '矿脉猎手'
+        target: 64
+        duration-minutes: 120
+        material: DIAMOND_ORE
+  # 农场主的三档委托。
+  farmer:
+    objective: '收获 {goal} 次成熟作物'
+    unit: '次'
+    tasks:
+      1:
+        name: '田园小憩'
+        target: 32
+        duration-minutes: 30
+        material: WHEAT
+      2:
+        name: '丰收时节'
+        target: 64
+        duration-minutes: 60
+        material: CARROT
+      3:
+        name: '沃野满仓'
+        target: 128
+        duration-minutes: 120
+        material: GOLDEN_HOE
+  # 狩猎者的三档委托。
+  hunter:
+    objective: '击败 {goal} 只敌对生物'
+    unit: '只'
+    tasks:
+      1:
+        name: '林间巡猎'
+        target: 10
+        duration-minutes: 30
+        material: BOW
+      2:
+        name: '荒野追踪'
+        target: 20
+        duration-minutes: 60
+        material: IRON_SWORD
+      3:
+        name: '长夜守望'
+        target: 40
+        duration-minutes: 120
+        material: CROSSBOW
+  # 料理师的三档委托。
+  chef:
+    objective: '完成 {goal} 份料理出餐'
+    unit: '份'
+    tasks:
+      1:
+        name: '暖心小灶'
+        target: 8
+        duration-minutes: 30
+        material: BAKED_POTATO
+      2:
+        name: '烟火人家'
+        target: 16
+        duration-minutes: 60
+        material: COOKED_CHICKEN
+      3:
+        name: '宴席主厨'
+        target: 32
+        duration-minutes: 120
+        material: RABBIT_STEW
+  # 锻造师的三档委托。
+  blacksmith:
+    objective: '完成 {goal} 次装备制作或经验修补'
+    unit: '次'
+    tasks:
+      1:
+        name: '炉火初燃'
+        target: 4
+        duration-minutes: 30
+        material: IRON_INGOT
+      2:
+        name: '精工细作'
+        target: 8
+        duration-minutes: 60
+        material: ANVIL
+      3:
+        name: '百炼成器'
+        target: 16
+        duration-minutes: 120
+        material: DIAMOND_CHESTPLATE
+  # 附魔师的三档委托。
+  enchanter:
+    objective: '完成 {goal} 次有效附魔'
+    unit: '次'
+    tasks:
+      1:
+        name: '魔纹初识'
+        target: 3
+        duration-minutes: 30
+        material: LAPIS_LAZULI
+      2:
+        name: '秘法研习'
+        target: 6
+        duration-minutes: 60
+        material: ENCHANTING_TABLE
+      3:
+        name: '星辉铭刻'
+        target: 12
+        duration-minutes: 120
+        material: ENCHANTED_BOOK
+  # 杂货商的三档委托。
+  merchant:
+    objective: '完成 {goal} 次村民交易'
+    unit: '次'
+    tasks:
+      1:
+        name: '街角小铺'
+        target: 8
+        duration-minutes: 30
+        material: EMERALD
+      2:
+        name: '货通四方'
+        target: 16
+        duration-minutes: 60
+        material: CHEST
+      3:
+        name: '商路繁荣'
+        target: 32
+        duration-minutes: 120
+        material: EMERALD_BLOCK
+  # 探险家的三档委托。
+  explorer:
+    objective: '首次发现 {goal} 种新生物群系'
+    unit: '种'
+    tasks:
+      1:
+        name: '陌野初行'
+        target: 1
+        duration-minutes: 30
+        material: MAP
+      2:
+        name: '山河漫游'
+        target: 2
+        duration-minutes: 60
+        material: COMPASS
+      3:
+        name: '远境寻踪'
+        target: 3
+        duration-minutes: 120
+        material: SPYGLASS
+
