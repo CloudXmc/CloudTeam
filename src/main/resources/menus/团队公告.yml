@@ -1,0 +1,73 @@
+# 团队公告查看与编辑
+menu-version: 5
+resource-version: 5
+title: '团队公告'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: LECTERN
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>团队公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 捎句话给同伴</dark_gray>'
+      - '<gray>团队：</gray><white><team_name></white>'
+      - '<gray>发布人：</gray><white><notice_author></white>'
+      - '<gray>更新于：</gray><white><notice_updated_at></white>'
+    custom-model-data: 0
+    action: NONE
+  notice:
+    slot: 20
+    material: PAINTING
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold><team_name> 的公告</bold></gradient>'
+    lore:
+      - '<gradient:#80DEEA:#B388FF>◆ 想和大家说的话</gradient>'
+      - '<gray><team_notice></gray>'
+      - ''
+      - '<gray>发布人：</gray><white><notice_author></white>'
+      - '<gray>更新于：</gray><white><notice_updated_at></white>'
+    custom-model-data: 0
+    action: NONE
+  edit:
+    slot: 24
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>修改公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 分享新的安排</dark_gray>'
+      - '<gray>在聊天框输入公告，最多 64 字</gray>'
+      - '<gray>输入 T 可以取消</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击开始编辑公告</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_NOTICE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队管理</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
