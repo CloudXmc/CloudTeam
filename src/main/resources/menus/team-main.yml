@@ -1,0 +1,118 @@
+# 已加入团队后的团队主页：五个主入口固定在同一排
+menu-version: 5
+title: '<gradient:#8DEBFF:#B9A7FF><bold>我的团队</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  team-info:
+    slot: 4
+    material: WRITTEN_BOOK
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队主页 · 当前状态</dark_gray>'
+      - '<gray>团队队长</gray> <white><leader_name></white>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>团队等级</gray> <aqua><team_level>/10</aqua>'
+      - '<gray>成员等级上限</gray> <yellow><member_level_cap>/100</yellow>'
+      - '<gray>生命加成</gray> <red>+<health_bonus></red>'
+      - ''
+      - '<white><team_description></white>'
+    custom-model-data: 0
+    action: NONE
+  details:
+    slot: 20
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>团队详情</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队成长 · 成员与职业</dark_gray>'
+      - '<gray>查看团队等级、职业养成与成员列表</gray>'
+      - '<gray>了解成员等级上限与生命加成</gray>'
+      - ''
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击查看团队详情</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_DETAILS
+  checkin:
+    slot: 21
+    material: CLOCK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>团队签到</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 每日签到 · 团队等级成长</dark_gray>'
+      - '<gray>今日状态</gray> <white><checkin_status></white>'
+      - '<gray>LuckPerms 组</gray> <yellow><lp_group></yellow>'
+      - '<gray>本次可获得</gray> <aqua><actual_team_level_progress></aqua>'
+      - '<gray>成员个人等级</gray> <white>签到不增加</white>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击进行团队签到</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_CHECKIN
+  management:
+    slot: 22
+    material: COMPARATOR
+    isEnchant: false
+    name: '<gradient:#FF8A80:#FFD180><bold>团队管理</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队长与管理员 · 集中管理</dark_gray>'
+      - '<gray>入队申请、公告、日志与成员邀请</gray>'
+      - '<gray>基础设置、退出与解散操作</gray>'
+      - ''
+      - '<gradient:#FF8A80:#FFD180>➥ 点击打开团队管理</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_MANAGEMENT
+  logo:
+    slot: 23
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#80DEEA:#69F0AE><bold>队标设置</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队外观 · 完整物品</dark_gray>'
+      - '<gray>当前队标</gray> <white><logo_name></white>'
+      - '<gray>支持手持物品、队长头颅与默认图标</gray>'
+      - ''
+      - '<gradient:#80DEEA:#69F0AE>➥ 点击设置队标</gradient>'
+    custom-model-data: 0
+    action: OPEN_LOGO
+  tasks:
+    slot: 24
+    material: TARGET
+    isEnchant: false
+    name: '<gradient:#B388FF:#FF80AB><bold>团队任务</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队任务 · 积分板追踪</dark_gray>'
+      - '<gray>接受签到、职业或在线任务</gray>'
+      - '<gray>接受后显示实时进度与截止时间</gray>'
+      - '<gray>中途退服会保留任务并自动恢复</gray>'
+      - ''
+      - '<gradient:#B388FF:#FF80AB>➥ 点击查看团队任务</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_TASKS
+  close:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<red><bold>关闭界面</bold></red>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回游戏界面</gray>'
+      - ''
+      - '<red>➥ 点击关闭</red>'
+    custom-model-data: 0
+    action: CLOSE
