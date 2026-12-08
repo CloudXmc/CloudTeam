@@ -1,0 +1,98 @@
+# 云朵小队主配置
+# 所有时间单位默认为秒，除非节点注释另行说明。
+
+# 群组服唯一服务器标识；不同子服必须填写不同值，例如 survival、skyblock。
+server-id: server
+
+# 只有主城或维护服设为 true 时，才允许执行每日清理、缓存整理和全局备份。
+maintenance-server: true
+
+storage:
+  # 存储类型，可选：sqlite、mysql。
+  type: sqlite
+
+  # SQLite 数据库文件名，保存在插件数据目录下。
+  sqlite-file: cloudteam.db
+
+  # MySQL 设置仅在 storage.type=mysql 时使用。
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: cloudteam
+    username: root
+    password: ''
+    use-ssl: false
+    connection-timeout-ms: 5000
+    # MySQL 协议驱动保存路径，相对于插件数据目录。
+    driver-jar: lib/mariadb-java-client-3.4.1.jar
+    # 仅在驱动文件不存在时自动下载。
+    driver-download-url: https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.4.1/mariadb-java-client-3.4.1.jar
+
+team:
+  # 团队等级上限，当前版本固定为 10。
+  max-level: 10
+
+  # 每级团队等级提供的额外生命上限。
+  health-per-level: 2
+
+  # 每一级升级所需团队等级成长值，按索引读取；最后一级填 0。
+  level-required-experience: [100, 160, 240, 340, 460, 600, 760, 940, 1140, 0]
+
+  # 一个玩家最多加入一个团队，此值不可修改为 false。
+  single-team-per-player: true
+
+checkin:
+  # 默认权限组的每日团队等级成长值。
+  default-progress: 50
+
+  # VIP 权限组倍率。
+  vip-multiplier: 1.25
+
+  # SVIP 权限组倍率。
+  svip-multiplier: 1.50
+
+  # LuckPerms 主组名称；如使用中文组名请直接填写。
+  default-group: default
+  vip-group: vip
+  svip-group: svip
+
+professions:
+  # 当前子服是否允许获得职业经验、成员经验和团队等级成长值。
+  # 主城可设为 false，生存服可设为 true。
+  progression-enabled: true
+
+  # 每个职业最高等级。
+  max-level: 10
+
+  # 每名玩家每天最多获得的职业经验；达到后不再累计。
+  daily-experience-cap: 2000
+
+  # 1-10 级升级所需经验，最后一级填 0。
+  level-required-experience: [100, 160, 240, 340, 460, 600, 760, 940, 1140, 0]
+
+  # 各职业一次合法行为获得的基础经验。
+  action-experience:
+    architect: 2
+    fisher: 8
+    miner: 6
+    farmer: 3
+    hunter: 5
+    chef: 5
+    blacksmith: 4
+    enchanter: 6
+    merchant: 3
+    explorer: 20
+
+economy:
+  # 是否启用 Vault 金币创建团队。
+  enabled: true
+
+  # Vault 不可用时是否拒绝付费团队创建。
+  require-vault: true
+
+database:
+  # 写操作失败重试次数。
+  write-retries: 3
+
+  # 数据库异步操作超时时间，单位毫秒。
+  operation-timeout-ms: 8000
