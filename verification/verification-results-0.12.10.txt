@@ -1,0 +1,47 @@
+[CloudTeamRelease01210Verification]
+11月 12, 2026 8:44:12 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam 0.12.10 PASS: 126 assertions: config retention/comments, names, admin transactions, checkin dates and task cleanup.
+[CloudTeamMenuVerification]
+CloudTeam menus OK: 25
+[MenuStyleAudit]
+CloudTeam LiPet style OK
+[MenuBackNavigationAudit]
+CloudTeam back navigation OK
+[MenuActionClosureAudit]
+CloudTeam menu action closure OK
+[CloudTeamPermissionVerification]
+CloudTeam permissions/menu PASS: use/admin matrix, hidden privileged completions, inheritance, slots 49/50 and player command.
+[CloudTeamEmptySlotVerification]
+CloudTeam empty slot: all click types, partial lists, bound teams, other dynamic lists and static navigation PASS
+[CloudTeamMenuBehaviorVerification]
+CloudTeam menu behavior OK
+[CloudTeamPaginationVerification]
+11月 12, 2026 8:44:16 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam pagination OK
+[CloudTeamCooldownVerification]
+11月 12, 2026 8:44:17 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam cooldown OK
+[CloudTeamLogVerification]
+11月 12, 2026 8:44:18 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam logs PASS: 68 checks, 17 action labels, 8 setting combinations, old rows, targets and literal-safe text.
+[CloudTeamChatVerification]
+CloudTeam chat: interval, rolling window, duplicate, normalization, permission, concurrency and cleanup OK
+[CloudTeamTaskVerification]
+11月 12, 2026 8:44:19 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam task OK
+[CloudTeamProfessionTaskVerification]
+11月 12, 2026 8:44:21 下午 com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+信息: 数据库初始化完成：SQLITE
+CloudTeam profession tasks: 10 professions, 30 tasks, daily tiers, midnight, team reset and concurrency OK
+[CloudTeamInteractionVerification]
+CloudTeam interactions and online minutes OK
+[CloudTeamLogicVerification]
+CloudTeam logic OK
+[Folia 1.21.11-14 / 529aabc runtime]
+48 protocol checks PASS; evidence: release-01210-runtime.json and folia-smoke-test.log.
+The runtime-tested Jar SHA256: F6BD84B09FC83194DBF9DF46E25241FEFB2637EE97F9DDAAB5EDA5B443D920FD

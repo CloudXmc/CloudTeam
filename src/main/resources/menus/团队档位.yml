@@ -1,0 +1,74 @@
+# 团队档位升级：仅队长可操作，费用见 config/team-creation.yml 的 upgrade-costs。
+menu-version: 4
+resource-version: 4
+title: '团队档位'
+size: 45
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: GOLDEN_HELMET
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold><team_name> 的团队档位</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 给好友留个位置</dark_gray>'
+      - '<gray>当前档位：</gray><yellow><tier_current> 人</yellow>'
+      - '<gray>已有成员：</gray><white><member_count>/<member_limit></white>'
+      - '<gray>按升级费用扩充人数，不支持降档</gray>'
+    custom-model-data: 0
+    action: NONE
+  upgrade-four:
+    slot: 21
+    material: GOLD_BLOCK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>升级至 4 人团队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 四人小队</dark_gray>'
+      - '<gray>成员上限：</gray><white>4 人</white>'
+      - '<gray>升级费用：</gray><gold><upgrade_four_cost> 金币</gold>'
+      - '<gray>当前状态：</gray><white><tier_four_status></white>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击支付并升级</gradient>'
+    custom-model-data: 0
+    action: 'UPGRADE_TEAM_TIER:4'
+  upgrade-five:
+    slot: 23
+    material: DIAMOND_BLOCK
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>升级至 5 人团队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 五人小队</dark_gray>'
+      - '<gray>成员上限：</gray><white>5 人</white>'
+      - '<gray>升级费用：</gray><gold><upgrade_five_cost> 金币</gold>'
+      - '<gray>当前状态：</gray><white><tier_five_status></white>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击支付并升级</gradient>'
+    custom-model-data: 0
+    action: 'UPGRADE_TEAM_TIER:5'
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回团队管理</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队管理</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

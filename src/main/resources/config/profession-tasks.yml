@@ -1,0 +1,332 @@
+# 职业委托：主职业提供三种不同目标，每档每天完成一次，北京时间 0:00 重置。
+# 一次仅可接受一个；退出/掉线/被踢即放弃，换职业或团队不刷新已完成次数。
+# 不新增金币或物品奖励，职业原有成长保持；主城成长开关关闭时不累计。
+# 探险任务只在本次任务内对群系去重，永久首次发现仍单独用于职业升级。
+# 制作、村民交易按有效操作计次，Shift 批量操作计一次；烹饪按取出份数计数。
+# 森罗事件按实际成功出餐/研磨事件计次，不假设第三方批量份数；未装森罗也有原版完成路径。
+# 已接受的数量与时限不因修改配置改变；重载/重启后旧在线任务按原规则终止。
+# 原版放置矿石/瓜果沿用内存过期追踪，不提供重启或长期跨服防刷保证。
+# tiers：固定 1/2/3 档名称，MiniMessage，建议 2～8 个可见字符。
+tiers:
+  1: '日常委托'
+  2: '进阶委托'
+  3: '挑战委托'
+# professions：固定职业 ID；unit 为计数单位，建议 1～3 字。
+# tasks：固定 1/2/3；name 建议 2～8 字；objective 中 {goal} 替换目标数量。
+# target：1～1000000；duration-minutes：1～1440；material：有效原版物品 ID。
+# rule.sources：行为来源白名单；空列表不限。允许 place/mine/harvest/fish/kill/enchant/craft/mend/furnace/trade/visit/pot/stockpot/shawarma/millstone/sickle。
+# rule.keys：目标白名单，空列表不限；材料/实体用 Bukkit 枚举名，群系用命名空间 ID。
+# 森罗厨房目标键 COOKERY_DISH，研磨目标键 MILLSTONE_PRODUCT；镰刀事件缺少逐株材料时不计指定作物委托。
+# rule.minimum-level：附魔台要求等级下限 0～100，30 级指选项要求等级，不是扣掉 30 级。
+# rule.environment：空字符串不限，NORMAL/NETHER/THE_END 分别为主世界/下界/末地。
+# rule.distinct：true 每个目标键只计一次，false 可重复；建议仅群系任务启用，单任务上限 1024 键。
+# 每档 objective 必须与 rule 同步调整，避免说明与真实计数不符；移除 rule 即旧式职业总行为计数。
+professions:
+  architect:
+    unit: '个'
+    tasks:
+      1:
+        name: '石筑基业'
+        objective: '放置 {goal} 个石材建筑方块'
+        target: 384
+        duration-minutes: 45
+        material: STONE_BRICKS
+        rule:
+          sources: ['place']
+          keys: ['STONE', 'COBBLESTONE', 'STONE_BRICKS', 'MOSSY_STONE_BRICKS', 'DEEPSLATE_BRICKS', 'DEEPSLATE_TILES', 'POLISHED_ANDESITE', 'POLISHED_DIORITE', 'POLISHED_GRANITE']
+      2:
+        name: '木作长廊'
+        objective: '放置 {goal} 个木板方块'
+        target: 512
+        duration-minutes: 60
+        material: OAK_PLANKS
+        rule:
+          sources: ['place']
+          keys: ['OAK_PLANKS', 'SPRUCE_PLANKS', 'BIRCH_PLANKS', 'JUNGLE_PLANKS', 'ACACIA_PLANKS', 'DARK_OAK_PLANKS', 'MANGROVE_PLANKS', 'CHERRY_PLANKS', 'BAMBOO_PLANKS', 'PALE_OAK_PLANKS', 'CRIMSON_PLANKS', 'WARPED_PLANKS']
+      3:
+        name: '精装匠心'
+        objective: '放置 {goal} 个砖、石英或玻璃装饰方块'
+        target: 640
+        duration-minutes: 90
+        material: QUARTZ_BLOCK
+        rule:
+          sources: ['place']
+          keys: ['BRICKS', 'QUARTZ_BLOCK', 'SMOOTH_QUARTZ', 'QUARTZ_BRICKS', 'QUARTZ_PILLAR', 'GLASS', 'WHITE_STAINED_GLASS', 'ORANGE_STAINED_GLASS', 'MAGENTA_STAINED_GLASS', 'LIGHT_BLUE_STAINED_GLASS', 'YELLOW_STAINED_GLASS', 'LIME_STAINED_GLASS', 'PINK_STAINED_GLASS', 'GRAY_STAINED_GLASS', 'LIGHT_GRAY_STAINED_GLASS', 'CYAN_STAINED_GLASS', 'PURPLE_STAINED_GLASS', 'BLUE_STAINED_GLASS', 'BROWN_STAINED_GLASS', 'GREEN_STAINED_GLASS', 'RED_STAINED_GLASS', 'BLACK_STAINED_GLASS']
+  fisher:
+    unit: '件'
+    tasks:
+      1:
+        name: '河鲜满篓'
+        objective: '钓获 {goal} 条鳕鱼或鲑鱼'
+        target: 32
+        duration-minutes: 40
+        material: COD
+        rule:
+          sources: ['fish']
+          keys: ['COD', 'SALMON']
+      2:
+        name: '奇鱼寻踪'
+        objective: '钓获 {goal} 条河豚或热带鱼'
+        target: 16
+        duration-minutes: 75
+        material: PUFFERFISH
+        rule:
+          sources: ['fish']
+          keys: ['PUFFERFISH', 'TROPICAL_FISH']
+      3:
+        name: '水底遗珍'
+        objective: '钓获 {goal} 件宝藏类渔获'
+        target: 6
+        duration-minutes: 120
+        material: NAUTILUS_SHELL
+        rule:
+          sources: ['fish']
+          keys: ['ENCHANTED_BOOK', 'NAME_TAG', 'SADDLE', 'BOW', 'FISHING_ROD', 'NAUTILUS_SHELL']
+  miner:
+    unit: '块'
+    tasks:
+      1:
+        name: '矿灯初耀'
+        objective: '挖掘 {goal} 块自然煤矿或铜矿'
+        target: 96
+        duration-minutes: 40
+        material: COAL_ORE
+        rule:
+          sources: ['mine']
+          keys: ['COAL_ORE', 'DEEPSLATE_COAL_ORE', 'COPPER_ORE', 'DEEPSLATE_COPPER_ORE']
+      2:
+        name: '深岩冶金'
+        objective: '挖掘 {goal} 块自然铁、金、红石或青金石矿'
+        target: 128
+        duration-minutes: 60
+        material: IRON_ORE
+        rule:
+          sources: ['mine']
+          keys: ['IRON_ORE', 'DEEPSLATE_IRON_ORE', 'GOLD_ORE', 'DEEPSLATE_GOLD_ORE', 'REDSTONE_ORE', 'DEEPSLATE_REDSTONE_ORE', 'LAPIS_ORE', 'DEEPSLATE_LAPIS_ORE']
+      3:
+        name: '珍矿勘探'
+        objective: '挖掘 {goal} 块自然钻石、绿宝石矿或远古残骸'
+        target: 32
+        duration-minutes: 90
+        material: DIAMOND_ORE
+        rule:
+          sources: ['mine']
+          keys: ['DIAMOND_ORE', 'DEEPSLATE_DIAMOND_ORE', 'EMERALD_ORE', 'DEEPSLATE_EMERALD_ORE', 'ANCIENT_DEBRIS']
+  farmer:
+    unit: '株'
+    tasks:
+      1:
+        name: '麦浪千重'
+        objective: '收获 {goal} 株成熟小麦'
+        target: 256
+        duration-minutes: 35
+        material: WHEAT
+        rule:
+          sources: ['harvest']
+          keys: ['WHEAT']
+      2:
+        name: '根茎丰收'
+        objective: '收获 {goal} 株成熟胡萝卜或马铃薯'
+        target: 384
+        duration-minutes: 50
+        material: CARROT
+        rule:
+          sources: ['harvest']
+          keys: ['CARROTS', 'POTATOES']
+      3:
+        name: '田园百味'
+        objective: '收获 {goal} 株成熟甜菜、可可或天然瓜果'
+        target: 512
+        duration-minutes: 70
+        material: COCOA_BEANS
+        rule:
+          sources: ['harvest']
+          keys: ['BEETROOTS', 'COCOA', 'MELON', 'PUMPKIN']
+  hunter:
+    unit: '只'
+    tasks:
+      1:
+        name: '清剿尸潮'
+        objective: '击败 {goal} 只僵尸、尸壳或溺尸'
+        target: 64
+        duration-minutes: 35
+        material: ROTTEN_FLESH
+        rule:
+          sources: ['kill']
+          keys: ['ZOMBIE', 'HUSK', 'DROWNED']
+      2:
+        name: '断箭巡夜'
+        objective: '击败 {goal} 只骷髅、流浪者或沼骸'
+        target: 80
+        duration-minutes: 50
+        material: BONE
+        rule:
+          sources: ['kill']
+          keys: ['SKELETON', 'STRAY', 'BOGGED']
+      3:
+        name: '险境镇守'
+        objective: '击败 {goal} 只高危敌对生物'
+        target: 48
+        duration-minutes: 75
+        material: BLAZE_ROD
+        rule:
+          sources: ['kill']
+          keys: ['WITCH', 'ENDERMAN', 'PILLAGER', 'VINDICATOR', 'RAVAGER', 'EVOKER', 'BLAZE', 'WITHER_SKELETON', 'PIGLIN_BRUTE']
+  chef:
+    unit: '份'
+    tasks:
+      1:
+        name: '田园备餐'
+        objective: '取出 {goal} 份烤马铃薯、干海带或森罗研磨产物'
+        target: 128
+        duration-minutes: 40
+        material: BAKED_POTATO
+        rule:
+          sources: ['furnace', 'millstone']
+          keys: ['BAKED_POTATO', 'DRIED_KELP', 'MILLSTONE_PRODUCT']
+      2:
+        name: '鲜鱼上桌'
+        objective: '取出 {goal} 份熟鳕鱼或熟鲑鱼'
+        target: 192
+        duration-minutes: 60
+        material: COOKED_SALMON
+        rule:
+          sources: ['furnace']
+          keys: ['COOKED_COD', 'COOKED_SALMON']
+      3:
+        name: '宴席主理'
+        objective: '取出 {goal} 份熟肉或森罗锅具、烤架料理'
+        target: 256
+        duration-minutes: 90
+        material: COOKED_BEEF
+        rule:
+          sources: ['furnace', 'pot', 'stockpot', 'shawarma']
+          keys: ['COOKED_BEEF', 'COOKED_PORKCHOP', 'COOKED_CHICKEN', 'COOKED_MUTTON', 'COOKED_RABBIT', 'COOKERY_DISH']
+  blacksmith:
+    unit: '次'
+    tasks:
+      1:
+        name: '铁器成列'
+        objective: '制作 {goal} 次铁质工具或防具'
+        target: 16
+        duration-minutes: 40
+        material: IRON_PICKAXE
+        rule:
+          sources: ['craft']
+          keys: ['IRON_SWORD', 'IRON_PICKAXE', 'IRON_AXE', 'IRON_SHOVEL', 'IRON_HOE', 'IRON_HELMET', 'IRON_CHESTPLATE', 'IRON_LEGGINGS', 'IRON_BOOTS']
+      2:
+        name: '钻石精工'
+        objective: '制作 {goal} 次钻石工具或防具'
+        target: 12
+        duration-minutes: 70
+        material: DIAMOND_CHESTPLATE
+        rule:
+          sources: ['craft']
+          keys: ['DIAMOND_SWORD', 'DIAMOND_PICKAXE', 'DIAMOND_AXE', 'DIAMOND_SHOVEL', 'DIAMOND_HOE', 'DIAMOND_HELMET', 'DIAMOND_CHESTPLATE', 'DIAMOND_LEGGINGS', 'DIAMOND_BOOTS']
+      3:
+        name: '旧器焕新'
+        objective: '有效触发 {goal} 次经验修补（间隔至少 2 秒）'
+        target: 32
+        duration-minutes: 90
+        material: ANVIL
+        rule:
+          sources: ['mend']
+          keys: []
+  enchanter:
+    unit: '次'
+    tasks:
+      1:
+        name: '魔纹练习'
+        objective: '完成 {goal} 次附魔台附魔'
+        target: 12
+        duration-minutes: 40
+        material: LAPIS_LAZULI
+        rule:
+          sources: ['enchant']
+          keys: []
+          minimum-level: 1
+      2:
+        name: '秘法淬炼'
+        objective: '完成 {goal} 次要求至少 15 级的附魔'
+        target: 10
+        duration-minutes: 60
+        material: ENCHANTING_TABLE
+        rule:
+          sources: ['enchant']
+          keys: []
+          minimum-level: 15
+      3:
+        name: '星辉铭刻'
+        objective: '完成 {goal} 次要求 30 级的附魔'
+        target: 8
+        duration-minutes: 90
+        material: ENCHANTED_BOOK
+        rule:
+          sources: ['enchant']
+          keys: []
+          minimum-level: 30
+  merchant:
+    unit: '次'
+    tasks:
+      1:
+        name: '物资换金'
+        objective: '完成 {goal} 次获得绿宝石的村民交易'
+        target: 48
+        duration-minutes: 40
+        material: EMERALD
+        rule:
+          sources: ['trade']
+          keys: ['EMERALD']
+      2:
+        name: '集市备粮'
+        objective: '完成 {goal} 次购买食物的村民交易'
+        target: 64
+        duration-minutes: 60
+        material: BREAD
+        rule:
+          sources: ['trade']
+          keys: ['BREAD', 'APPLE', 'COOKED_PORKCHOP', 'COOKED_CHICKEN', 'COOKIE', 'CAKE', 'GOLDEN_CARROT', 'PUMPKIN_PIE', 'RABBIT_STEW', 'SUSPICIOUS_STEW']
+      3:
+        name: '珍品采购'
+        objective: '完成 {goal} 次购买钻石装备或附魔书的交易'
+        target: 24
+        duration-minutes: 90
+        material: DIAMOND_SWORD
+        rule:
+          sources: ['trade']
+          keys: ['DIAMOND_SWORD', 'DIAMOND_PICKAXE', 'DIAMOND_AXE', 'DIAMOND_SHOVEL', 'DIAMOND_HOE', 'DIAMOND_HELMET', 'DIAMOND_CHESTPLATE', 'DIAMOND_LEGGINGS', 'DIAMOND_BOOTS', 'ENCHANTED_BOOK']
+  explorer:
+    unit: '种'
+    tasks:
+      1:
+        name: '踏遍乡野'
+        objective: '到访 {goal} 种不同的主世界群系'
+        target: 5
+        duration-minutes: 45
+        material: MAP
+        rule:
+          sources: ['visit']
+          keys: []
+          environment: 'NORMAL'
+          distinct: true
+      2:
+        name: '下界勘路'
+        objective: '到访 {goal} 种不同的下界群系'
+        target: 4
+        duration-minutes: 60
+        material: COMPASS
+        rule:
+          sources: ['visit']
+          keys: []
+          environment: 'NETHER'
+          distinct: true
+      3:
+        name: '山海行记'
+        objective: '到访 {goal} 种不同群系（维度不限）'
+        target: 12
+        duration-minutes: 100
+        material: SPYGLASS
+        rule:
+          sources: ['visit']
+          keys: []
+          distinct: true

@@ -1,0 +1,276 @@
+prefix: '<dark_gray>[<gradient:#FFD36E:#FF8A65>团队系统</gradient>]</dark_gray> '
+
+# 团队日志中文展示：仅影响菜单，数据库保留原记录；旧 messages.yml 缺失时使用内置默认值。
+team-log:
+  # 无相关成员、操作者缺失、内容清空和无法识别旧记录时的文字，均可自定义。
+  no-target: '—'
+  unknown-actor: '未知玩家'
+  empty-content: '已清空内容'
+  unavailable: '这条旧记录暂无可显示的详情'
+  # 设置开关文字，可改为任意简短中文。
+  enabled: '开启'
+  disabled: '关闭'
+  join-modes:
+    application: '申请加入' # APPLICATION 的显示名称。
+    invite: '仅限邀请' # INVITE 的显示名称。
+  # 操作类型名称：内部英文只作标识，不向玩家显示。
+  actions:
+    invite: '发送邀请'
+    join-accept: '接受邀请'
+    invite-decline: '拒绝邀请'
+    application: '提交申请'
+    application-accept: '同意申请'
+    application-decline: '拒绝申请'
+    role: '职位调整'
+    transfer: '转让队长'
+    kick: '移出成员'
+    leave: '成员退出'
+    rename: '团队改名'
+    notice: '更新公告'
+    description: '更新描述'
+    settings: '更新设置'
+    logo: '更新队标'
+    recruiting: '调整招募'
+    tier: '升级档位'
+    unknown: '团队操作'
+    admin-level: '管理调整等级' # 管理员设置团队等级。
+    admin-experience: '管理调整成长' # 管理员设置当前级成长值。
+    admin-capacity: '管理调整人数' # 管理员设置人数档位。
+  # 详情模板：{player} 是相关成员，{value} 是新队名，{before}/{after} 是人数。
+  details:
+    invite: '邀请 {player} 加入团队'
+    join-accept: '接受邀请并加入团队'
+    invite-decline: '拒绝本次团队邀请'
+    application: '提交了入队申请'
+    application-accept: '同意 {player} 的入队申请'
+    application-decline: '拒绝 {player} 的入队申请'
+    transfer: '将队长转让给 {player}'
+    kick: '将 {player} 移出团队'
+    leave: '主动退出团队'
+    rename: '新队名：{value}'
+    role: '已调整成员职位'
+    logo-default: '已恢复默认队标'
+    logo-custom: '已设置自定义队标'
+    logo: '已更新团队队标'
+    recruiting-on: '已开启招募'
+    recruiting-off: '已停止招募'
+    recruiting: '已调整团队招募状态'
+    tier: '成员上限：{before} 人 → {after} 人'
+    tier-unavailable: '已升级团队人数档位'
+    # {join_mode} 是入队方式，{friendly_fire}/{team_chat} 是对应开关的中文状态。
+    settings: '入队：{join_mode}；友伤：{friendly_fire}；聊天：{team_chat}'
+    settings-unavailable: '已更新团队设置（旧记录缺少具体状态）'
+    admin-level: '管理员将团队设为 {value} 级' # {value} 新等级。
+    admin-experience: '管理员将当前级成长值设为 {value}' # {value} 新成长值。
+    admin-capacity: '管理员将人数上限设为 {value} 人' # {value} 新人数上限。
+
+# 管理员子指令提示，均需 cloudteam.admin；团队可使用纯文本队名或 UUID。
+admin:
+  usage: '<gray>管理命令：</gray><white>/cloudteam admin list [页码]；info 团队；delete 团队 confirm；setlevel 团队 等级；setexp 团队 当前级成长值；setcapacity 团队 人数；prepareupdate</white>' # 完整用法。
+  list-header: '<gray>团队列表 · 第 </gray><white>{page}</white><gray> 页（每页 10 个）</gray>' # {page} 从 1 开始。
+  list-empty: '<gray>本页没有团队。</gray>' # 分页为空。
+  info: '<white>{team}</white> <gray>｜等级 </gray><aqua>{level}</aqua><gray>｜成长 </gray><yellow>{experience}</yellow><gray>｜人数 </gray><white>{members}/{capacity}</white><newline><dark_gray>UUID：{id}</dark_gray>' # 团队快照与精确管理 ID。
+  delete-confirm: '<red>删除将清空成员与职业成长，不退金币。确认请执行：</red><white>/cloudteam admin delete {team} confirm</white>' # 删除二次确认。
+  deleted: '<green>已删除团队：</green><white>{team}</white>' # 删除成功。
+  updated: '<green>已更新团队数据：</green><white>{team}</white>' # 设置成功。
+  invalid-value: '<red>数值不合法：等级须在配置上限内；成长值须小于当前升级门槛（满级只能为 0）；人数为 3～5 且不能少于现有成员。</red>' # 事务拒绝原因。
+  update-preparing: '<yellow>正在关闭团队菜单、结束本服进行中任务并清理计分板，请等待完成提示。</yellow>' # 预备更新开始。
+  update-ready: '<green>本服菜单与任务已清理，可以卸载并更新 CloudTeam；启用新版后恢复服务。</green>' # 清理完成。
+  update-prepared: '<yellow>团队系统正在准备更新，暂时不能打开菜单或接受任务。</yellow>' # 维护期拦截。
+
+general:
+  no-permission: '<red>你没有权限执行这个操作。</red>'
+  player-only: '<red>该操作只能由玩家执行。</red>'
+  player-not-found: '<red>找不到在线玩家：</red><white>{player}</white>'
+  database-loading: '<yellow>数据库仍在初始化，请稍后再试。</yellow>'
+  database-error: '<red>数据库操作失败，请联系管理员查看控制台。</red>'
+  reload-success: '<green>配置与菜单已重载。</green>'
+  player-not-ready: '<yellow>玩家数据尚未加载完成，请稍后再试。</yellow>'
+  not-team-member: '<red>你当前没有加入任何团队。</red>'
+  command-header: '<gradient:#FFD36E:#FF8A65><bold>团队系统命令</bold></gradient>'
+
+profession:
+  required: '<red>创建或加入团队前必须先选择主职业。</red>'
+  selected: '<green>已选择主职业：</green><white>{profession}</white>'
+  already-selected: '<yellow>你的当前主职业已经是 </yellow><white>{profession}</white>'
+  confirm-prompt: '<yellow>请确认是否将主职业设为 </yellow><white>{profession}</white><yellow>。</yellow>'
+  invalid: '<red>未知职业：</red><white>{profession}</white>'
+  level-up: '<gradient:#FFD180:#FF8A65>职业升级！</gradient> <white>{profession}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+
+create:
+  capacity-selected: '<green>已选择 </green><white>{capacity} 人团队档位</white><green>，费用 </green><gold>{cost} 金币</gold><green>。</green>'
+  choose-capacity-first: '<red>请先选择 3 人、4 人或 5 人创建档位。</red>'
+  input-name: '<yellow>请在聊天栏输入团队名称，输入 </yellow><white>T</white><yellow> 取消。</yellow>'
+  name-cancelled: '<yellow>已取消团队名称输入。</yellow>'
+  name-too-short: '<red>团队名称至少需要 </red><white>{min}</white><red> 个可见字符。</red>'
+  name-too-long: '<red>团队名称最多允许 </red><white>{max}</white><red> 个可见字符，颜色代码不计入。</red>'
+  name-blocked-character: '<red>团队名称包含禁止字符：</red><white>{character}</white>'
+  name-invalid-format: '<red>团队名称包含不安全的格式标签或不可用字符。</red>'
+  name-banned-word: '<red>团队名称包含违规词，请重新输入。</red>'
+  name-bold-not-allowed: '<red>团队名称不能使用粗体，请去掉 &l 或 bold 标签。</red>' # 创建及改名粗体拦截提示。
+  name-duplicate: '<red>该团队名称已经被使用。</red>'
+  already-in-team: '<red>你已经加入了一个团队，不能重复创建。</red>'
+  economy-unavailable: '<red>Vault 经济服务不可用，暂时无法创建付费团队。</red>'
+  economy-empty: '<red>经济服务未注册，请联系管理员。</red>'
+  insufficient-funds: '<red>金币不足：需要 </red><gold>{cost}</gold><red>，当前拥有 </red><gold>{balance}</gold><red>。</red>'
+  confirm-title: '创建 {capacity} 人团队'
+  confirm-description: '团队名称：{team_name}'
+  confirm-warning: '将扣除 {cost} 金币并创建团队'
+  success: '<green>团队创建成功：</green><white>{team_name}</white><green>，成员上限 </green><yellow>{capacity}</yellow><green>。</green>'
+  broadcast: '<dark_gray>[</dark_gray><gradient:#FFD36E:#FF8A65>团队系统</gradient><dark_gray>]</dark_gray> <white>{player}</white> <gray>创建了{capacity_name}团队</gray> <white>{team}</white>'
+  failed-refunded: '<red>团队创建失败，已尝试退还金币。</red>'
+  input-expired: '<red>本次创建确认已过期，请重新选择档位。</red>'
+
+checkin:
+  success: '<green>签到成功，团队等级成长 </green><aqua>+{progress}</aqua><green>，当前团队等级 </green><yellow>{level}</yellow><green>。</green>'
+  already-checked-in: '<yellow>你今天已经签到过了，请明天再来。</yellow>'
+  progression-disabled: '<yellow>当前子服未开启职业与团队等级提升。</yellow>'
+  level-up: '<gradient:#69F0AE:#40C4FF>团队升级！</gradient> <white>{team}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+
+member:
+  level-up: '<gradient:#FFD180:#FF8A65>成员升级！</gradient> <white>{team}</white> <gray>你的成员等级</gray> <aqua>{level}</aqua>'
+
+team:
+  level-up: '<gradient:#69F0AE:#40C4FF>团队升级！</gradient> <white>{team}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+  invite-sent: '<green>已向 </green><white>{player}</white><green> 发送团队邀请。</green>'
+  invite-received: '<gold>{team}</gold> <gray>邀请你加入团队，打开团队邀请菜单处理。</gray>'
+  invitation-accepted: '<green>你已加入团队 </green><white>{team}</white><green>。</green>'
+  invitation-declined: '<yellow>已拒绝团队邀请。</yellow>'
+  application-submitted: '<green>已向团队 </green><white>{team}</white><green> 提交入队申请。</green>'
+  application-submitted-admin: '<gold>{player}</gold> <gray>向团队提交了入队申请。</gray>'
+  application-accepted: '<green>已同意 </green><white>{player}</white><green> 的入队申请。</green>'
+  application-declined: '<yellow>已拒绝 </yellow><white>{player}</white><yellow> 的入队申请。</yellow>'
+  transfer-success: '<green>已将队长转让给 </green><white>{player}</white><green>。</green>'
+  kick-success: '<green>已将 </green><white>{player}</white><green> 移出团队。</green>'
+  leave-success: '<yellow>你已退出团队。</yellow>'
+  disband-success: '<red>团队已解散。</red>'
+  notice-updated: '<green>团队公告已更新。</green>'
+  description-updated: '<green>团队描述已更新。</green>'
+  settings-updated: '<green>团队设置已更新。</green>'
+  logo-updated: '<green>团队队标已更新。</green>'
+  logo-hand-empty: '<red>请将队标物品拿在主手后再点击。</red>'
+  logo-preview: '<green>已生成队标预览，点击确认后保存。</green>'
+  name-updated: '<green>团队名称已更新为 </green><white>{team}</white><green>。</green>'
+  input-notice: '<yellow>请在聊天栏输入新公告，输入 T 取消。</yellow>'
+  input-description: '<yellow>请在聊天栏输入新描述，输入 T 取消。</yellow>'
+  input-name: '<yellow>请在聊天栏输入新的团队名称，输入 T 取消。</yellow>'
+  notice-too-long: '<red>团队公告最多 64 个可见字符。</red>'
+  description-too-long: '<red>团队描述最多 48 个可见字符。</red>'
+  target-online: '<green>{player} 已在线，邀请将在 60 秒后失效。</green>'
+  no-permission: '<red>你在当前团队中没有执行该操作的权限。</red>'
+  leader-only: '<red>团队管理仅允许队长打开。</red>'
+  target-not-member: '<red>目标玩家不在你的团队中。</red>'
+  already-in-team: '<red>目标玩家已经加入了一个团队。</red>'
+  team-full: '<red>团队人数已满。</red>'
+  duplicate-pending: '<red>已经存在一条待处理邀请或申请。</red>'
+  recruiting-enabled: '<green>已开启团队招募，团队会优先显示在团队大厅前方。</green>'
+  recruiting-disabled: '<yellow>已停止招募，团队会显示在团队大厅后方。</yellow>'
+  recruiting-closed: '<red>该团队当前已停止招募。</red>'
+  not-found: '<red>目标团队或记录不存在。</red>'
+  expired: '<red>该邀请或申请已经过期。</red>'
+  leader-cannot-leave: '<red>队长必须先转让队长或解散团队。</red>'
+  invalid-target: '<red>无法对该目标执行此操作。</red>'
+  membership-cooldown: '<yellow>团队创建或加入冷却中，还需等待 </yellow><white>{time}</white><yellow>。</yellow>'
+  chat-enabled: '<green>已切换到团队频道。</green>'
+  chat-disabled: '<yellow>已切换到公共频道。</yellow>'
+  chat-unavailable: '<red>团队聊天频道未开启，请先让队长在设置中开启。</red>'
+  chat-format: '<dark_gray>[</dark_gray><aqua>{team}</aqua><dark_gray>]</dark_gray> <white>{player}</white><gray>:</gray> <white>{message}</white>'
+
+team-chat:
+  # 聊天限制提示；{seconds} 剩余秒数，{limit} 最大字符数；不影响公屏和菜单输入。
+  empty: '<yellow>不能发送空的团队消息。</yellow>'
+  too-long: '<yellow>团队消息最多 {limit} 个字符，请缩短后发送。</yellow>'
+  too-fast: '<yellow>团队聊天发送过快，请等待 {seconds} 秒。</yellow>'
+  duplicate: '<yellow>请勿重复发送相同内容，请等待 {seconds} 秒后重试。</yellow>'
+  # 管理员监听必须具备 cloudteam.admin 且手动开启；玩家名/正文始终按纯文本转义。
+  spy-on: '<green>管理员团队聊天监听保持常开。</green>'
+  spy-off: '<green>管理员团队聊天监听保持常开。</green>'
+  spy-always-on: '<green>团队聊天监听由 cloudteam.admin 权限自动常开，退出或重载不会关闭。</green>' # 兼容旧 spy on/off 指令。
+  spy-unavailable: '<yellow>管理员聊天监听已在配置中关闭。</yellow>'
+  spy-usage: '<gray>用法：</gray><white>/cloudteam spy [on|off]</white>'
+  spy-format: '<dark_gray>[</dark_gray><gold>团队监听</gold><dark_gray>][</dark_gray><aqua>{team}</aqua><dark_gray>]</dark_gray> <white>{player}</white><gray>：</gray><white>{message}</white>'
+
+team-task:
+  # 职业委托领取/菜单状态：每天各档一次，按北京时间完成日期计算。
+  wrong-profession: '<yellow>只能接受当前主职业对应的委托，请重新打开任务菜单。</yellow>'
+  daily-completed: '<yellow>该档委托今天已完成，北京时间次日 00:00 后可以再次领取。</yellow>'
+  disabled: '<yellow>当前子服已关闭成长，暂时不能接受或推进职业委托。</yellow>'
+  menu-completed: '<gray>已完成</gray>'
+  menu-available: '<green>可领取</green>'
+  menu-wait: '<gray>➥ 次日 00:00 后可再次领取</gray>'
+  menu-accept: '<green>➥ 点击接受职业委托</green>'
+  accepted: '<green>已接受团队任务：</green><white>{task}</white>'
+  already-active: '<yellow>你已经有一个进行中的团队任务。</yellow>'
+  invalid: '<red>未知的团队任务类型。</red>'
+  none: '<yellow>你当前没有进行中的团队任务。</yellow>'
+  abandoned: '<yellow>已放弃当前团队任务，可以重新选择任务。</yellow>'
+  # 任务提示：普通聊天消息；退服立即结束当前任务，重新上线不恢复。
+  completed: '<green>团队任务已完成：</green><white>{task}</white>'
+  expired: '<yellow>团队任务已超时结束，请重新接受任务。</yellow>'
+  sidebar-unavailable: '<red>任务计分板尚未就绪，请联系服主安装 PacketEvents 2.14.0 并重启服务器。</red>'
+  # 右侧任务栏：MiniMessage 文本；{task} 任务名，{target} 目标说明，
+  # {progress}/{goal} 当前/目标值，{percent} 百分比，{bar} 进度条，
+  # {remaining} 剩余分秒，{started}/{deadline} 北京时间的开始/截止时刻。
+  sidebar:
+    # 标题及分隔线；正文固定分为任务、进度、时间三组，总行数 13。
+    title: '<gradient:#FFE3A3:#B7EDCF><bold>团队任务</bold></gradient>'
+    rule: '<dark_gray> ──────────────── </dark_gray>'
+    task: ' <gold>◆</gold> <white>{task}</white>'
+    # {profession} 职业；{tier} 档位；{unit} 行为计数单位。
+    profession: ' <#B7EDCF>{profession}</#B7EDCF> <dark_gray>·</dark_gray> <gray>{tier}</gray>'
+    target: ' <gray>{target}</gray>'
+    # 两个独立空行使用不同的行 ID，不会合并或出现右侧红色分数。
+    spacer-progress: ''
+    progress: ' <gray>完成</gray> <white>{progress}</white><dark_gray> / </dark_gray><white>{goal}{unit}</white> <dark_gray>·</dark_gray> <#B7EDCF>{percent}%</#B7EDCF>'
+    bar: ' {bar}'
+    spacer-time: ''
+    remaining: ' <gray>剩余</gray> {remaining}'
+    started: ' <dark_gray>开始 {started}</dark_gray>'
+    deadline: ' <dark_gray>截止 {deadline}</dark_gray>'
+    quit-rule: ' <dark_gray>离线即放弃当前任务</dark_gray>'
+    # 12 格进度条单格样式；支持 MiniMessage，不要加入占位符。
+    bar-filled: '<#B7EDCF>▰</#B7EDCF>'
+    bar-empty: '<dark_gray>▱</dark_gray>'
+    # 剩余时间：正常、剩余五分钟以内、剩余一分钟以内，{time} 为分:秒。
+    time-normal: '<#FFE3A3>{time}</#FFE3A3>'
+    time-warning: '<#FFBC70>{time}</#FFBC70>'
+    time-urgent: '<#FF8585>{time}</#FF8585>'
+    legacy-profession: '通用任务'
+
+team-tier:
+  invalid: '<red>该团队档位无效或低于当前档位。</red>'
+  already-max: '<yellow>当前团队已经达到该档位。</yellow>'
+  in-progress: '<yellow>团队档位正在升级，请稍后再试。</yellow>'
+  economy-unavailable: '<red>经济服务不可用，暂时无法升级团队档位。</red>'
+  insufficient-funds: '<red>金币不足：需要补差 </red><gold>{cost}</gold><red>，当前拥有 </red><gold>{balance}</gold><red>。</red>'
+  success: '<green>团队档位升级成功：现在最多可加入 </green><yellow>{capacity}</yellow><green> 人，补款 </green><gold>{cost} 金币</gold><green>。</green>'
+
+menu:
+  checkin-status-done: '<green>今日已签到</green>' # 数据库查询为已签到时的菜单显示。
+  checkin-status-ready: '<yellow>今日未签到</yellow>' # 数据库查询为未签到时的菜单显示。
+  # 菜单身份名称：分别对应 checkin 中的 default/vip/svip 主组；可填写 MiniMessage 文本。
+  group-display:
+    # 普通权限组显示名称，建议 2～12 个可见字符。
+    default: '普通玩家'
+    # VIP 权限组显示名称，建议 2～12 个可见字符。
+    vip: '会员玩家'
+    # SVIP 权限组显示名称，建议 2～12 个可见字符。
+    svip: '永久会员'
+  # 聊天输入结束提示；有效期和取消关键词在 config/menu-interactions.yml 中配置。
+  input-timeout: '<yellow>本次输入已超时，已返回原菜单。</yellow>'
+  input-cancelled: '<yellow>已取消本次输入。</yellow>'
+  unavailable: '<red>菜单 </red><white>{menu}</white><red> 尚未安装或加载失败。</red>'
+  unsupported-action: '<yellow>该菜单功能正在开发中：</yellow><white>{action}</white>'
+  # 外部菜单指令不存在或返回失败时提示；检查是否安装 PlayerMenu 以及玩家是否有其使用权限。
+  external-command-unavailable: '<yellow>游戏菜单暂时无法打开，请联系管理员检查 PlayerMenu 指令与权限。</yellow>'
+  admin-opened: '<green>已为玩家 </green><white>{player}</white><green> 打开菜单。</green>'
+  first-page: '<gray>已经位于第一页。</gray>'
+  last-page: '<gray>已经位于最后一页。</gray>'
+
+hologram:
+  set: '<green>团队榜位置已保存并开始刷新。</green>'
+  removed: '<yellow>团队榜已移除。</yellow>'
+  refreshed: '<green>团队榜已刷新。</green>'
+
+name-progress:
+  shown: '<gray>当前队名：</gray><white>{name}</white>'
