@@ -1,0 +1,73 @@
+# 职业选择二次确认菜单
+menu-version: 2
+title: '<gradient:#8DEBFF:#B9A7FF><bold>确认职业</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>职业确认</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队前置 · 最终确认</dark_gray>'
+      - '<gray>已选择</gray> <white><profession_name></white>'
+      - '<gray>成长行为</gray> <white><profession_metric></white>'
+      - '<gray>确认后将继续完成创建或加入操作</gray>'
+    custom-model-data: 0
+    action: NONE
+  confirm:
+    slot: 20
+    material: WHITE_WOOL
+    isEnchant: false
+    name: '<white><bold>确认选择职业</bold></white>'
+    lore:
+      - '<dark_gray>◆ 确认操作 · 职业绑定</dark_gray>'
+      - '<gray>当前主职业：</gray><white><profession_name></white>'
+      - '<gray>确认后会绑定当前主职业</gray>'
+      - '<gray>后续可在职业界面查看成长进度</gray>'
+      - ''
+      - '<white>➥ 点击确认并继续</white>'
+    custom-model-data: 0
+    action: CONFIRM_PROFESSION
+  cancel:
+    slot: 24
+    material: BLACK_WOOL
+    isEnchant: false
+    name: '<green><bold>重新选择职业</bold></green>'
+    lore:
+      - '<dark_gray>◆ 取消操作 · 返回选择</dark_gray>'
+      - '<gray>返回职业选择界面</gray>'
+      - '<gray>本次不会绑定职业</gray>'
+      - ''
+      - '<green>➥ 点击重新选择</green>'
+    custom-model-data: 0
+    action: BACK
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回主菜单</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>取消当前操作并返回主菜单</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
