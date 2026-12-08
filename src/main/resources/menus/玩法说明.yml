@@ -1,0 +1,131 @@
+# 团队系统玩法说明
+menu-version: 6
+resource-version: 6
+title: '玩法说明'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: BOOK
+    isEnchant: false
+    name: '<gradient:#FFD36E:#FF8A65><bold>团队系统</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 三五好友 · 慢慢生活</dark_gray>'
+      - '<gray>创建一个只属于你们的小团队</gray>'
+      - '<gray>三人团队：</gray><gold><three_player_cost> 金币</gold>'
+      - '<gray>四人团队：</gray><gold><four_player_cost> 金币</gold>'
+      - '<gray>五人团队：</gray><gold><five_player_cost> 金币</gold>'
+      - ''
+      - '<gray>人数档位可由队长补差价升级</gray>'
+      - '<gray>创建或加入成功后冷却 1 小时</gray>'
+    custom-model-data: 0
+    action: NONE
+  profession:
+    slot: 20
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业规则</bold></gradient>'
+    lore:
+      - '<gradient:#80DEEA:#B388FF>◆ 各有热爱</gradient>'
+      - '<gray>创建或加入前先选择主职业</gray>'
+      - '<gray>同队允许重复职业</gray>'
+      - '<gray>职业最高：</gray><aqua>10 级</aqua>'
+      - ''
+      - '<red>离队、被踢或解散后</red>'
+      - '<red>成员与全部职业等级会清空</red>'
+    custom-model-data: 0
+    action: NONE
+  uniqueness:
+    slot: 22
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>队名规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 独一份的名字</dark_gray>'
+      - '<gray>最多 6 个可见字符</gray>'
+      - '<gray>颜色代码不计入名字长度</gray>'
+      - '<gray>名称不能重复，也不能含违规词</gray>'
+      - '<gray>英文名称不区分大小写</gray>'
+    custom-model-data: 0
+    action: NONE
+  safety:
+    slot: 31
+    material: SHIELD
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>数据安全与防刷</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 安心经营你的小队</dark_gray>'
+      - '<gray>重要操作会先请你确认</gray>'
+      - '<gray>有效职业活动才计入成长</gray>'
+      - '<gray>职业经验有每日获取上限</gray>'
+      - '<gray>队名与公告输入不会发到公屏</gray>'
+    custom-model-data: 0
+    action: NONE
+  team-level:
+    slot: 24
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>等级规则</bold></gradient>'
+    lore:
+      - '<gradient:#69F0AE:#40C4FF>◆ 一起变得更好</gradient>'
+      - '<gray>团队最高：</gray><aqua>10 级</aqua>'
+      - '<gray>成员上限：</gray><yellow>团队等级 × 10</yellow>'
+      - '<gray>额外生命：</gray><red>最高 +20</red>'
+      - ''
+      - '<gray>在线时间与职业活动积累成长</gray>'
+      - '<gray>离队后个人成长重新开始</gray>'
+    custom-model-data: 0
+    action: NONE
+  checkin:
+    slot: 29
+    material: CLOCK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>团队签到</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 每天都来见个面</dark_gray>'
+      - '<gray>每人每天可签到一次</gray>'
+      - '<gray>签到奖励用于团队等级成长</gray>'
+      - '<gray>VIP / SVIP 可获得身份加成</gray>'
+    custom-model-data: 0
+    action: NONE
+  team-chat:
+    slot: 33
+    material: BELL
+    isEnchant: false
+    name: '<gradient:#80DEEA:#69F0AE><bold>团队聊天</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 只说给同伴听</dark_gray>'
+      - '<gray>/cloudteam chat 切换团队频道</gray>'
+      - '<gray>发言请留出间隔，避免刷屏</gray>'
+      - '<gray>管理员可按权限开启聊天监听</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队大厅</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

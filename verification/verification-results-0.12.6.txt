@@ -1,0 +1,5 @@
+CloudTeam menus OK: 25
+CloudTeam LiPet style OK
+CloudTeam back navigation OK
+CloudTeam menu action closure OK
+4 menu checks PASS.
