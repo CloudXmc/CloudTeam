@@ -1,0 +1,115 @@
+# 已选择职业后的创建小队菜单：先选择团队规模，再输入队名
+menu-version: 2
+title: '<gradient:#69F0AE:#40C4FF><bold>创建小队</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>选择小队规模</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 创建前置 · 职业与金币</dark_gray>'
+      - '<gray>当前职业</gray> <white><profession_name></white>'
+      - '<gray>职业等级</gray> <yellow><profession_level>/10</yellow>'
+      - '<gray>玩家余额</gray> <gold><player_balance> 金币</gold>'
+      - '<gray>当前选择</gray> <aqua><selected_capacity> 人档位</aqua>'
+      - '<gray>需支付</gray> <gold><capacity_cost> 金币</gold>'
+      - ''
+      - '<gray>选择档位后输入队名，最终确认时才会扣除金币</gray>'
+    custom-model-data: 0
+    action: NONE
+  capacity-three:
+    slot: 20
+    material: IRON_BLOCK
+    isEnchant: false
+    name: '<gradient:#B0BEC5:#78909C><bold>3 人小队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 创建档位 · 轻量小队</dark_gray>'
+      - '<gray>成员上限</gray> <white>3 人</white>'
+      - '<gray>创建费用</gray> <gold>1000 金币</gold>'
+      - '<gray>玩家余额</gray> <white><player_balance> 金币</white>'
+      - '<gray>支付状态</gray> <white><three_player_affordable></white>'
+      - '<gray>当前状态</gray> <white><three_player_selected></white>'
+      - ''
+      - '<gradient:#B0BEC5:#78909C>➥ 点击选择 3 人档位</gradient>'
+    custom-model-data: 0
+    action: 'SELECT_TEAM_CAPACITY:3'
+  capacity-four:
+    slot: 22
+    material: GOLD_BLOCK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>4 人小队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 创建档位 · 标准小队</dark_gray>'
+      - '<gray>成员上限</gray> <white>4 人</white>'
+      - '<gray>创建费用</gray> <gold>5000 金币</gold>'
+      - '<gray>玩家余额</gray> <white><player_balance> 金币</white>'
+      - '<gray>支付状态</gray> <white><four_player_affordable></white>'
+      - '<gray>当前状态</gray> <white><four_player_selected></white>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击选择 4 人档位</gradient>'
+    custom-model-data: 0
+    action: 'SELECT_TEAM_CAPACITY:4'
+  capacity-five:
+    slot: 24
+    material: DIAMOND_BLOCK
+    isEnchant: false
+    name: '<gradient:#80DEEA:#69F0AE><bold>5 人小队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 创建档位 · 完整小队</dark_gray>'
+      - '<gray>成员上限</gray> <white>5 人</white>'
+      - '<gray>创建费用</gray> <gold>10000 金币</gold>'
+      - '<gray>玩家余额</gray> <white><player_balance> 金币</white>'
+      - '<gray>支付状态</gray> <white><five_player_affordable></white>'
+      - '<gray>当前状态</gray> <white><five_player_selected></white>'
+      - ''
+      - '<gradient:#80DEEA:#69F0AE>➥ 点击选择 5 人档位</gradient>'
+    custom-model-data: 0
+    action: 'SELECT_TEAM_CAPACITY:5'
+  input-name:
+    slot: 31
+    material: OAK_SIGN
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>确认档位并输入队名</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 小队创建 · 唯一名称</dark_gray>'
+      - '<gray>已选档位</gray> <aqua><selected_capacity> 人</aqua>'
+      - '<gray>创建费用</gray> <gold><capacity_cost> 金币</gold>'
+      - '<gray>队名最多 6 个可见字符，颜色代码不计入</gray>'
+      - '<gray>队名会去除颜色、首尾空格、检查违规词并查重</gray>'
+      - '<gray>输入 T 可取消本次创建操作</gray>'
+      - '<gray>最终确认并创建成功后才扣除金币</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击输入小队名称</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_NAME
+  cancel:
+    slot: 40
+    material: RED_CONCRETE
+    isEnchant: false
+    name: '<red><bold>取消创建</bold></red>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>不会扣除金币，也不会创建小队</gray>'
+      - ''
+      - '<red>➥ 点击取消并返回</red>'
+    custom-model-data: 0
+    action: CANCEL_PENDING_ACTION
