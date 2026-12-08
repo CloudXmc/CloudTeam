@@ -1,0 +1,91 @@
+# 团队每日签到与 LuckPerms 加成
+menu-version: 5
+resource-version: 5
+title: '团队签到'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: SUNFLOWER
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>今日团队签到</bold></gradient>'
+    lore:
+      - '<gradient:#FFD180:#FF8A65>◆ 今天也来见个面</gradient>'
+      - '<gray>今日状态：</gray><white><checkin_status></white>'
+      - '<gray>当前身份：</gray><yellow><lp_group_display></yellow>'
+      - '<gray>下次签到：</gray><white><next_checkin_time></white>'
+    custom-model-data: 0
+    action: NONE
+  current-reward:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>权限组收益阶梯</bold></gradient>'
+    lore:
+      - '<gradient:#80DEEA:#B388FF>◆ 身份加成</gradient>'
+      - '<gray>当前身份：</gray><yellow><lp_group_display></yellow>'
+      - '<gray>当前倍率：</gray><aqua><checkin_bonus></aqua>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>◆ 每日成长</gradient>'
+      - '<gray>普通玩家：</gray><white><default_team_level_progress></white>'
+      - '<gray>会员玩家：</gray><aqua><vip_team_level_progress></aqua>'
+      - '<gray>永久会员：</gray><light_purple><svip_team_level_progress></light_purple>'
+    custom-model-data: 0
+    action: NONE
+  checkin:
+    slot: 22
+    material: CLOCK
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>立即签到</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 为团队添一份成长</dark_gray>'
+      - '<gray>今日：</gray><white><checkin_status></white>'
+      - '<gray>基础成长：</gray><white><base_team_level_progress></white>'
+      - '<gray>身份加成：</gray><yellow><checkin_bonus></yellow>'
+      - '<gray>本次获得：</gray><aqua><actual_team_level_progress></aqua>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击完成今日签到</gradient>'
+    custom-model-data: 0
+    action: TEAM_CHECKIN
+  rules:
+    slot: 24
+    material: BOOK
+    isEnchant: false
+    name: '<aqua><bold>签到说明</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 签到小贴士</dark_gray>'
+      - '<gray>每名成员每天可以签到一次</gray>'
+      - '<gray>奖励计入团队等级成长</gray>'
+      - '<gray>会员玩家 / 永久会员 享有对应加成</gray>'
+      - '<gray>成员与职业经验不随签到增加</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

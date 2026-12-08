@@ -1,0 +1,71 @@
+# 职业选择二次确认菜单
+menu-version: 5
+resource-version: 4
+title: '确认职业'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>职业确认</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 你的成长方向</dark_gray>'
+      - '<gray>选择职业：</gray><white><profession_name></white>'
+      - '<gray>成长方式：</gray><white><profession_metric></white>'
+    custom-model-data: 0
+    action: NONE
+  confirm:
+    slot: 20
+    material: WHITE_WOOL
+    isEnchant: false
+    name: '<white><bold>确认选择职业</bold></white>'
+    lore:
+      - '<dark_gray>◆ 从这里开始</dark_gray>'
+      - '<gray>主职业：</gray><white><profession_name></white>'
+      - '<gray>确认后继续创建或加入团队</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击确认并继续</gradient>'
+    custom-model-data: 0
+    action: CONFIRM_PROFESSION
+  cancel:
+    slot: 24
+    material: BLACK_WOOL
+    isEnchant: false
+    name: '<green><bold>重新选择职业</bold></green>'
+    lore:
+      - '<dark_gray>◆ 再看看其他方向</dark_gray>'
+      - '<gray>保留当前流程，返回职业选择</gray>'
+      - ''
+      - '<green>➥ 点击重新选择职业</green>'
+    custom-model-data: 0
+    action: BACK
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回主菜单</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回上一级菜单</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

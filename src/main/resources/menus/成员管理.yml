@@ -1,0 +1,74 @@
+# 单个成员管理：队长专属，两项权限操作固定在同一排
+menu-version: 6
+resource-version: 5
+title: '成员管理'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  member:
+    slot: 4
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><member_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 同伴档案</dark_gray>'
+      - '<gray>身份：</gray><white><member_role></white>'
+      - '<gray>职业：</gray><white><profession_name></white>'
+      - '<gray>职业等级：</gray><aqua><profession_level>/10</aqua>'
+      - '<gray>状态：</gray><white><online_status></white>'
+    custom-model-data: 0
+    action: NONE
+  transfer:
+    slot: 21
+    material: GOLDEN_HELMET
+    isEnchant: false
+    name: '<gold><bold>转让队长</bold></gold>'
+    lore:
+      - '<dark_gray>◆ 把小队交给这位同伴</dark_gray>'
+      - '<gray>新队长：</gray><white><member_name></white>'
+      - '<gray>转让后你将成为普通成员</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击进入转让确认</gradient>'
+    custom-model-data: 0
+    action: REQUEST_TRANSFER
+  kick:
+    slot: 23
+    material: IRON_DOOR
+    isEnchant: false
+    name: '<red><bold>移出团队</bold></red>'
+    lore:
+      - '<dark_gray>◆ 与这位同伴道别</dark_gray>'
+      - '<gray>目标成员：</gray><white><member_name></white>'
+      - '<red>对方成员与职业等级会清空</red>'
+      - ''
+      - '<red>➥ 点击进入移出确认</red>'
+    custom-model-data: 0
+    action: REQUEST_KICK
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回成员列表</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回成员列表</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
