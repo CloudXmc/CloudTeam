@@ -1,3 +1,24 @@
+<p align="center">
+  <img src=".github/assets/cloudxmc.png" width="112" alt="CloudXmc">
+</p>
+
+<h1 align="center">CloudTeam</h1>
+
+<p align="center"><strong>CloudTeam 团队系统、人数档位与配套玩法插件。</strong></p>
+
+<p align="center">
+  <img src=".github/assets/cloudxmc-project.svg" alt="服务端插件">
+  <img src=".github/assets/cloudxmc-status.svg" alt="源码迁移">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CloudXmc">组织首页</a> ·
+  <a href="docs/organization/MIGRATION.md">来源与整理记录</a> ·
+  <a href="docs/organization/CONTRIBUTING.zh-CN.md">参与贡献</a>
+</p>
+
+---
+
 ## 当前文档：CloudTeam 0.13.53
 
 完整中文Wiki见 [wiki/README.md](wiki/README.md)，含安装、玩家玩法、指令权限、起床战争建场、规则配置、菜单定制、运维、PAPI/API、30项职业委托及41种默认商品。可用 [离线网页版](wiki/index.html) 搜索与打印。
@@ -485,6 +506,3 @@ target/CloudTeam-0.12.7.jar
 - `cloudteam.chat.bypass` 默认关闭，仅绕过频率和重复限制，不能绕过长度。`config/team-chat.yml` 可调整全部限制及监听总开关，执行 `/cloudteam reload` 生效。
 
 本版验证：18 项独立检查通过；最终 Jar 在 Folia 1.21.11-14 / 529aabc 上启动成功，25/25 菜单加载。三名协议客户端完成 16 项实服检查，包含真实方块放置完成任务、同档拒领、另一档可领、13 行侧栏和监听防刷；只读 SQLite 验证退出后的进阶任务为 ABANDONED。0 点边界、换队、并发领取由临时 SQLite 测试验证，没有修改服务器时钟。尚未做真实图形客户端视觉验收、双服 MySQL 联调、全部职业及森罗实服事件验收或长期压力测试。
-
-
-
