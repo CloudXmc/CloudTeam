@@ -1,0 +1,29 @@
+CloudTeam menus OK: 25
+CloudTeam empty slot: all click types, partial lists, bound teams, other dynamic lists and static navigation PASS
+CloudTeam menu behavior OK
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11�� 12, 2026 6:05:41 ���� com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+��Ϣ: ���ݿ��ʼ����ɣ�SQLITE
+CloudTeam pagination OK
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:/C:/Users/VOS-User/Documents/Codex/2026-11-10/cloudbank-npc-npc-xconomy-playerpoints/work/ce-runtime/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+11�� 12, 2026 6:05:42 ���� com.cloudxmc.cloudteam.storage.DatabaseManager initialize
+��Ϣ: ���ݿ��ʼ����ɣ�SQLITE
+CloudTeam lifecycle OK
+CloudTeam interactions and online minutes OK
+6 targeted regression suites PASS.
+
+Folia 1.21.11-14 / 529aabc protocol runtime: 12 checks PASS, errors empty. Final Jar startup: 25/25 menus PASS, old default create.broadcast backed up and upgraded PASS.
