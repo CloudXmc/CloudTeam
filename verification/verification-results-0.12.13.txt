@@ -1,0 +1,10 @@
+CloudTeam sidebar: compact 9-line layout, cyan/lavender palette, migration/custom preservation, line bounds, 12-cell bar, urgency and 99% boundary OK
+CloudTeam menus OK: 25
+CloudTeam LiPet style OK
+CloudTeam back navigation OK
+CloudTeam menu action closure OK
+CloudTeam menu behavior OK
+
+[Folia 1.21.11-14 / 529aabc runtime]
+25 checks PASS; evidence release-01213-runtime.json.
+Jar SHA256: 0BB9E1E77D47B1A1438DC6D1402BCDA6BA551899F275B56D5142A7129F2A0D6D
