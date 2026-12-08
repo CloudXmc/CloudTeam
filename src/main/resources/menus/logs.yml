@@ -1,0 +1,71 @@
+# 团队操作日志
+menu-version: 1
+resource-version: 1
+title: '<gradient:#D9C7FF:#9D7BFF><bold>团队日志</bold></gradient>'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: WRITTEN_BOOK
+    isEnchant: false
+    name: '<gradient:#D9C7FF:#9D7BFF><bold><team_name> 的日志</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队审计 · 最近记录</dark_gray>'
+      - '<gray>记录加入、退出、踢出与改名</gray>'
+      - '<gray>日志只读，不能手动删除</gray>'
+    custom-model-data: 0
+    action: NONE
+  entry:
+    slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
+    material: PAPER
+    isEnchant: false
+    name: '<gradient:#D9C7FF:#9D7BFF><bold><log_type></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队记录</dark_gray>'
+      - '<gray>操作玩家</gray> <white><log_actor></white>'
+      - '<gray>目标玩家</gray> <white><log_target></white>'
+      - '<gray>发生时间</gray> <white><log_time></white>'
+      - '<gray>详细说明</gray> <gray><log_detail></gray>'
+    custom-model-data: 0
+    action: NONE
+  previous:
+    slot: 47
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>上一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<previous_page_hint>']
+    custom-model-data: 0
+    action: PREVIOUS_PAGE
+  next:
+    slot: 51
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>下一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<next_page_hint>']
+    custom-model-data: 0
+    action: NEXT_PAGE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore: ['<dark_gray>◆ 界面导航</dark_gray>', '<gray>返回团队主页</gray>', '', '<green>➥ 点击返回</green>']
+    custom-model-data: 0
+    action: BACK

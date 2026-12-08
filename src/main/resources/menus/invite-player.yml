@@ -1,0 +1,73 @@
+# 邀请在线玩家
+menu-version: 1
+resource-version: 1
+title: '<gradient:#69F0AE:#40C4FF><bold>邀请成员</bold></gradient>'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>邀请在线玩家</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队集结 · 在线玩家</dark_gray>'
+      - '<gray>当前成员</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>邀请将在 60 秒后过期</gray>'
+      - '<gray>已有团队或无职业的玩家不能加入</gray>'
+    custom-model-data: 0
+    action: NONE
+  entry:
+    slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold><player_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 在线玩家 · 待邀请</dark_gray>'
+      - '<gray>当前职业</gray> <white><profession_name></white>'
+      - '<gray>职业等级</gray> <yellow><profession_level>/10</yellow>'
+      - '<gray>队伍状态</gray> <white><team_status></white>'
+      - ''
+      - '<green>➥ 点击发送团队邀请</green>'
+    custom-model-data: 0
+    action: INVITE_PLAYER
+  previous:
+    slot: 47
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>上一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<previous_page_hint>']
+    custom-model-data: 0
+    action: PREVIOUS_PAGE
+  next:
+    slot: 51
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>下一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<next_page_hint>']
+    custom-model-data: 0
+    action: NEXT_PAGE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore: ['<dark_gray>◆ 界面导航</dark_gray>', '<gray>返回团队主页</gray>', '', '<green>➥ 点击返回</green>']
+    custom-model-data: 0
+    action: BACK

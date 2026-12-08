@@ -1,0 +1,83 @@
+# 单个成员管理：三项权限操作固定在同一排
+menu-version: 2
+resource-version: 1
+title: '<gradient:#8DEBFF:#B9A7FF><bold>成员管理</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  member:
+    slot: 4
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><member_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队员档案 · <member_role></dark_gray>'
+      - '<gray>当前职业</gray> <white><profession_name></white>'
+      - '<gray>职业等级</gray> <yellow><profession_level>/10</yellow>'
+      - '<gray>在线状态</gray> <white><online_status></white>'
+    custom-model-data: 0
+    action: NONE
+  role:
+    slot: 20
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#80DEEA:#88FF88><bold>调整职位</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 权限操作 · 成员职位</dark_gray>'
+      - '<gray>当前职位</gray> <white><member_role></white>'
+      - '<gray>左键晋升，右键降级</gray>'
+      - '<gray>队长与副队长可以调整普通成员</gray>'
+      - ''
+      - '<gradient:#80DEEA:#88FF88>➥ 点击调整成员职位</gradient>'
+    custom-model-data: 0
+    action: CYCLE_MEMBER_ROLE
+  transfer:
+    slot: 22
+    material: GOLDEN_HELMET
+    isEnchant: false
+    name: '<gold><bold>转让队长</bold></gold>'
+    lore:
+      - '<dark_gray>◆ 权限操作 · 队长转让</dark_gray>'
+      - '<gray>将队长职位转让给该成员</gray>'
+      - '<red>转让后你将变为普通成员</red>'
+      - ''
+      - '<gold>➥ 点击进入确认</gold>'
+    custom-model-data: 0
+    action: REQUEST_TRANSFER
+  kick:
+    slot: 24
+    material: IRON_DOOR
+    isEnchant: false
+    name: '<red><bold>移出团队</bold></red>'
+    lore:
+      - '<dark_red>◆ 权限操作 · 移出成员</dark_red>'
+      - '<gray>将该成员移出当前团队</gray>'
+      - '<gray>该成员的个人职业成长会保留</gray>'
+      - ''
+      - '<red>➥ 点击进入确认</red>'
+    custom-model-data: 0
+    action: REQUEST_KICK
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回成员列表</bold></green>'
+    lore: ['<dark_gray>◆ 界面导航</dark_gray>', '<gray>返回团队成员列表</gray>', '', '<green>➥ 点击返回</green>']
+    custom-model-data: 0
+    action: BACK
