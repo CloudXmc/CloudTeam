@@ -1,0 +1,83 @@
+# 团队详情入口：集中查看团队成长、职业与成员
+menu-version: 1
+title: '<gradient:#8DEBFF:#B9A7FF><bold>团队详情</bold></gradient>'
+size: 45
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队详情 · 成长总览</dark_gray>'
+      - '<gray>团队等级</gray> <aqua><team_level>/10</aqua>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>成员等级上限</gray> <white><member_level_cap>/100</white>'
+      - '<gray>生命加成</gray> <red>+<health_bonus></red>'
+      - '<gray>团队描述</gray> <white><team_description></white>'
+    custom-model-data: 0
+    action: NONE
+  team-level:
+    slot: 20
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>团队等级</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队成长 · 等级进度</dark_gray>'
+      - '<gray>团队等级</gray> <aqua><team_level>/10</aqua>'
+      - '<gray>等级成长</gray> <white><team_experience>/<team_required></white>'
+      - '<gray>成员等级上限</gray> <yellow><member_level_cap>/100</yellow>'
+      - '<gray>生命加成</gray> <red>+<health_bonus></red>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击查看团队等级</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_LEVEL
+  professions:
+    slot: 22
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业养成</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队分工 · 个人职业</dark_gray>'
+      - '<gray>当前职业</gray> <white><profession_name></white>'
+      - '<gray>职业等级</gray> <yellow><profession_level>/10</yellow>'
+      - '<gray>经验进度</gray> <white><profession_experience>/<profession_required></white>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看职业进度</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSIONS
+  members:
+    slot: 24
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>成员列表</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队名册 · 在线状态</dark_gray>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>职业</gray> <white><profession_summary></white>'
+      - '<gray>在线</gray> <green><online_member_count></green> <gray>人</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击查看成员列表</gradient>'
+    custom-model-data: 0
+    action: OPEN_MEMBERS
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回团队主页</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队主页</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
