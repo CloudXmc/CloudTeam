@@ -1,0 +1,137 @@
+# 团队大厅：/team menu 首先选择团队
+menu-version: 7
+resource-version: 6
+title: '选择团队'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: PAINTING
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>团队大厅</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 三五好友 · 一起生活</dark_gray>'
+      - '<gray>找一个合拍的小队，一起安家</gray>'
+      - '<gray>也可以创建属于你们的团队</gray>'
+    custom-model-data: 0
+    action: NONE
+  team-entry:
+    slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队档案</dark_gray>'
+      - '<gray>队长：</gray><white><leader_name></white>'
+      - '<gray>人数：</gray><yellow><member_count>/<member_limit></yellow> <dark_gray>·</dark_gray> <gray>等级：</gray><aqua><team_level>/10</aqua>'
+      - '<gray>招募：</gray><white><recruiting_state></white>'
+      - '<gray>加入：</gray><white><join_mode></white>'
+      - ''
+      - '<gray><team_description></gray>'
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击查看团队</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_VIEW
+  previous:
+    slot: 47
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>上一页</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 翻阅列表</dark_gray>'
+      - '<gray>当前页：</gray><white><page>/<pages></white>'
+      - ''
+      - '<previous_page_hint>'
+    custom-model-data: 0
+    action: PREVIOUS_PAGE
+  search:
+    slot: 48
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>筛选团队</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 寻找同伴</dark_gray>'
+      - '<gray>当前：</gray><white><team_filter></white>'
+      - '<gray>下一个：</gray><white><next_filter></white>'
+      - ''
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击切换筛选</gradient>'
+    custom-model-data: 0
+    action: CYCLE_TEAM_FILTER
+  close:
+    slot: 50
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<red><bold>关闭</bold></red>'
+    lore:
+      - '<dark_gray>◆ 暂时告别</dark_gray>'
+      - '<gray>关闭当前菜单</gray>'
+      - ''
+      - '<red>➥ 点击关闭</red>'
+    custom-model-data: 0
+    action: CLOSE
+  my-team-or-create:
+    slot: 49
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold><primary_action></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 你的团队</dark_gray>'
+      - '<gray><primary_action_description></gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击<primary_action></gradient>'
+    custom-model-data: 0
+    action: OPEN_MY_TEAM_OR_CREATE
+  next:
+    slot: 51
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>下一页</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 翻阅列表</dark_gray>'
+      - '<gray>当前页：</gray><white><page>/<pages></white>'
+      - ''
+      - '<next_page_hint>'
+    custom-model-data: 0
+    action: NEXT_PAGE
+  invitations:
+    slot: 46
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>团队邀请</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 好友来信</dark_gray>'
+      - '<gray>待处理：</gray><yellow><invitation_count> 条</yellow>'
+      - '<gray>查看邀请你的团队</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看邀请</gradient>'
+    custom-model-data: 0
+    action: OPEN_INVITATIONS
+  help:
+    slot: 52
+    material: BOOK
+    isEnchant: false
+    name: '<gradient:#B388FF:#FF80AB><bold>玩法说明</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 初来乍到</dark_gray>'
+      - '<gray>了解组队、职业与成长规则</gray>'
+      - '<gray>和朋友一起开始新的生活</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看玩法说明</gradient>'
+    custom-model-data: 0
+    action: OPEN_HELP

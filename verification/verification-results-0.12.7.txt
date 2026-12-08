@@ -1,0 +1,7 @@
+Task variety PASS: 30 distinct/harder goals, source/material/level/dimension filters, concurrent biome dedup/lifecycle, legacy/custom migration, Chinese identities.
+CloudTeam profession tasks: 10 professions, 30 tasks, daily tiers, midnight, team reset and concurrency OK
+CloudTeam task session OK
+CloudTeam menus OK: 25
+CloudTeam LiPet style OK
+CloudTeam back navigation OK
+CloudTeam menu action closure OK
