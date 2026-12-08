@@ -1,0 +1,26 @@
+# 仅供识别 0.12.4～0.12.12 内置侧栏，不是玩家配置；完整匹配才升级。
+# 标题及分隔线；正文固定分为任务、进度、时间三组，总行数 13。
+title: '<gradient:#FFE3A3:#B7EDCF><bold>团队任务</bold></gradient>'
+rule: '<dark_gray> ──────────────── </dark_gray>'
+task: ' <gold>◆</gold> <white>{task}</white>'
+# {profession} 职业；{tier} 档位；{unit} 行为计数单位。
+profession: ' <#B7EDCF>{profession}</#B7EDCF> <dark_gray>·</dark_gray> <gray>{tier}</gray>'
+target: ' <gray>{target}</gray>'
+# 两个独立空行使用不同的行 ID，不会合并或出现右侧红色分数。
+spacer-progress: ''
+progress: ' <gray>完成</gray> <white>{progress}</white><dark_gray> / </dark_gray><white>{goal}{unit}</white> <dark_gray>·</dark_gray> <#B7EDCF>{percent}%</#B7EDCF>'
+bar: ' {bar}'
+spacer-time: ''
+remaining: ' <gray>剩余</gray> {remaining}'
+started: ' <dark_gray>开始 {started}</dark_gray>'
+deadline: ' <dark_gray>截止 {deadline}</dark_gray>'
+quit-rule: ' <dark_gray>离线即放弃当前任务</dark_gray>'
+# 12 格进度条单格样式；支持 MiniMessage，不要加入占位符。
+bar-filled: '<#B7EDCF>▰</#B7EDCF>'
+bar-empty: '<dark_gray>▱</dark_gray>'
+# 剩余时间：正常、剩余五分钟以内、剩余一分钟以内，{time} 为分:秒。
+time-normal: '<#FFE3A3>{time}</#FFE3A3>'
+time-warning: '<#FFBC70>{time}</#FFBC70>'
+time-urgent: '<#FF8585>{time}</#FF8585>'
+legacy-profession: '通用任务'
+

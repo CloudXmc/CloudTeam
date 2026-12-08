@@ -1,0 +1,8 @@
+[CloudTeamSidebarBarVerification]
+Sidebar bar: 38 checks PASS
+[CloudTeamSidebarVerification]
+CloudTeam sidebar: spaced 12-line layout, cyan/lavender palette, migration/custom preservation, line bounds, 25-cell bar, urgency and 99% boundary OK
+[CloudTeamMenuProgressVerification]
+Menu progress: 80 checks PASS
+[CloudTeamTaskSessionVerification]
+CloudTeam task session OK
