@@ -1,0 +1,114 @@
+package com.cloudxmc.cloudteam.config;
+
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public final class CloudTeamConfig {
+
+    private final JavaPlugin plugin;
+    private volatile StorageSettings storage;
+    private volatile TeamSettings team;
+    private volatile CheckinSettings checkin;
+    private volatile String serverId;
+    private volatile boolean maintenanceServer;
+    private volatile boolean professionsProgressionEnabled;
+    private volatile boolean economyEnabled;
+    private volatile boolean requireVault;
+
+    public CloudTeamConfig(JavaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    public void load() {
+        plugin.saveDefaultConfig();
+        plugin.reloadConfig();
+        FileConfiguration config = plugin.getConfig();
+        serverId = config.getString("server-id", "server");
+        maintenanceServer = config.getBoolean("maintenance-server", true);
+        professionsProgressionEnabled = config.getBoolean("professions.progression-enabled", true);
+        economyEnabled = config.getBoolean("economy.enabled", true);
+        requireVault = config.getBoolean("economy.require-vault", true);
+
+        StorageSettings.Type storageType;
+        try {
+            storageType = StorageSettings.Type.valueOf(
+                    config.getString("storage.type", "sqlite").toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            storageType = StorageSettings.Type.SQLITE;
+        }
+        StorageSettings.MysqlSettings mysql = new StorageSettings.MysqlSettings(
+                config.getString("storage.mysql.host", "127.0.0.1"),
+                Math.max(1, config.getInt("storage.mysql.port", 3306)),
+                config.getString("storage.mysql.database", "cloudteam"),
+                config.getString("storage.mysql.username", "root"),
+                config.getString("storage.mysql.password", ""),
+                config.getBoolean("storage.mysql.use-ssl", false),
+                Math.max(1000, config.getInt("storage.mysql.connection-timeout-ms", 5000)),
+                config.getString("storage.mysql.driver-jar",
+                        "lib/mariadb-java-client-3.4.1.jar"),
+                config.getString("storage.mysql.driver-download-url",
+                        "https://repo1.maven.org/maven2/org/mariadb/jdbc/"
+                                + "mariadb-java-client/3.4.1/mariadb-java-client-3.4.1.jar"));
+        storage = new StorageSettings(
+                storageType,
+                config.getString("storage.sqlite-file", "cloudteam.db"),
+                mysql,
+                Math.max(0, config.getInt("database.write-retries", 3)),
+                Math.max(1000L, config.getLong("database.operation-timeout-ms", 8000L)));
+
+        int maxLevel = Math.clamp(config.getInt("team.max-level", 10), 1, 10);
+        List<Long> requirements = new ArrayList<>();
+        for (Integer value : config.getIntegerList("team.level-required-experience")) {
+            requirements.add(Math.max(0L, value.longValue()));
+        }
+        while (requirements.size() < maxLevel) requirements.add(0L);
+        team = new TeamSettings(
+                maxLevel,
+                Math.max(0, config.getInt("team.health-per-level", 2)),
+                List.copyOf(requirements),
+                true);
+        checkin = new CheckinSettings(
+                Math.max(0L, config.getLong("checkin.default-progress", 50L)),
+                Math.max(0.0D, config.getDouble("checkin.vip-multiplier", 1.25D)),
+                Math.max(0.0D, config.getDouble("checkin.svip-multiplier", 1.50D)),
+                config.getString("checkin.default-group", "default"),
+                config.getString("checkin.vip-group", "vip"),
+                config.getString("checkin.svip-group", "svip"));
+    }
+
+    public StorageSettings storage() {
+        return storage;
+    }
+
+    public TeamSettings team() {
+        return team;
+    }
+
+    public CheckinSettings checkin() {
+        return checkin;
+    }
+
+    public String serverId() {
+        return serverId;
+    }
+
+    public boolean maintenanceServer() {
+        return maintenanceServer;
+    }
+
+    public boolean professionsProgressionEnabled() {
+        return professionsProgressionEnabled;
+    }
+
+    public boolean economyEnabled() {
+        return economyEnabled;
+    }
+
+    public boolean requireVault() {
+        return requireVault;
+    }
+}
