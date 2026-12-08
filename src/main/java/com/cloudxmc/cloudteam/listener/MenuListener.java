@@ -1,0 +1,62 @@
+package com.cloudxmc.cloudteam.listener;
+
+import com.cloudxmc.cloudteam.CloudTeamPlugin;
+import com.cloudxmc.cloudteam.gui.CloudTeamMenuHolder;
+import com.cloudxmc.cloudteam.gui.MenuDefinition;
+import com.cloudxmc.cloudteam.gui.MenuItemDefinition;
+import com.cloudxmc.cloudteam.scheduler.SchedulerUtil;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.InventoryHolder;
+
+public final class MenuListener implements Listener {
+
+    private final CloudTeamPlugin plugin;
+
+    public MenuListener(CloudTeamPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
+    public void onInventoryClick(InventoryClickEvent event) {
+        InventoryHolder holder = event.getInventory().getHolder();
+        if (!(holder instanceof CloudTeamMenuHolder menuHolder)) {
+            return;
+        }
+        event.setCancelled(true);
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        if (event.getClickedInventory() == null
+                || !event.getClickedInventory().equals(event.getInventory())) {
+            return;
+        }
+        MenuDefinition definition = plugin.menuConfig().menu(menuHolder.pageKey());
+        if (definition == null) return;
+        MenuItemDefinition item = definition.itemsBySlot().get(event.getRawSlot());
+        if (item == null) return;
+        String action = item.action(event.getClick());
+        if (plugin.menuService() == null) {
+            plugin.messages().send(player, "general.database-loading", java.util.Map.of());
+            return;
+        }
+        plugin.menuService().handleAction(player, menuHolder, action);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
+    public void onInventoryDrag(InventoryDragEvent event) {
+        if (event.getInventory().getHolder() instanceof CloudTeamMenuHolder) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        if (plugin.menuService() != null) {
+            plugin.menuService().clearState(event.getPlayer().getUniqueId());
+        }
+    }
+}

@@ -1,0 +1,143 @@
+package com.cloudxmc.cloudteam;
+
+import com.cloudxmc.cloudteam.command.TeamCommand;
+import com.cloudxmc.cloudteam.command.TeamTabCompleter;
+import com.cloudxmc.cloudteam.config.CloudTeamConfig;
+import com.cloudxmc.cloudteam.config.CreationSettings;
+import com.cloudxmc.cloudteam.config.MessageService;
+import com.cloudxmc.cloudteam.config.TeamNameRules;
+import com.cloudxmc.cloudteam.economy.TeamEconomy;
+import com.cloudxmc.cloudteam.economy.VaultEconomy;
+import com.cloudxmc.cloudteam.gui.MenuConfigService;
+import com.cloudxmc.cloudteam.gui.MenuService;
+import com.cloudxmc.cloudteam.listener.MenuChatListener;
+import com.cloudxmc.cloudteam.listener.MenuListener;
+import com.cloudxmc.cloudteam.scheduler.SchedulerUtil;
+import com.cloudxmc.cloudteam.service.LuckPermsService;
+import com.cloudxmc.cloudteam.service.TeamNameValidator;
+import com.cloudxmc.cloudteam.service.TeamService;
+import com.cloudxmc.cloudteam.storage.DatabaseManager;
+import com.cloudxmc.cloudteam.storage.TeamRepository;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class CloudTeamPlugin extends JavaPlugin {
+
+    private CloudTeamConfig settings;
+    private CreationSettings creationSettings;
+    private TeamNameRules nameRules;
+    private MessageService messages;
+    private MenuConfigService menuConfig;
+    private DatabaseManager database;
+    private TeamService teamService;
+    private MenuService menuService;
+    private TeamEconomy economy;
+    private LuckPermsService luckPerms;
+
+    @Override
+    public void onEnable() {
+        SchedulerUtil.initialize(this);
+        settings = new CloudTeamConfig(this);
+        settings.load();
+        messages = new MessageService(this);
+        messages.load();
+        creationSettings = new CreationSettings(this);
+        creationSettings.load();
+        nameRules = new TeamNameRules(this);
+        nameRules.load();
+        economy = settings.economyEnabled() ? VaultEconomy.hook()
+                : new VaultEconomy.UnavailableEconomy();
+        luckPerms = new LuckPermsService(settings.checkin());
+        menuConfig = new MenuConfigService(this);
+        menuConfig.load();
+
+        registerCommand();
+        getServer().getPluginManager().registerEvents(new MenuListener(this), this);
+        getServer().getPluginManager().registerEvents(new MenuChatListener(this), this);
+        initializeStorage();
+
+        getLogger().info("CloudTeam 已启用，Folia=" + SchedulerUtil.isFolia()
+                + "，经济=" + economy.providerName());
+    }
+
+    @Override
+    public void onDisable() {
+        if (database != null) database.close();
+    }
+
+    public void reloadAll() {
+        settings.load();
+        messages.load();
+        creationSettings.load();
+        nameRules.load();
+        menuConfig.load();
+        economy = settings.economyEnabled() ? VaultEconomy.hook()
+                : new VaultEconomy.UnavailableEconomy();
+        luckPerms = new LuckPermsService(settings.checkin());
+        if (database != null && database.ready()) {
+            rebuildServices();
+        }
+        // 存储类型、MySQL 连接与数据库表结构变更需要重启服务器生效。
+    }
+
+    public TeamService teamService() {
+        return teamService;
+    }
+
+    public MenuService menuService() {
+        return menuService;
+    }
+
+    public MenuConfigService menuConfig() {
+        return menuConfig;
+    }
+
+    public MessageService messages() {
+        return messages;
+    }
+
+    private void registerCommand() {
+        PluginCommand command = getCommand("cloudteam");
+        if (command == null) {
+            getLogger().severe("无法注册 /cloudteam 命令");
+            return;
+        }
+        command.setExecutor(new TeamCommand(this));
+        command.setTabCompleter(new TeamTabCompleter());
+    }
+
+    private void initializeStorage() {
+        database = new DatabaseManager(this, settings);
+        SchedulerUtil.runAsync(() -> {
+            try {
+                database.initialize();
+                rebuildServices();
+                getLogger().info("CloudTeam 数据服务已就绪");
+            } catch (Throwable throwable) {
+                getLogger().severe("数据库初始化失败：" + throwable.getMessage());
+                throwable.printStackTrace();
+            }
+        });
+    }
+
+    private void rebuildServices() {
+        TeamRepository repository = new TeamRepository(database, settings.team());
+        TeamNameValidator validator = new TeamNameValidator(nameRules);
+        teamService = new TeamService(
+                settings,
+                creationSettings,
+                validator,
+                repository,
+                economy,
+                luckPerms);
+        menuService = new MenuService(
+                this,
+                menuConfig,
+                messages,
+                teamService,
+                economy,
+                luckPerms,
+                creationSettings,
+                settings.checkin());
+    }
+}
