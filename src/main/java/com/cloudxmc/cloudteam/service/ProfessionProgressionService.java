@@ -1,0 +1,100 @@
+package com.cloudxmc.cloudteam.service;
+
+import com.cloudxmc.cloudteam.CloudTeamPlugin;
+import com.cloudxmc.cloudteam.model.ProfessionGainResult;
+import com.cloudxmc.cloudteam.model.ProfessionType;
+import com.cloudxmc.cloudteam.scheduler.SchedulerUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class ProfessionProgressionService {
+
+    private final CloudTeamPlugin plugin;
+    private final TeamService teamService;
+    private final MemberProgressionService memberProgressionService;
+    private final ConcurrentHashMap<UUID, ProfessionType> selectedProfessions =
+            new ConcurrentHashMap<>();
+
+    public ProfessionProgressionService(
+            CloudTeamPlugin plugin,
+            TeamService teamService,
+            MemberProgressionService memberProgressionService
+    ) {
+        this.plugin = plugin;
+        this.teamService = teamService;
+        this.memberProgressionService = memberProgressionService;
+    }
+
+    public void refresh(UUID playerUuid, String playerName) {
+        teamService.loadSnapshot(playerUuid, playerName)
+                .whenComplete((snapshot, throwable) -> {
+                    if (throwable != null) return;
+                    if (snapshot.profile().profession() == null) {
+                        selectedProfessions.remove(playerUuid);
+                    } else {
+                        selectedProfessions.put(
+                                playerUuid, snapshot.profile().profession());
+                    }
+                });
+    }
+
+    public void setSelected(UUID playerUuid, ProfessionType profession) {
+        selectedProfessions.put(playerUuid, profession);
+    }
+
+    public void clear(UUID playerUuid) {
+        selectedProfessions.remove(playerUuid);
+    }
+
+    public void award(Player player, ProfessionType profession) {
+        if (selectedProfessions.get(player.getUniqueId()) != profession) return;
+        award(player.getUniqueId(), player.getName(), profession);
+    }
+
+    public void award(UUID playerUuid, String playerName, ProfessionType profession) {
+        if (selectedProfessions.get(playerUuid) != profession) return;
+        long amount = plugin.config().professions().actionExperience(profession.id());
+        if (amount <= 0L) return;
+        teamService.gainProfessionExperience(
+                        playerUuid, playerName, profession, amount)
+                .whenComplete((result, throwable) -> {
+                    if (throwable != null
+                            || result.status() != ProfessionGainResult.Status.SUCCESS) {
+                        return;
+                    }
+                    memberProgressionService.awardProfessionActivity(
+                            playerUuid, result.gainedExperience());
+                    for (int level = result.oldLevel() + 1;
+                         level <= result.newLevel();
+                         level++) {
+                        var commands = plugin.config().professions()
+                                .commandsFor(profession.id(), level);
+                        if (commands.isEmpty()) continue;
+                        int milestoneLevel = level;
+                        teamService.claimProfessionMilestone(
+                                        playerUuid, profession, milestoneLevel)
+                                .whenComplete((claimed, error) -> {
+                                    if (error != null || !Boolean.TRUE.equals(claimed)) return;
+                                    for (String command : commands) {
+                                        String resolved = command.replace(
+                                                "{player}", playerName);
+                                        SchedulerUtil.runGlobal(() ->
+                                                Bukkit.dispatchCommand(
+                                                        Bukkit.getConsoleSender(), resolved));
+                                    }
+                                });
+                    }
+                    if (result.newLevel() <= result.oldLevel()) return;
+                    Player player = Bukkit.getPlayer(playerUuid);
+                    if (player == null) return;
+                    SchedulerUtil.runAtEntity(player, () -> plugin.messages().send(
+                            player, "profession.level-up", Map.of(
+                                    "profession", profession.displayName(),
+                                    "level", String.valueOf(result.newLevel()))));
+                });
+    }
+}

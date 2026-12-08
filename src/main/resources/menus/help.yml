@@ -1,0 +1,181 @@
+# 团队系统玩法说明
+menu-version: 1
+title: '<gradient:#8DEBFF:#B9A7FF><bold>玩法说明</bold></gradient>'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: BOOK
+    isEnchant: false
+    name: '<gradient:#FFD36E:#FF8A65><bold>团队系统</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 小型团队 · 养老生存</dark_gray>'
+      - '<gray>创建时选择 3 人、4 人或 5 人档位</gray>'
+      - '<gray>3 人 1000 金币 · 4 人 5000 金币 · 5 人 10000 金币</gray>'
+      - '<gray>档位费用在最终创建成功时一次性扣除</gray>'
+      - '<gray>没有每日维护费、公会等级与复杂战场</gray>'
+      - '<gray>围绕职业成长和日常生存展开</gray>'
+    custom-model-data: 0
+    action: NONE
+  profession:
+    slot: 20
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 创建或加入团队前必须选择职业</dark_gray>'
+      - '<gray>十个职业均为三字名称</gray>'
+      - '<gray>每个职业独立计算经验，最高 10 级</gray>'
+      - '<red>退出、被踢或团队解散会清空全部职业等级</red>'
+      - '<green>团队允许重复职业，不限制职业组合</green>'
+    custom-model-data: 0
+    action: NONE
+  uniqueness:
+    slot: 21
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>队名规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队伍名称 · 全服唯一</dark_gray>'
+      - '<gray>队名可见长度最多 6 个字符</gray>'
+      - '<gray>MiniMessage 与传统颜色代码不计入长度</gray>'
+      - '<gray>比较前会去除颜色代码与首尾空格</gray>'
+      - '<gray>创建与改名都会检查服务器违规词列表</gray>'
+      - '<gray>英文不区分大小写</gray>'
+      - '<gray>创建和改名都会执行事务级查重</gray>'
+    custom-model-data: 0
+    action: NONE
+  logo:
+    slot: 22
+    material: ITEM_FRAME
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>队标规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 任意物品 · 完整保存</dark_gray>'
+      - '<gray>支持手持物品、队长头颅和默认图标</gray>'
+      - '<gray>CraftEngine 自定义模型会完整保留</gray>'
+      - '<gray>队标仅作为菜单图标，不可取出</gray>'
+    custom-model-data: 0
+    action: NONE
+  safety:
+    slot: 23
+    material: SHIELD
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>数据安全与防刷</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 自动保存 · 合法行为统计</dark_gray>'
+      - '<gray>所有团队与职业操作经过事务校验</gray>'
+      - '<gray>退出、踢出和解散都需要二次确认</gray>'
+      - '<gray>邀请在 60 秒后自动失效</gray>'
+      - '<gray>重复放置方块不会无限获得经验</gray>'
+      - '<gray>自然矿物、成熟作物和真实钓获才计数</gray>'
+      - '<gray>森罗料理只统计成功出餐，搅拌本身不计经验</gray>'
+      - '<gray>每名玩家设有每日职业经验上限</gray>'
+    custom-model-data: 0
+    action: NONE
+  team-level:
+    slot: 24
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>等级规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队与成员等级</dark_gray>'
+      - '<gray>团队等级最高 10 级</gray>'
+      - '<gray>成员等级上限 = 团队等级 × 10</gray>'
+      - '<gray>1 级团队最高 10 级，10 级团队最高 100 级</gray>'
+      - '<gray>每级团队等级增加 2 点生命上限</gray>'
+      - '<gray>10 级团队最多增加 20 点生命上限</gray>'
+      - '<gray>团队签到只增加团队等级成长值</gray>'
+      - '<gray>签到不会增加成员个人等级或职业经验</gray>'
+    custom-model-data: 0
+    action: NONE
+  checkin:
+    slot: 29
+    material: CLOCK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>团队签到</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 每日签到 · 团队成长</dark_gray>'
+      - '<gray>每名成员每天可以签到一次</gray>'
+      - '<gray>签到只增加团队等级成长值</gray>'
+      - '<gray>VIP / SVIP 根据 LuckPerms 主组获得加成</gray>'
+      - '<gray>签到不会增加个人等级或职业经验</gray>'
+    custom-model-data: 0
+    action: NONE
+  professions-first-row:
+    slot: 30
+    material: ENCHANTED_BOOK
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业列表 · 上</bold></gradient>'
+    lore:
+      - '<gray>建筑师、钓鱼佬、采矿家</gray>'
+      - '<gray>农场主、狩猎者</gray>'
+      - '<gray>全部职业最高 10 级</gray>'
+    custom-model-data: 0
+    action: NONE
+  member-growth:
+    slot: 31
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#80DEEA:#69F0AE><bold>成员成长</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 在线时间 · 成员等级</dark_gray>'
+      - '<gray>成员在线与合法职业活动会获得成长</gray>'
+      - '<gray>每人每天都有成员经验上限</gray>'
+      - '<gray>成员等级上限 = 团队等级 × 10</gray>'
+      - '<gray>退出或解散后成员成长会清空</gray>'
+    custom-model-data: 0
+    action: NONE
+  professions-second-row:
+    slot: 32
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>职业列表 · 下</bold></gradient>'
+    lore:
+      - '<gray>料理师（森罗联动）、锻造师、附魔师</gray>'
+      - '<gray>杂货商、探险家</gray>'
+      - '<gray>选择适合自己的养老玩法</gray>'
+    custom-model-data: 0
+    action: NONE
+  team-size:
+    slot: 33
+    material: CHEST
+    isEnchant: false
+    name: '<gradient:#D9C7FF:#9D7BFF><bold>团队档位</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 3 / 4 / 5 人团队</dark_gray>'
+      - '<gray>3 人团队创建费用 1000 金币</gray>'
+      - '<gray>4 人团队创建费用 5000 金币</gray>'
+      - '<gray>5 人团队创建费用 10000 金币</gray>'
+      - '<gray>费用只在最终创建成功时扣除</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队系统主菜单</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK
