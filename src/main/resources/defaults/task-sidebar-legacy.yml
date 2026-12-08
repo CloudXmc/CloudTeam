@@ -1,0 +1,13 @@
+# 仅供识别 0.12.2～0.12.3 内置侧栏样式，不是玩家配置。
+# 完全一致才自动升级，存在自定义内容则保留；升级前备份整个 messages.yml。
+title: '<gradient:#8DEBFF:#B9A7FF><bold>团队任务</bold></gradient>'
+rule: '<dark_gray>────────────────</dark_gray>'
+task: '<gray>任务</gray> <white>{task}</white>'
+target: '<gray>目标</gray> <white>{target}</white>'
+progress: '<gray>进度</gray> <aqua>{progress}</aqua><dark_gray>/</dark_gray><aqua>{goal}</aqua>'
+bar: '{bar} <gray>{percent}%</gray>'
+remaining: '<gray>剩余</gray> <yellow>{remaining}</yellow>'
+started: '<gray>开始</gray> <white>{started}</white>'
+deadline: '<gray>截止</gray> <red>{deadline}</red>'
+quit-rule: '<dark_gray>退出游戏即中止任务</dark_gray>'
+

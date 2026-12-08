@@ -1,0 +1,45 @@
+# 团队名称规则
+team-name:
+  min-visible-length: 2 # 可见字符最少数量，整数至少 1；颜色代码不计入。
+  max-visible-length: 6 # 可见字符最多数量，应不小于 min-visible-length。
+  allow-color-codes: true # 是否允许安全颜色与格式标签；布尔值。
+  allow-bold: false # 是否允许粗体，默认 false，禁止 &l、<bold>、<b> 及其别名格式。
+  color-codes-count-toward-length: false
+  trim-whitespace: true
+  collapse-consecutive-spaces: true
+  strip-invisible-characters: true
+  unicode-normal-form: NFKC
+  blocked-characters:
+    - '%'
+    - '{'
+    - '}'
+  allowed-mini-message-tags:
+    - color
+    - colour
+    - gradient
+    - rainbow
+    - reset
+    - bold
+    - italic
+    - underlined
+    - strikethrough
+
+  uniqueness:
+    ignore-case: true
+    compare-plain-text: true
+    normalize-whitespace: true
+
+  banned-word:
+    enabled: true # 创建和改名是否检查敏感词；布尔值，建议 true。
+    ignore-case: true
+    remove-spaces-when-checking: true
+    remove-punctuation-when-checking: true
+    # 自定义敏感词字符串列表，包含即拒绝；会去颜色、全半角统一、忽略大小写及零宽字符。
+    # 可继续添加服务器实际禁词；空列表表示不启用普通词匹配。
+    words:
+      - 管理员
+      - 官方
+      - 服主
+      - 傻逼
+      - 操你妈
+    patterns: [] # 可选 Java 正则列表，默认空；无效正则忽略，请只使用可信且简单的正则。
