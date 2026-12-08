@@ -1,0 +1,115 @@
+# 团队基础设置菜单：只保留团队规则入口，队标统一从团队管理进入
+menu-version: 7
+resource-version: 7
+title: '团队设置'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: COMPARATOR
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 按你们的习惯来</dark_gray>'
+      - '<gray>团队：</gray><white><team_name></white>'
+      - '<gray>队长：</gray><white><leader_name></white>'
+      - '<gray>在这里调整团队的公开信息</gray>'
+    custom-model-data: 0
+    action: NONE
+  rename:
+    slot: 20
+    material: NAME_TAG
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>修改队名</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 给小队换个名字</dark_gray>'
+      - '<gray>当前队名：</gray><white><team_name></white>'
+      - '<gray>最多 6 个可见字符，支持颜色</gray>'
+      - '<gray>名称需唯一，并通过违规词检查</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击输入新队名</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_NAME
+  description:
+    slot: 21
+    material: OAK_SIGN
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>修改描述</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 写下你们的故事</dark_gray>'
+      - '<gray><team_description></gray>'
+      - '<gray>新描述最多 <team_description_max_length> 个可见字符</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击输入新描述</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_DESCRIPTION
+  friendly-fire:
+    slot: 23
+    material: IRON_SWORD
+    isEnchant: false
+    name: '<gradient:#FF8A80:#D84315><bold>队友伤害</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 友好相处</dark_gray>'
+      - '<gray>队友伤害：</gray><white><friendly_fire_state></white>'
+      - '<gray>关闭后拦截队友间的直接伤害</gray>'
+      - ''
+      - '<gradient:#FF8A80:#FFD180>➥ 点击切换队友伤害</gradient>'
+    custom-model-data: 0
+    action: TOGGLE_FRIENDLY_FIRE
+  invite-mode:
+    slot: 22
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>加入方式</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 欢迎新同伴</dark_gray>'
+      - '<gray>当前方式：</gray><white><join_mode></white>'
+      - '<gray>仅邀请：由队长发出邀请</gray>'
+      - '<gray>公开申请：等待队长同意</gray>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击切换加入方式</gradient>'
+    custom-model-data: 0
+    action: TOGGLE_JOIN_MODE
+  team-chat:
+    slot: 24
+    material: PAPER
+    isEnchant: false
+    name: '<aqua><bold>团队消息</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 只说给同伴听</dark_gray>'
+      - '<gray>团队频道：</gray><white><team_chat_state></white>'
+      - '<gray>控制团队频道是否可用</gray>'
+      - '<gray>成员可用 /cloudteam chat 切换</gray>'
+      - ''
+      - '<aqua>➥ 点击切换团队频道</aqua>'
+    custom-model-data: 0
+    action: TOGGLE_TEAM_CHAT
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队管理</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

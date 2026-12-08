@@ -1,0 +1,587 @@
+# 起床战争独立菜单；槽位从0开始，标题使用原版默认颜色。
+# 商品与强化必须保持既有英文ID；名称、说明、价格均可修改，重载后新局生效。
+menu-version: 4
+resource-version: 4
+# 显示标题，不使用颜色代码。
+title: '物资商店'
+# 固定界面大小，物资54格、强化45格。
+size: 54
+# 音效格式：原版音效名:音量(0～2):音调(0.5～2)。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+# 外圈填充；沿用服主白玻璃分隔板。
+filler:
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+# 顶部第4格说明，name/lore支持MiniMessage；仅展示，不可点击购买。
+summary:
+  material: CHEST
+  name: '<gradient:#80DEEA:#B388FF><bold>物资商店</bold></gradient>'
+  lore:
+    - '<dark_gray>◆ 为下一次出击做好准备</dark_gray>'
+    - '<gray>上排切换分类，中间选购商品</gray>'
+    - '<gray>使用本局收集的资源支付</gray>'
+# 底行居中返回；只关闭本商店，不执行外部菜单指令。
+back:
+  slot: 49
+  material: ARROW
+  name: '<green><bold>返回比赛</bold></green>'
+  lore:
+    - '<dark_gray>◆ 继续守护你的床</dark_gray>'
+    - ''
+    - '<green>➥ 点击返回比赛</green>'
+# 七个分类同排；slot须为10～16且不重复，name支持MiniMessage。
+categories:
+  blocks:
+    slot: 10
+    material: BRICKS
+    name: '<aqua><bold>搭桥与防守</bold></aqua>'
+  weapons:
+    slot: 11
+    material: IRON_SWORD
+    name: '<aqua><bold>近战武器</bold></aqua>'
+  armor:
+    slot: 12
+    material: IRON_BOOTS
+    name: '<aqua><bold>护甲装备</bold></aqua>'
+  tools:
+    slot: 13
+    material: IRON_PICKAXE
+    name: '<aqua><bold>拆床工具</bold></aqua>'
+  ranged:
+    slot: 14
+    material: BOW
+    name: '<aqua><bold>远程武器</bold></aqua>'
+  potions:
+    slot: 15
+    material: POTION
+    name: '<aqua><bold>增益药水</bold></aqua>'
+  utility:
+    slot: 16
+    material: FIRE_CHARGE
+    name: '<aqua><bold>实用道具</bold></aqua>'
+# 商品根据数量自动居中，每类最多10种；超过5种时均分到两排。
+# category: 上方分类ID；material: 原版材质；amount: 每次获得1～64个。
+# currency: 仅IRON_INGOT/GOLD_INGOT/DIAMOND/EMERALD；price: 1～4096枚。
+# action: ITEM普通物品、ARMOR本局永久护腿鞋、FIREBALL火焰弹、TNT即时点燃炸药、POTION指定药水。
+# BRIDGE_EGG搭桥蛋、RESCUE_PLATFORM救援平台、TRACKING_COMPASS追踪罗盘；只在本局存活且非复活锁定时使用。
+# 战术道具参数见 config/比赛道具.yml；右键主手使用，失败不消耗，罗盘可重复使用。
+# level: 旧版护甲档位兼容字段；armor-weight为实际护甲权重：1锁链、2铁、3钻石。
+# 同分类 ARMOR 商品按 armor-weight 从低到高显示；旧配置中追加的锁链甲也会排在铁甲前面。
+# potion: speed/jump_boost/invisibility；potion-seconds 1～180；potion-amplifier从0开始。
+# name/lore支持MiniMessage，价格与点击提示自动在lore下方追加。
+products:
+  wool:
+    category: blocks
+    material: WHITE_WOOL
+    amount: 16
+    currency: IRON_INGOT
+    price: 4
+    name: '<aqua>阵营羊毛</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>颜色随你的参赛阵营变化</gray>'
+    action: ITEM
+  wood:
+    category: blocks
+    material: OAK_PLANKS
+    amount: 16
+    currency: GOLD_INGOT
+    price: 4
+    name: '<aqua>橡木木板</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>搭桥或保护床</gray>'
+    action: ITEM
+  endstone:
+    category: blocks
+    material: END_STONE
+    amount: 12
+    currency: IRON_INGOT
+    price: 24
+    name: '<aqua>末地石</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>更坚固的床位保护</gray>'
+    action: ITEM
+  glass:
+    category: blocks
+    material: GLASS
+    amount: 4
+    currency: IRON_INGOT
+    price: 12
+    name: '<aqua>防爆玻璃</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>可用于包裹床位，爆炸不破坏</gray>'
+    action: ITEM
+  obsidian:
+    category: blocks
+    material: OBSIDIAN
+    amount: 4
+    currency: EMERALD
+    price: 4
+    name: '<aqua>黑曜石</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>需要钻石镐才能快速拆除</gray>'
+    action: ITEM
+  ladder:
+    category: blocks
+    material: LADDER
+    amount: 16
+    currency: IRON_INGOT
+    price: 4
+    name: '<aqua>梯子</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>方便爬升和调整路线</gray>'
+    action: ITEM
+  stone-sword:
+    category: weapons
+    material: STONE_SWORD
+    amount: 1
+    currency: IRON_INGOT
+    price: 10
+    name: '<aqua>石剑</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>死亡后丢失，复活回到木剑</gray>'
+    action: ITEM
+  iron-sword:
+    category: weapons
+    material: IRON_SWORD
+    amount: 1
+    currency: GOLD_INGOT
+    price: 7
+    name: '<aqua>铁剑</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>自动获得本队锋利强化</gray>'
+    action: ITEM
+  diamond-sword:
+    category: weapons
+    material: DIAMOND_SWORD
+    amount: 1
+    currency: EMERALD
+    price: 4
+    name: '<aqua>钻石剑</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>高阶近战武器</gray>'
+    action: ITEM
+  knockback-stick:
+    category: weapons
+    material: STICK
+    amount: 1
+    currency: GOLD_INGOT
+    price: 5
+    name: '<aqua>击退棒</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>将敌人击退，为队友争取空间</gray>'
+    action: ITEM
+    enchant: knockback
+    enchant-level: 1
+  mace:
+    category: weapons
+    material: MACE
+    amount: 1
+    currency: EMERALD
+    price: 12
+    name: '<aqua>重锤</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>保留原版下落重击，死亡后丢失</gray>'
+    action: ITEM
+  # 盾牌：原版举盾格挡，死亡后清除；价格1～4096枚金锭。
+  shield:
+    category: weapons
+    material: SHIELD
+    amount: 1
+    currency: GOLD_INGOT
+    price: 8
+    name: '<aqua>守卫盾牌</aqua>'
+    lore:
+      - '<dark_gray>◆ 守住这次交锋</dark_gray>'
+      - '<gray>可放入副手，右键举盾格挡</gray>'
+      - '<gray>斧类武器可使盾牌暂时失效</gray>'
+    action: ITEM
+  chainmail-armor:
+    category: armor
+    material: CHAINMAIL_BOOTS
+    amount: 1
+    currency: IRON_INGOT
+    price: 40
+    name: '<aqua>永久锁链护腿与靴子</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>本局死亡保留；皮革队服不变</gray>'
+    action: ARMOR
+    level: 1
+    armor-weight: 1
+  iron-armor:
+    category: armor
+    material: IRON_BOOTS
+    amount: 1
+    currency: GOLD_INGOT
+    price: 12
+    name: '<aqua>永久铁护腿与靴子</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>本局死亡保留；头盔与胸甲保持队服</gray>'
+    action: ARMOR
+    level: 2
+    armor-weight: 2
+  diamond-armor:
+    category: armor
+    material: DIAMOND_BOOTS
+    amount: 1
+    currency: EMERALD
+    price: 6
+    name: '<aqua>永久钻石护腿与靴子</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>本局死亡保留；不会改变阵营颜色</gray>'
+    action: ARMOR
+    level: 3
+    armor-weight: 3
+  shears:
+    category: tools
+    material: SHEARS
+    amount: 1
+    currency: IRON_INGOT
+    price: 20
+    name: '<aqua>剪刀</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>快速拆除羊毛；死亡后丢失</gray>'
+    action: ITEM
+  wood-pickaxe:
+    category: tools
+    material: WOODEN_PICKAXE
+    amount: 1
+    currency: IRON_INGOT
+    price: 10
+    name: '<aqua>木镐</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>基础拆除工具；死亡后丢失</gray>'
+    action: ITEM
+    enchant: efficiency
+    enchant-level: 1
+  iron-pickaxe:
+    category: tools
+    material: IRON_PICKAXE
+    amount: 1
+    currency: GOLD_INGOT
+    price: 3
+    name: '<aqua>铁镐</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>拆除末地石；死亡后丢失</gray>'
+    action: ITEM
+    enchant: efficiency
+    enchant-level: 2
+  diamond-pickaxe:
+    category: tools
+    material: DIAMOND_PICKAXE
+    amount: 1
+    currency: GOLD_INGOT
+    price: 6
+    name: '<aqua>钻石镐</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>拆除黑曜石；死亡后丢失</gray>'
+    action: ITEM
+    enchant: efficiency
+    enchant-level: 3
+  wood-axe:
+    category: tools
+    material: WOODEN_AXE
+    amount: 1
+    currency: IRON_INGOT
+    price: 10
+    name: '<aqua>木斧</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>拆除木板；死亡后丢失</gray>'
+    action: ITEM
+    enchant: efficiency
+    enchant-level: 1
+  iron-axe:
+    category: tools
+    material: IRON_AXE
+    amount: 1
+    currency: GOLD_INGOT
+    price: 3
+    name: '<aqua>铁斧</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>更快拆除木板；死亡后丢失</gray>'
+    action: ITEM
+    enchant: efficiency
+    enchant-level: 2
+  bow:
+    category: ranged
+    material: BOW
+    amount: 1
+    currency: GOLD_INGOT
+    price: 12
+    name: '<aqua>弓</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>需要配合箭矢使用</gray>'
+    action: ITEM
+  power-bow:
+    category: ranged
+    material: BOW
+    amount: 1
+    currency: GOLD_INGOT
+    price: 24
+    name: '<aqua>力量弓</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>更强的远程压制</gray>'
+    action: ITEM
+    enchant: power
+    enchant-level: 1
+  arrows:
+    category: ranged
+    material: ARROW
+    amount: 8
+    currency: GOLD_INGOT
+    price: 2
+    name: '<aqua>箭矢</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>每次购买获得8支</gray>'
+    action: ITEM
+  # 弩：原版蓄力与箭矢消耗，快速装填Ⅰ；不含箭矢，死亡后清除。
+  crossbow:
+    category: ranged
+    material: CROSSBOW
+    amount: 1
+    currency: GOLD_INGOT
+    price: 20
+    name: '<aqua>速装战弩</aqua>'
+    lore:
+      - '<dark_gray>◆ 等一个出手机会</dark_gray>'
+      - '<gray>快速装填Ⅰ，可蓄好箭后等待时机</gray>'
+      - '<gray>需要另行购买箭矢</gray>'
+    action: ITEM
+    enchant: quick_charge
+    enchant-level: 1
+  speed:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 1
+    name: '<aqua>迅捷药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>速度Ⅱ，持续45秒</gray>'
+    action: POTION
+    potion: speed
+    potion-seconds: 45
+    potion-amplifier: 1
+  jump:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 1
+    name: '<aqua>跳跃药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>跳跃Ⅲ，持续45秒</gray>'
+    action: POTION
+    potion: jump_boost
+    potion-seconds: 45
+    potion-amplifier: 2
+  invisibility:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>隐身药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>隐身持续30秒；队服仍保留</gray>'
+    action: POTION
+    potion: invisibility
+    potion-seconds: 30
+    potion-amplifier: 0
+  # 药水使用原版饮用流程；效果等级从0开始，时长1～180秒。
+  # instant_health为即时效果，potion-seconds只用于构造效果，不持续治疗。
+  healing:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>急救药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 稳住，再战一回</dark_gray>'
+      - '<gray>饮用后获得瞬间治疗Ⅱ</gray>'
+      - '<gray>需要饮用时间，留意周围敌人</gray>'
+    action: POTION
+    potion: instant_health
+    potion-seconds: 1
+    potion-amplifier: 1
+  regeneration:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>回春药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 为下一波进攻蓄力</dark_gray>'
+      - '<gray>生命恢复Ⅰ，持续20秒</gray>'
+      - '<gray>适合交战间隙补充状态</gray>'
+    action: POTION
+    potion: regeneration
+    potion-seconds: 20
+    potion-amplifier: 0
+  resistance:
+    category: potions
+    material: POTION
+    amount: 1
+    currency: EMERALD
+    price: 3
+    name: '<aqua>坚守药水</aqua>'
+    lore:
+      - '<dark_gray>◆ 挡住关键的一波</dark_gray>'
+      - '<gray>抗性提升Ⅰ，持续10秒</gray>'
+      - '<gray>不抵挡虚空淘汰</gray>'
+    action: POTION
+    potion: resistance
+    potion-seconds: 10
+    potion-amplifier: 0
+  fireball:
+    category: utility
+    material: FIRE_CHARGE
+    amount: 1
+    currency: IRON_INGOT
+    price: 40
+    name: '<aqua>火焰弹</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>左键或右键发射；仅破坏本局搭建方块</gray>'
+    action: FIREBALL
+  tnt:
+    category: utility
+    material: TNT
+    amount: 1
+    currency: GOLD_INGOT
+    price: 4
+    name: '<aqua>引燃炸药</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>放置后自动点燃；保护原地图与床</gray>'
+    action: TNT
+  pearl:
+    category: utility
+    material: ENDER_PEARL
+    amount: 1
+    currency: EMERALD
+    price: 4
+    name: '<aqua>末影珍珠</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>仅允许传送到赛场小圈内</gray>'
+    action: ITEM
+  golden-apple:
+    category: utility
+    material: GOLDEN_APPLE
+    amount: 1
+    currency: GOLD_INGOT
+    price: 3
+    name: '<aqua>金苹果</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>交战前补充状态</gray>'
+    action: ITEM
+  snowballs:
+    category: utility
+    material: SNOWBALL
+    amount: 8
+    currency: IRON_INGOT
+    price: 16
+    name: '<aqua>雪球</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>干扰敌方搭桥和推进</gray>'
+    action: ITEM
+  # 蛛网：每次2个，原版放置；仍受小圈、出生点、资源点保护限制。
+  cobweb:
+    category: utility
+    material: COBWEB
+    amount: 2
+    currency: IRON_INGOT
+    price: 24
+    name: '<aqua>缠身蛛网</aqua>'
+    lore:
+      - '<dark_gray>◆ 让追兵慢一步</dark_gray>'
+      - '<gray>困住经过的玩家，阻碍敌人推进</gray>'
+      - '<gray>不能堵住出生点和资源点</gray>'
+    action: ITEM
+  wind-charge:
+    category: utility
+    material: WIND_CHARGE
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>风弹</aqua>'
+    lore:
+      - '<dark_gray>◆ 战局补给</dark_gray>'
+      - '<gray>左键或右键发射，击退附近敌人</gray>'
+    action: WIND_CHARGE
+  # 搭桥蛋：一枚2绿宝石；粒子飞行轨迹生成本队羊毛，距离和冷却可配置。
+  bridge-egg:
+    category: utility
+    material: EGG
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>搭桥蛋</aqua>'
+    lore:
+      - '<dark_gray>◆ 换一条进攻路线</dark_gray>'
+      - '<gray>右键投出，沿途生成本队羊毛桥</gray>'
+      - '<gray>仅在赛场小圈内生成，不覆盖现有方块</gray>'
+    action: BRIDGE_EGG
+  # 救援平台：一份3绿宝石；仅下落中可用，中心位置无效时不扣除物品。
+  rescue-platform:
+    category: utility
+    material: SLIME_BALL
+    amount: 1
+    currency: EMERALD
+    price: 3
+    name: '<aqua>救援平台</aqua>'
+    lore:
+      - '<dark_gray>◆ 再给自己一次机会</dark_gray>'
+      - '<gray>下落时右键，在脚下生成临时3×3平台</gray>'
+      - '<gray>越过虚空线或小圈底部后无法救援</gray>'
+    action: RESCUE_PLATFORM
+  # 追踪罗盘：一次购买2绿宝石，可重复使用；死亡清空，排除本队和观战者。
+  tracking-compass:
+    category: utility
+    material: COMPASS
+    amount: 1
+    currency: EMERALD
+    price: 2
+    name: '<aqua>追踪罗盘</aqua>'
+    lore:
+      - '<dark_gray>◆ 别让最后的对手藏太久</dark_gray>'
+      - '<gray>右键更新最近敌人的方向与距离</gray>'
+      - '<gray>重复使用不消耗，死亡后丢失</gray>'
+    action: TRACKING_COMPASS

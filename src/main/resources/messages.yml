@@ -1,0 +1,688 @@
+prefix: '<dark_gray>[<gradient:#FFD36E:#FF8A65>团队系统</gradient>]</dark_gray> '
+
+# 指令帮助与参数提示。支持 MiniMessage；不要翻译 /cloudteam 及英文子命令。
+command:
+  # 没有填写入队申请留言时的默认文字，可填写 1～64 个可见字符。
+  application-default: '通过指令提交'
+  # 普通玩家帮助；{capacities} 自动读取当前人数档位，例如 5|7|10。
+  # 管理员功能放在 help-admin，不会出现在此段普通玩家帮助中。
+  help-player: |-
+    <gray>/cloudteam menu</gray>
+    <gray>/cloudteam create 【{capacities}】 【队名】</gray>
+    <gray>/cloudteam profession 【职业ID】</gray>
+    <gray>/cloudteam checkin · chat</gray>
+    <gray>/cloudteam apply|accept|decline ...</gray>
+    <gray>/cloudteam invite|approve|reject|transfer|kick ...（队长）</gray>
+    <gray>/cloudteam notice|description ...（队长）</gray>
+    <gray>/cloudteam leave|disband confirm ...</gray>
+  # 只有拥有 cloudteam.admin 权限才显示；管理员物资编辑器只通过命令打开。
+  help-admin: |-
+    <gold>/cloudteam menu [玩家] · reload</gold>
+    <gold>/cloudteam admin list|info|delete|setlevel|setexp|setcapacity|prepareupdate ...</gold>
+    <gold>/cloudteam holo set|remove|refresh</gold>
+    <gold>/cloudteam arena rewards|selector ...</gold>
+    <gold>/cloudteam competition ban-player|unban-player|ban-team|unban-team ...</gold>
+  # 各子命令参数不足时的提示；{command} 为对应英文子命令。
+  usage:
+    invite: '<gray>/cloudteam invite 【在线玩家】</gray>' # 队长发送邀请。
+    apply: '<gray>/cloudteam apply 【团队名】 [留言]</gray>' # 提交申请。
+    invitation: '<gray>/cloudteam {command} 【团队名】</gray>' # 接受或拒绝邀请。
+    application: '<gray>/cloudteam {command} 【玩家名】</gray>' # 同意或拒绝申请。
+    transfer: '<gray>/cloudteam transfer 【成员】</gray>' # 转让队长。
+    kick: '<gray>/cloudteam kick 【成员】</gray>' # 移出成员。
+    disband: '<gray>/cloudteam disband confirm</gray>' # 解散确认。
+    text: '<gray>/cloudteam {command} 【文本】</gray>' # 公告、描述等文本输入。
+    hologram: '<gray>/cloudteam holo set|remove|refresh</gray>' # 管理员全息命令。
+
+# 团队日志中文展示：仅影响菜单，数据库保留原记录；旧 messages.yml 缺失时使用内置默认值。
+team-log:
+  # 无相关成员、操作者缺失、内容清空和无法识别旧记录时的文字，均可自定义。
+  no-target: '—'
+  unknown-actor: '未知玩家'
+  empty-content: '已清空内容'
+  unavailable: '这条旧记录暂无可显示的详情'
+  # 设置开关文字，可改为任意简短中文。
+  enabled: '开启'
+  disabled: '关闭'
+  join-modes:
+    application: '申请加入' # APPLICATION 的显示名称。
+    invite: '仅限邀请' # INVITE 的显示名称。
+  # 操作类型名称：内部英文只作标识，不向玩家显示。
+  actions:
+    invite: '发送邀请'
+    join-accept: '接受邀请'
+    invite-decline: '拒绝邀请'
+    application: '提交申请'
+    application-accept: '同意申请'
+    application-decline: '拒绝申请'
+    role: '职位调整'
+    transfer: '转让队长'
+    kick: '移出成员'
+    leave: '成员退出'
+    rename: '团队改名'
+    notice: '更新公告'
+    description: '更新描述'
+    settings: '更新设置'
+    logo: '更新队标'
+    recruiting: '调整招募'
+    tier: '升级档位'
+    unknown: '团队操作'
+    admin-level: '管理调整等级' # 管理员设置团队等级。
+    admin-experience: '管理调整成长' # 管理员设置当前级成长值。
+    admin-capacity: '管理调整人数' # 管理员设置人数档位。
+  # 详情模板：{player} 是相关成员，{value} 是新队名，{before}/{after} 是人数。
+  details:
+    invite: '邀请 {player} 加入团队'
+    join-accept: '接受邀请并加入团队'
+    invite-decline: '拒绝本次团队邀请'
+    application: '提交了入队申请'
+    application-accept: '同意 {player} 的入队申请'
+    application-decline: '拒绝 {player} 的入队申请'
+    transfer: '将队长转让给 {player}'
+    kick: '将 {player} 移出团队'
+    leave: '主动退出团队'
+    rename: '新队名：{value}'
+    role: '已调整成员职位'
+    logo-default: '已恢复默认队标'
+    logo-custom: '已设置自定义队标'
+    logo: '已更新团队队标'
+    recruiting-on: '已开启招募'
+    recruiting-off: '已停止招募'
+    recruiting: '已调整团队招募状态'
+    tier: '成员上限：{before} 人 → {after} 人'
+    tier-unavailable: '已升级团队人数档位'
+    # {join_mode} 是入队方式，{friendly_fire}/{team_chat} 是对应开关的中文状态。
+    settings: '入队：{join_mode}；友伤：{friendly_fire}；聊天：{team_chat}'
+    settings-unavailable: '已更新团队设置（旧记录缺少具体状态）'
+    admin-level: '管理员将团队设为 {value} 级' # {value} 新等级。
+    admin-experience: '管理员将当前级成长值设为 {value}' # {value} 新成长值。
+    admin-capacity: '管理员将人数上限设为 {value} 人' # {value} 新人数上限。
+
+# 管理员子指令提示，均需 cloudteam.admin；团队可使用纯文本队名或 UUID。
+admin:
+  usage: '<gray>管理命令：</gray><white>/cloudteam admin list [页码]；info 团队；delete 团队 confirm；setlevel 团队 等级；setexp 团队 当前级成长值；setcapacity 团队 人数；prepareupdate</white>' # 完整用法。
+  list-header: '<gray>团队列表 · 第 </gray><white>{page}</white><gray> 页（每页 10 个）</gray>' # {page} 从 1 开始。
+  list-empty: '<gray>本页没有团队。</gray>' # 分页为空。
+  info: '<white>{team}</white> <gray>｜等级 </gray><aqua>{level}</aqua><gray>｜本级成长 </gray><yellow>{experience}</yellow><gray>｜累计成长 </gray><gold>{total_experience}</gold><gray>｜人数 </gray><white>{members}/{capacity}</white><newline><dark_gray>UUID：{id}</dark_gray>' # 团队快照与精确管理 ID。
+  delete-confirm: '<red>删除将清空成员与职业成长，不退金币。确认请执行：</red><white>/cloudteam admin delete {team} confirm</white>' # 删除二次确认。
+  deleted: '<green>已删除团队：</green><white>{team}</white>' # 删除成功。
+  updated: '<green>已更新团队数据：</green><white>{team}</white>' # 设置成功。
+  invalid-value: '<red>数值不合法：等级须在配置上限内；成长值须小于当前升级门槛（满级只能为 0）；人数须在 3～10 且不能少于现有成员。</red>' # 事务拒绝原因。
+  update-preparing: '<yellow>正在关闭团队菜单、结束本服进行中任务并清理计分板，请等待完成提示。</yellow>' # 预备更新开始。
+  update-ready: '<green>本服菜单与任务已清理，可以卸载并更新 CloudTeam；启用新版后恢复服务。</green>' # 清理完成。
+  update-prepared: '<yellow>团队系统正在准备更新，暂时不能打开菜单或接受任务。</yellow>' # 维护期拦截。
+
+general:
+  # 指令限速提示；{seconds} 为向上取整后的剩余秒数，同一玩家提示最多每秒一次。
+  command-too-fast: '<yellow>操作有点快，请等待 {seconds} 秒后再使用团队指令。</yellow>'
+  no-permission: '<red>你没有权限执行这个操作。</red>'
+  player-only: '<red>该操作只能由玩家执行。</red>'
+  player-not-found: '<red>找不到在线玩家：</red><white>{player}</white>'
+  database-loading: '<yellow>数据库仍在初始化，请稍后再试。</yellow>'
+  database-error: '<red>数据库操作失败，请联系管理员查看控制台。</red>'
+  reload-success: '<green>配置与菜单已重载。</green>'
+  player-not-ready: '<yellow>玩家数据尚未加载完成，请稍后再试。</yellow>'
+  not-team-member: '<red>你当前没有加入任何团队。</red>'
+  command-header: '<gradient:#FFD36E:#FF8A65><bold>团队系统命令</bold></gradient>'
+
+profession:
+  required: '<red>创建或加入团队前必须先选择主职业。</red>'
+  selected: '<green>已选择主职业：</green><white>{profession}</white>'
+  already-selected: '<yellow>你的当前主职业已经是 </yellow><white>{profession}</white>'
+  confirm-prompt: '<yellow>请确认是否将主职业设为 </yellow><white>{profession}</white><yellow>。</yellow>'
+  invalid: '<red>未知职业：</red><white>{profession}</white>'
+  level-up: '<gradient:#FFD180:#FF8A65>职业升级！</gradient> <white>{profession}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+
+create:
+  capacity-selected: '<green>已选择 </green><white>{capacity} 人团队档位</white><green>，费用 </green><gold>{cost} 金币</gold><green>。</green>'
+  choose-capacity-first: '<red>请先在创建菜单中选择团队人数档位。</red>'
+  input-name: '<yellow>请在聊天栏输入团队名称，输入 </yellow><white>T</white><yellow> 取消。</yellow>'
+  name-cancelled: '<yellow>已取消团队名称输入。</yellow>'
+  name-too-short: '<red>团队名称至少需要 </red><white>{min}</white><red> 个可见字符。</red>'
+  name-too-long: '<red>团队名称最多允许 </red><white>{max}</white><red> 个可见字符，颜色代码不计入。</red>'
+  name-blocked-character: '<red>团队名称包含禁止字符：</red><white>{character}</white>'
+  name-invalid-format: '<red>团队名称包含不安全的格式标签或不可用字符。</red>'
+  name-banned-word: '<red>团队名称包含违规词，请重新输入。</red>'
+  name-bold-not-allowed: '<red>团队名称不能使用粗体，请去掉 &l 或 bold 标签。</red>' # 创建及改名粗体拦截提示。
+  name-duplicate: '<red>该团队名称已经被使用。</red>'
+  already-in-team: '<red>你已经加入了一个团队，不能重复创建。</red>'
+  economy-unavailable: '<red>Vault 经济服务不可用，暂时无法创建付费团队。</red>'
+  economy-empty: '<red>经济服务未注册，请联系管理员。</red>'
+  insufficient-funds: '<red>金币不足：需要 </red><gold>{cost}</gold><red>，当前拥有 </red><gold>{balance}</gold><red>。</red>'
+  confirm-title: '创建 {capacity} 人团队'
+  confirm-description: '团队名称：{team_name}'
+  confirm-warning: '将扣除 {cost} 金币并创建团队'
+  success: '<green>团队创建成功：</green><white>{team_name}</white><green>，成员上限 </green><yellow>{capacity}</yellow><green>。</green>'
+  broadcast: '<dark_gray>[</dark_gray><gradient:#FFD36E:#FF8A65>团队系统</gradient><dark_gray>]</dark_gray> <white>{player}</white> <gray>创建了{capacity_name}团队</gray> <white>{team}</white>'
+  failed-refunded: '<red>团队创建失败，已尝试退还金币。</red>'
+  input-expired: '<red>本次创建确认已过期，请重新选择档位。</red>'
+
+checkin:
+  success: '<green>签到成功，团队等级成长 </green><aqua>+{progress}</aqua><green>，当前团队等级 </green><yellow>{level}</yellow><green>。</green>'
+  already-checked-in: '<yellow>你今天已经签到过了，请明天再来。</yellow>'
+  progression-disabled: '<yellow>当前子服未开启职业与团队等级提升。</yellow>'
+  level-up: '<gradient:#69F0AE:#40C4FF>团队升级！</gradient> <white>{team}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+
+member:
+  level-up: '<gradient:#FFD180:#FF8A65>成员升级！</gradient> <white>{team}</white> <gray>你的成员等级</gray> <aqua>{level}</aqua>'
+
+team:
+  # 团队自然升级的全服公告；自带前缀，{old_level} 原等级，{level} 新等级，{team} 团队名。
+  level-up-broadcast: '<dark_gray>[</dark_gray><gradient:#FFD36E:#FF8A65>团队系统</gradient><dark_gray>]</dark_gray> <white>{team}</white> <gray>团队从</gray> <aqua>{old_level}</aqua> <gray>级升到了</gray> <gold>{level}</gold> <gray>级！</gray>'
+  level-up: '<gradient:#69F0AE:#40C4FF>团队升级！</gradient> <white>{team}</white> <gray>当前等级</gray> <aqua>{level}</aqua>'
+  invite-sent: '<green>已向 </green><white>{player}</white><green> 发送团队邀请。</green>'
+  invite-received: '<gold>{team}</gold> <gray>邀请你加入团队，打开团队邀请菜单处理。</gray>'
+  invitation-accepted: '<green>你已加入团队 </green><white>{team}</white><green>。</green>'
+  invitation-declined: '<yellow>已拒绝团队邀请。</yellow>'
+  application-submitted: '<green>已向团队 </green><white>{team}</white><green> 提交入队申请。</green>'
+  application-submitted-admin: '<gold>{player}</gold> <gray>向团队提交了入队申请。</gray>'
+  application-accepted: '<green>已同意 </green><white>{player}</white><green> 的入队申请。</green>'
+  application-declined: '<yellow>已拒绝 </yellow><white>{player}</white><yellow> 的入队申请。</yellow>'
+  transfer-success: '<green>已将队长转让给 </green><white>{player}</white><green>。</green>'
+  kick-success: '<green>已将 </green><white>{player}</white><green> 移出团队。</green>'
+  leave-success: '<yellow>你已退出团队。</yellow>'
+  disband-success: '<red>团队已解散。</red>'
+  notice-updated: '<green>团队公告已更新。</green>'
+  description-updated: '<green>团队描述已更新。</green>'
+  settings-updated: '<green>团队设置已更新。</green>'
+  logo-updated: '<green>团队队标已更新。</green>'
+  logo-hand-empty: '<red>请将队标物品拿在主手后再点击。</red>'
+  logo-preview: '<green>已生成队标预览，点击确认后保存。</green>'
+  # 队标空手预览的名称与说明；MiniMessage 文本，无参数。
+  logo-default-name: '默认队标（创建者头颅）'
+  logo-default-hint: '点击左侧选择主手物品，空手恢复默认队标'
+  name-updated: '<green>团队名称已更新为 </green><white>{team}</white><green>。</green>'
+  input-notice: '<yellow>请在聊天栏输入新公告，输入 T 取消。</yellow>'
+  input-description: '<yellow>请在聊天栏输入新描述，最多 {max} 个可见字符，输入 T 取消。</yellow>'
+  input-name: '<yellow>请在聊天栏输入新的团队名称，输入 T 取消。</yellow>'
+  notice-too-long: '<red>团队公告最多 64 个可见字符。</red>'
+  description-too-long: '<red>团队描述最多 {max} 个可见字符。</red>'
+  target-online: '<green>{player} 已在线，可向其发送团队邀请。</green>'
+  no-permission: '<red>你在当前团队中没有执行该操作的权限。</red>'
+  leader-only: '<red>团队管理仅允许队长打开。</red>'
+  target-not-member: '<red>目标玩家不在你的团队中。</red>'
+  already-in-team: '<red>目标玩家已经加入了一个团队。</red>'
+  team-full: '<red>团队人数已满。</red>'
+  duplicate-pending: '<red>已经存在一条待处理邀请或申请。</red>'
+  recruiting-enabled: '<green>已开启团队招募，团队会优先显示在团队大厅前方。</green>'
+  recruiting-disabled: '<yellow>已停止招募，团队会显示在团队大厅后方。</yellow>'
+  recruiting-closed: '<red>该团队当前已停止招募。</red>'
+  not-found: '<red>目标团队或记录不存在。</red>'
+  expired: '<red>该邀请或申请已经过期。</red>'
+  leader-cannot-leave: '<red>队长必须先转让队长或解散团队。</red>'
+  invalid-target: '<red>无法对该目标执行此操作。</red>'
+  membership-cooldown: '<yellow>团队创建或加入冷却中，还需等待 </yellow><white>{time}</white><yellow>。</yellow>'
+  chat-enabled: '<green>已切换到团队频道。</green>'
+  chat-disabled: '<yellow>已切换到公共频道。</yellow>'
+  chat-unavailable: '<red>团队聊天频道未开启，请先让队长在设置中开启。</red>'
+  chat-format: '<dark_gray>[</dark_gray><aqua>{team}</aqua><dark_gray>]</dark_gray> <white>{player}</white><gray>:</gray> <white>{message}</white>'
+
+team-chat:
+  # 聊天限制提示；{seconds} 剩余秒数，{limit} 最大字符数；不影响公屏和菜单输入。
+  empty: '<yellow>不能发送空的团队消息。</yellow>'
+  too-long: '<yellow>团队消息最多 {limit} 个字符，请缩短后发送。</yellow>'
+  too-fast: '<yellow>团队聊天发送过快，请等待 {seconds} 秒。</yellow>'
+  duplicate: '<yellow>请勿重复发送相同内容，请等待 {seconds} 秒后重试。</yellow>'
+  # 管理员具备 cloudteam.admin 时默认常开监听；玩家名/正文始终按纯文本转义。
+  spy-on: '<green>管理员团队聊天监听保持常开。</green>'
+  spy-off: '<green>管理员团队聊天监听保持常开。</green>'
+  spy-always-on: '<green>团队聊天监听由 cloudteam.admin 权限自动常开，退出或重载不会关闭。</green>' # 兼容旧 spy on/off 指令。
+  spy-unavailable: '<yellow>管理员聊天监听已在配置中关闭。</yellow>'
+  spy-usage: '<gray>用法：</gray><white>/cloudteam spy [on|off]</white>'
+  spy-format: '<dark_gray>[</dark_gray><gold>团队监听</gold><dark_gray>][</dark_gray><aqua>{team}</aqua><dark_gray>]</dark_gray> <white>{player}</white><gray>：</gray><white>{message}</white>'
+
+team-task:
+  # 职业委托领取/菜单状态：每天各档一次，按北京时间完成日期计算。
+  wrong-profession: '<yellow>只能接受当前主职业对应的委托，请重新打开任务菜单。</yellow>'
+  daily-completed: '<yellow>该档委托今天已完成，北京时间次日 00:00 后可以再次领取。</yellow>'
+  disabled: '<yellow>当前子服已关闭成长，暂时不能接受或推进职业委托。</yellow>'
+  menu-completed: '<gray>已完成</gray>'
+  menu-available: '<green>可领取</green>'
+  menu-wait: '<gray>➥ 次日 00:00 后可再次领取</gray>'
+  menu-accept: '<green>➥ 点击接受职业委托</green>'
+  accepted: '<green>已接受团队任务：</green><white>{task}</white>'
+  already-active: '<yellow>你已经有一个进行中的团队任务。</yellow>'
+  invalid: '<red>未知的团队任务类型。</red>'
+  none: '<yellow>你当前没有进行中的团队任务。</yellow>'
+  abandoned: '<yellow>已放弃当前团队任务，可以重新选择任务。</yellow>'
+  # 任务提示：普通聊天消息；退服立即结束当前任务，重新上线不恢复。
+  completed: '<green>团队任务已完成：</green><white>{task}</white>'
+  expired: '<yellow>团队任务已超时结束，请重新接受任务。</yellow>'
+  sidebar-unavailable: '<red>任务计分板尚未就绪，请联系服主安装 PacketEvents 2.14.0 并重启服务器。</red>'
+  # 右侧任务栏：MiniMessage 文本；{task} 任务名，{target} 目标说明，
+  # {progress}/{goal} 当前/目标值，{percent} 百分比，{bar} 进度条，
+  # {remaining} 剩余分秒，{started}/{deadline} 北京时间的开始/截止时刻。
+  sidebar:
+    # 简约浅青/淡紫配色，默认 12 行（含 5 行留白）；lines 为显示顺序，最多 15 行，允许重复空行。
+    # 可用行：rule/task/profession/target/progress/bar/remaining/started/deadline/quit-rule。
+    # 空行键：spacer-top/spacer-progress/spacer-time/spacer-footer/spacer-bottom；可移除或重复。
+    # target（完整目标）、started（开始时刻）默认不显示，需要时可加入 lines；菜单仍展示完整目标。
+    lines: [spacer-top, task, profession, spacer-progress, progress, bar, spacer-time, remaining, deadline, spacer-footer, quit-rule, spacer-bottom]
+    title: '<gradient:#9AD9EA:#B7AFE9><bold>团队任务</bold></gradient>'
+    rule: '<dark_gray> ──────────────── </dark_gray>'
+    task: ' <white>{task}</white>'
+    # {profession} 职业；{tier} 档位；{unit} 行为计数单位。
+    profession: ' <#9AD9EA>{profession}</#9AD9EA> <dark_gray>·</dark_gray> <#B7AFE9>{tier}</#B7AFE9>'
+    target: ' <gray>{target}</gray>'
+    # 留白各自使用独立行 ID，不会合并或出现右侧红色分数。
+    spacer-top: ''
+    spacer-progress: ''
+    progress: ' <gray>进度</gray> <white>{progress}</white><dark_gray> / </dark_gray><white>{goal}{unit}</white>'
+    bar: ' <gradient:#69F0AE:#40C4FF>{bar}</gradient> <gray>{percent}%</gray>'
+    spacer-time: ''
+    remaining: ' <gray>剩余</gray> {remaining}'
+    started: ' <dark_gray>开始 {started}</dark_gray>'
+    deadline: ' <gray>截止</gray> <#B7AFE9>{deadline}</#B7AFE9>'
+    spacer-footer: ''
+    quit-rule: ' <dark_gray>离线即放弃</dark_gray>'
+    spacer-bottom: ''
+    # 进度条段数：整数5～40，默认25，每段代表4%；只影响显示长度。
+    bar-segments: 25
+    # 每段样式支持MiniMessage，不要加入占位符；完成段继承bar的薄荷青蓝渐变。
+    bar-filled: '|'
+    # 剩余段显式深灰，覆盖bar外层渐变；不再使用细小的空心斜块。
+    bar-empty: '<dark_gray>|</dark_gray>'
+    # 剩余时间：正常、剩余五分钟以内、剩余一分钟以内，{time} 为分:秒。
+    time-normal: '<#9AD9EA>{time}</#9AD9EA>'
+    time-warning: '<#E6C58A>{time}</#E6C58A>'
+    time-urgent: '<#E899A4>{time}</#E899A4>'
+    legacy-profession: '通用任务'
+
+team-tier:
+  invalid: '<red>该团队档位无效或低于当前档位。</red>'
+  already-max: '<yellow>当前团队已经达到该档位。</yellow>'
+  in-progress: '<yellow>团队档位正在升级，请稍后再试。</yellow>'
+  economy-unavailable: '<red>经济服务不可用，暂时无法升级团队档位。</red>'
+  insufficient-funds: '<red>金币不足：需要补差 </red><gold>{cost}</gold><red>，当前拥有 </red><gold>{balance}</gold><red>。</red>'
+  success: '<green>团队档位升级成功：现在最多可加入 </green><yellow>{capacity}</yellow><green> 人，补款 </green><gold>{cost} 金币</gold><green>。</green>'
+
+menu:
+  checkin-status-done: '<green>今日已签到</green>' # 数据库查询为已签到时的菜单显示。
+  checkin-status-ready: '<yellow>今日未签到</yellow>' # 数据库查询为未签到时的菜单显示。
+  # 菜单身份名称：分别对应 checkin 中的 default/vip/svip 主组；可填写 MiniMessage 文本。
+  group-display:
+    # 普通权限组显示名称，建议 2～12 个可见字符。
+    default: '普通玩家'
+    # VIP 权限组显示名称，建议 2～12 个可见字符。
+    vip: '会员玩家'
+    # SVIP 权限组显示名称，建议 2～12 个可见字符。
+    svip: '永久会员'
+  # 聊天输入结束提示；有效期和取消关键词在 config/menu-interactions.yml 中配置。
+  input-timeout: '<yellow>本次输入已超时，已返回原菜单。</yellow>'
+  input-cancelled: '<yellow>已取消本次输入。</yellow>'
+  unavailable: '<red>菜单 </red><white>{menu}</white><red> 尚未安装或加载失败。</red>'
+  unsupported-action: '<yellow>该菜单功能正在开发中：</yellow><white>{action}</white>'
+  # 外部菜单指令不存在或返回失败时提示；检查是否安装 PlayerMenu 以及玩家是否有其使用权限。
+  external-command-unavailable: '<yellow>游戏菜单暂时无法打开，请联系管理员检查 PlayerMenu 指令与权限。</yellow>'
+  admin-opened: '<green>已为玩家 </green><white>{player}</white><green> 打开菜单。</green>'
+  first-page: '<gray>已经位于第一页。</gray>'
+  last-page: '<gray>已经位于最后一页。</gray>'
+
+hologram:
+  # 榜单标题；支持 MiniMessage，不填换行。
+  title: '<gradient:#8DEBFF:#B9A7FF><bold>团队系统 · 团队榜</bold></gradient>'
+  # 当前没有任何有效团队时显示的空榜文字。
+  empty: '<gray>暂无团队</gray>'
+  # 每支团队一行：{rank} 名次，{team} 纯文本队名，{level} 团队等级，{members}/{capacity} 人数。
+  entry: '<yellow>#{rank}</yellow> <white>{team}</white> <gray>Lv.</gray><aqua>{level}</aqua> <dark_gray>|</dark_gray> <gray>成员</gray> <white>{members}/{capacity}</white>'
+  set: '<green>团队榜位置已保存并开始刷新。</green>'
+  removed: '<yellow>团队榜已移除。</yellow>'
+  refreshed: '<green>团队榜已刷新。</green>'
+
+name-progress:
+  shown: '<gray>当前队名：</gray><white>{name}</white>'
+
+# 职业更换提示。费用读取 config/profession-change.yml；初选免费，已入队必须付费确认。
+profession-change:
+  # 确认菜单用的费用、进度和任务说明，可自定义 MiniMessage 颜色。
+  cost-line: '<gray>更换费用：</gray><yellow>{cost} 金币</yellow>'
+  reset-line: '<gray>新职业从 0 级开始，旧等级不继承</gray>'
+  task-line: '<gray>进行中的职业任务将结束</gray>'
+  initial-cost: '<gray>初次选择：</gray><green>免费</green>'
+  initial-rule: '<gray>选择你喜欢的成长方向</gray>'
+  initial-next: '<gray>确认后继续创建或加入团队</gray>'
+  # 以下为支付与存储各阶段的结果；review 需要管理员核对实际经济流水与支付记录。
+  success: '<green>已支付 </green><yellow>{cost} 金币</yellow><green>，更换为 </green><white>{profession}</white><green>，从 0 级、0 经验重新开始。</green>'
+  insufficient: '<yellow>金币不足，更换职业需要 {cost} 金币。</yellow>'
+  same: '<yellow>你已选择该职业，无需更换，本次不收费。</yellow>'
+  busy: '<yellow>上一次更换仍在处理或等待核查，请勿重复提交。</yellow>'
+  disabled: '<yellow>更换职业暂未开放。</yellow>'
+  no-economy: '<yellow>经济服务暂不可用，本次未扣款。</yellow>'
+  not-member: '<yellow>加入团队后才能更换职业。</yellow>'
+  cancelled: '<yellow>本次更换已取消，未扣款。</yellow>'
+  refunded: '<yellow>团队状态已变化，更换未执行，金币已退回。</yellow>'
+  review: '<yellow>本次支付结果需要核查，请联系管理员查看转职支付记录，暂时不要重复付款。</yellow>'
+
+# 团队比赛消息；{id} 为本局票据，队长报名后成员可以手动点击加入本队。
+competition:
+  anticheat-not-ready: '<yellow>反作弊尚未就绪或本次连接未完成初始化，请稍后重试或重新登录。</yellow>' # 不允许未纳入检测的连接报名。
+  # 快捷栏最后一格的退出床；材质颜色随红蓝阵营变化，文字支持 MiniMessage。
+  exit-bed:
+    # 退出床名称；不影响 PDC 标记识别。
+    name: '<yellow><bold>退出比赛</bold></yellow>'
+    # 退出床说明；可填写多行或 [] 关闭说明。
+    lore:
+      - '<gray>右键退出当前比赛</gray>'
+  # 一击斧名称与材质在 config/team-competition.yml；此处仅设置说明。
+  one-hit-axe:
+    # 命中敌方参赛者后立即消耗，不依赖服务器是否扣耐久。
+    lore:
+      - '<gray>命中敌方参赛者后立即消耗</gray>'
+  # 管理员木桶选择和随机物资模板编辑提示；模板不会扣取管理员背包的原物品。
+  inventory-full: '<yellow>背包空间不足，请先腾出一格。</yellow>'
+  not-found: '<yellow>找不到对应的比赛设置或资源点。</yellow>' # 场地设置ID不存在。
+  selector-given: '<green>选择器已发放：右键添加，Shift＋右键移除。</green>'
+  barrel-invalid: '<yellow>只能标记已保存小圈内的木桶。</yellow>'
+  barrel-limit: '<yellow>每个场地最多标记 256 个木桶。</yellow>'
+  barrel-added: '<green>已标记这个木桶，每次重置会随机补充物资。</green>'
+  # 普通右键幂等添加，不再因重复点击取消标记；取消需手持选择器 Shift+右键。
+  barrel-already-selected: '<yellow>已选择该木桶，Shift＋右键可移除。</yellow>'
+  barrel-not-selected: '<gray>这个木桶还未选择，普通右键即可添加。</gray>'
+  barrel-removed: '<yellow>已取消这个木桶的物资标记。</yellow>'
+  supplies-saved: '<green>比赛物资池已保存，下一次补货时生效。</green>'
+  supplies-failed: '<yellow>保存失败：赛场正忙或配置已更新，请重试。</yellow>'
+  inner-invalid: '<red>小圈须在大圈内；床、商店、资源点和出生点须在小圈内。</red>'
+  build-height-set: '<green>搭建上限：Y={y}，保存后生效。</green>'
+  build-too-high: '<yellow>本赛场最高只能搭建到 Y={y}。</yellow>'
+  unavailable: '<yellow>比赛暂不可用，请稍后再来。</yellow>'
+  banned-entry: '<red>你或你的团队已被禁止参加比赛。</red>'
+  player-daily-limit: '<yellow>有队员已达到今日参赛上限。</yellow>'
+  team-daily-limit: '<yellow>有团队已达到今日参赛上限。</yellow>'
+  reward-paid: '<gold>比赛奖励已到账：</gold><white>{amount}</white><gold> 金币</gold>'
+  not-team: '<yellow>请先加入团队。</yellow>'
+  leader-only: '<red>只有队长可以进入团队比赛。</red>'
+  busy: '<yellow>赛场正在比赛、编辑或重置，请稍后再试。</yellow>'
+  void-height: '<green>本次场地虚空淘汰高度已设置为 Y={y}，保存场地后生效。</green>'
+  point-set: '<green>已记录设置点：</green><white>{point}</white>'
+  # 准星圈地失败时不覆盖原选点；射线最远6格，必须位于当前拥有的已加载区域。
+  target-block-required: '<yellow>请瞄准6格内方块；原选点未变。</yellow>'
+  points-missing: '<yellow>请设置大圈、小圈、准备点和观战点并保存，再设各队出生点。</yellow>'
+  invalid-region: '<red>所有点须同世界；准备/观战在大圈内，出生点在小圈内且高于虚空线。</red>'
+  # 小圈长 × 宽 × 高超限时显示，体积包含空气。
+  arena-volume-limit: '<red>小圈体积 {volume} 超上限 {limit}，请缩小选区。</red>'
+  # 极狭长选区即使体积足够小，也可能超过快照可保存的区块分片数。
+  arena-slice-limit: '<red>小圈跨区块过多，请缩短选区。</red>'
+  saving: '<yellow>正在保存赛场快照，请不要修改场地。</yellow>'
+  saved: '<green>场地已保存，请继续设置床、出生点、商店和资源点。</green>'
+  save-failed: '<red>保存失败，原场地快照已保留，请检查控制台。</red>'
+  selection-cancelled: '<gray>已取消本次场地点位选择。</gray>'
+  reset-done: '<green>赛场已还原。</green>'
+  # 自动比赛重置成功后全服发送一次；seconds为剩余冷却秒数，尚未允许重新报名。
+  reset-complete: '<green>赛场重置完成</green><dark_gray> · </dark_gray><gray>冷却剩余 {seconds} 秒。</gray>'
+  # 地图已还原但仍有管理员维护等未结束时使用，不提前宣称允许报名。
+  reset-complete-waiting: '<green>赛场重置完成，维护结束后开放报名。</green>'
+  # 重置完成且冷却结束后全服发送一次；重置失败时不会发送。
+  reset-ready: '<green>赛场已就绪，可以报名参加团队战了。</green>'
+  # 自动重置失败时全服通知暂不可报名；具体错误仍写入控制台。
+  reset-unavailable: '<red>赛场重置失败，暂时关闭报名。</red>'
+  reset-failed: '<red>场地还原失败，保持禁止入场，请检查控制台后重试。</red>'
+  # 选点反馈中的显示标签；英文键与命令/数据ID保持一致，不改键名。
+  points:
+    a: '大圈 A 点'
+    b: '大圈 B 点'
+    inner-a: '小圈 A 点'
+    inner-b: '小圈 B 点'
+    wait: '准备大厅'
+    spectator: '观战大厅'
+    # side为阵营名，id为兼容旧多出生点的编号。
+    legacy-spawn: '{side}出生点 #{id}'
+    bed: '{side}床位'
+    spawn: '{side}出生点'
+    shop: '{side}物资商店'
+    upgrades: '{side}团队强化商店'
+    # side也可以为钻石/绿宝石资源名称，id为资源点编号。
+    generator: '{side}资源点 #{id}'
+    unknown: '场地设置点'
+  arena-help: '<gray>编辑模式：</gray><white>/cloudteam arena edit on|off</white><newline><gray>对准6格内方块选大圈：</gray><white>/cloudteam arena a|b</white><newline><gray>对准方块选小圈：</gray><white>/cloudteam arena inner-a|inner-b</white><newline><gray>站立位置设准备/观战：</gray><white>/cloudteam arena wait|spectator</white><newline><gray>保存圈地：</gray><white>/cloudteam arena save 场地英文名</white><newline><gray>每队统一出生点：</gray><white>/cloudteam arena spawn 阵营</white><newline><gray>虚空/搭建高度：</gray><white>/cloudteam arena void 0 · height 128</white><newline><gray>木桶/物资池：</gray><white>/cloudteam arena selector|rewards</white><newline><gray>取消/重置：</gray><white>/cloudteam arena cancel|reset</white>'
+  map-edit-enabled: '<green>地图编辑已开启；完成后执行 /cloudteam arena edit off 保存。</green>'
+  map-edit-disabled: '<green>地图编辑模式已关闭，地图快照已更新。</green>'
+  map-edit-save-failed: '<red>地图快照未能更新，请检查场地状态和控制台日志。</red>'
+  input-opponent: '<aqua>输入对方队长名（T取消，不会公屏发送）。</aqua>'
+  invalid-opponent: '<yellow>请输入未参赛的其他团队队长名，或输入 T 取消。</yellow>'
+  join-first: '<yellow>请先从比赛菜单点击“发起比赛”。</yellow>'
+  invited: '<green>已邀请</green> <white>{team}</white> <green>的队长参赛。</green>'
+  invitation: '<white>{team}</white> <gray>邀请你的团队参赛（{seconds}秒有效）</gray> <click:run_command:''/cloudteam competition accept {id}''><green>[➥参加]</green></click> <click:run_command:''/cloudteam competition decline {id}''><red>[拒绝]</red></click>'
+  invitation-expired: '<yellow>报名邀请已失效，或当前身份不符合本局报名条件。</yellow>'
+  preparing: '<aqua>队伍已集结，倒计时结束后开战。</aqua>'
+  started: '<gradient:#FFD36E:#FF8A65><bold>团队比赛开始</bold></gradient><gray> · 守床、收集资源、击败对手</gray>'
+  eliminated: '<yellow>你已被淘汰，正在前往观战大厅。</yellow>'
+  cancelled: '<yellow>本场比赛已取消，正在返回原位置。</yellow>'
+  bed-exit-cancelled: '<yellow>比赛已取消，参赛者正在返回。</yellow>'
+  declined: '<yellow>对方拒绝了比赛邀请，本次约战取消。</yellow>'
+  draw: '<aqua>本场比赛平局。</aqua>'
+  red-wins: '<gold>比赛结束！</gold><white>{red}</white> <green>获胜！</green>'
+  blue-wins: '<gold>比赛结束！</gold><white>{blue}</white> <green>获胜！</green>'
+  commands-blocked: '<yellow>参赛期间不能使用指令或打开其他菜单。</yellow>'
+  death-return-blocked: '<yellow>赛场范围内禁止使用死亡回传指令。</yellow>'
+  admin-banned: '<green>已封禁{type}：</green><white>{target}</white>'
+  admin-unbanned: '<green>已解除{type}封禁：</green><white>{target}</white>'
+  admin-not-banned: '<yellow>该{type}当前没有比赛封禁：</yellow><white>{target}</white>'
+  admin-not-found: '<yellow>未找到玩家或团队，请确认名称或 UUID。</yellow>'
+  admin-error: '<red>比赛封禁操作失败，请查看控制台日志。</red>'
+  # 管理员执行比赛封禁且未填写原因时使用。
+  admin-default-reason: '管理员处理'
+  admin-usage: '<yellow>用法：/cloudteam competition ban-player|unban-player|ban-team|unban-team 玩家名/团队名/UUID 原因</yellow>'
+  entry-blocked: '<yellow>未参赛玩家只有管理员可以进入赛场，已阻止入场。</yellow>'
+  # 初次登录就在圈内且没有已知场外位置、个人出生点或场外世界出生点时使用。
+  entry-no-safe-return: '<yellow>赛场没有安全返回点，请联系管理员。</yellow>'
+  # 兼容旧版阶段文案；当前比赛显示右侧计分板，不再创建Boss条。
+  phase:
+    idle: '等待报名'
+    inviting: '等待报名'
+    gathering: '名单确认'
+    preparing: '准备中'
+    starting: '传送入场'
+    running: '对战中'
+    celebrating: '赛后庆祝'
+    returning: '玩家退场'
+    resetting: '场地重置'
+    cooldown: '赛场冷却'
+    error: '场地维护'
+
+  # 起床战争操作提示；公开邀请使用团队名，队内邀请只投递给本队在线成员。
+  bedwars:
+    # 完成正式比赛后全服显示；取消比赛不发送。
+    ranking:
+      header: '<dark_gray>──── <gradient:#FFD36E:#FF8A65><bold>团队战排行</bold></gradient> ────</dark_gray>'
+      entry: '{rank} <white>{team}</white> <dark_gray>·</dark_gray> {side} <dark_gray>·</dark_gray> <aqua>{kills}</aqua><gray>击杀</gray>'
+    public-invitation: '<white>{team}</white> <gray>邀请您参加团队战活动</gray><click:run_command:''/cloudteam competition accept {id}''><green>【点击参加】</green></click>'
+    joined: '<green>已加入</green> <white>{team}</white> <green>参赛名单，阵营：</green><white>{side}</white>'
+    # limit为本局实际可用基地数与配置最大团队数的较小值。
+    lobby-full: '<yellow>本场报名已满，最多 {limit} 队。</yellow>'
+    # limit为配置的每队参赛上限，不要求队长参加。
+    roster-full: '<yellow>本队参赛已满，最多 {limit} 人。</yellow>'
+    # 凑齐开赛团队时向当前参赛者提示；{seconds} 为报名剩余秒数。
+    lobby-countdown: '<aqua>团队已集结</aqua><gray> · </gray><yellow>{seconds}秒后锁定名单</yellow>'
+    # 场地完整阵营数少于开赛门槛时提示报名者；{teams} 为需要的团队数。
+    arena-team-minimum: '<yellow>赛场需设置至少{teams}个完整阵营。</yellow>'
+    sidebar-unavailable: '<red>比赛需要PacketEvents计分板前置，请管理员安装或完成自动下载后重启服务器。</red>'
+    setup-incomplete: '<yellow>赛场配置不完整，请检查床、出生点、商店、强化和资源点。</yellow>'
+    winner: '<gold>比赛结束！</gold> <white>{team}</white> <green>获胜！</green>'
+    # 正常结束后发送一次，seconds为庆祝停留秒数；不使用动作栏。
+    celebration: '<gold>赛后庆祝</gold><dark_gray> · </dark_gray><gray>{seconds} 秒后离场。</gray>'
+    # 正式比赛结算后的自动传送不可用或未确认时，保留原安全返回点。
+    # 对局内可见。{player} 为出局玩家，{side} 为该玩家的阵营。
+    eliminated-broadcast: '{side} <white>{player}</white> <red>已被淘汰</red>'
+    kill-feedback: '<green>你击败了</green> <white>{player}</white>'
+    killed-by: '<red>你被</red> <white>{player}</white> <red>击败。</red>'
+    respawned: '{side} <white>{player}</white> <yellow>正在复活。</yellow>'
+    team-member-respawned: '<yellow>队友 <white>{player}</white> 正在复活。</yellow>'
+    villager-blocked: '<yellow>比赛期间只能使用比赛商店。</yellow>'
+    title:
+      # 仅自家床被摧毁的阵营显示；决战自动拆床同样提示。支持 MiniMessage。
+      bed-destroyed: '<red><bold>床被摧毁</bold></red>'
+      preparing: '<bold><gradient:#80DEEA:#40C4FF>即将开战</gradient></bold>'
+      start: '<bold><gradient:#FFD36E:#FF8A65>比赛开始</gradient></bold>'
+      win: '<bold><gradient:#69F0AE:#40C4FF>胜利</gradient></bold>'
+      loss: '<bold><gradient:#FF8A80:#B71C1C>比赛结束</gradient></bold>'
+      draw: '<bold><gradient:#80DEEA:#B388FF>平局</gradient></bold>'
+    subtitle:
+      # 自家床被毁后的副标题；主标题停留 3 秒。
+      bed-destroyed: '<gray>你已无法复活，请小心！</gray>'
+      preparing: '<yellow>{seconds}</yellow><gray> 秒后开始</gray>'
+      start: '<gray>保护床铺，收集资源，击败对手</gray>'
+      win: '<green>本队赢得了本场团队战</green>'
+      loss: '<gray>本场团队战已结束</gray>'
+      draw: '<aqua>本场团队战平局</aqua>'
+    # 虚空淘汰只在本局参赛者之间显示；闪电为无伤害视觉特效。
+    void-eliminated: '<gray>No! <white>{player}</white> 掉入了虚空娘！空悲切</gray>'
+    protected-build: '<yellow>请给出生点和资源点留出空间。</yellow>'
+    # 战术道具提示，支持MiniMessage；seconds为剩余秒数，player/distance为目标名及距离。
+    tactical:
+      cooldown: '<yellow>道具冷却中，还需 {seconds} 秒。</yellow>'
+      bridge-busy: '<yellow>搭桥蛋暂不可用，请稍后再试；未消耗物品。</yellow>'
+      rescue-falling: '<yellow>下落时才能使用救援平台。</yellow>'
+      rescue-blocked: '<yellow>脚下无法生成平台；未消耗物品。</yellow>'
+      rescued: '<green>平台已展开，{seconds} 秒后消失。</green>'
+      no-target: '<yellow>暂时没有可追踪的敌人，请稍后重试。</yellow>'
+      tracking: '<aqua>追踪 </aqua><white>{player}</white><dark_gray> · </dark_gray><yellow>{distance} 格</yellow>'
+    target-bed: '<yellow>瞄准6格内完整的床，或使用床位选择器。</yellow>'
+    point-saved: '<green>已保存起床战争设置点：</green><white>{point}</white>'
+    point-removed: '<green>已删除该资源生成点。</green>'
+    too-many-generators: '<yellow>资源点已达上限，请先删除部分资源点。</yellow>'
+    # 复活锁定只限制位置，允许转动视角；提示不使用动作栏。
+    respawn-stunned: '<yellow>复活保护 {seconds} 秒，期间不能移动或操作。</yellow>'
+    respawn-ready: '<green>复活锁定结束，可以行动了。</green>'
+    respawning: '<red>你被</red> <white>{killer}</white> <red>击败</red><dark_gray> · </dark_gray><aqua>{seconds}秒后复活</aqua>'
+    unknown-killer: '环境'
+    kill-reward: '<green>击杀奖励：</green><white>{amount} {resource}</white>'
+    beds-destroyed: '<red>所有床已毁！此后死亡将淘汰。</red>'
+    own-bed: '<yellow>不能拆本队床；保护期间也不能拆床。</yellow>'
+    bed-broken: '<red>{side}床被</red> <white>{player}</white> <red>摧毁！该队无法复活。</red>'
+    trap-triggered: '<yellow>{side}的基地陷阱被触发！</yellow>'
+    shop-unavailable: '<yellow>比赛存活时才能使用商店。</yellow>'
+    insufficient-resources: '<yellow>资源不足，需要铁、金、钻石或绿宝石。</yellow>'
+    already-purchased: '<yellow>已拥有该装备档位，或该强化已满级。</yellow>'
+    upgrade-changed: '<yellow>队友刚刚更新了该强化，已刷新价格，请重新确认购买。</yellow>'
+    purchased: '<green>购买成功：</green><white>{item}</white>'
+    upgraded: '<white>{side}</white> <gray>购买了</gray> <white>{upgrade}</white> <aqua>{level}级</aqua>'
+    command-usage: '<yellow>/cloudteam arena bedtool|bed|shop|upgrades 阵营；spawn 阵营；generator|generatortool 阵营|diamond|emerald [编号]；remove-generator 资源点ID</yellow>'
+    # 资源点工具：基地使用阵营英文名，公共点使用diamond/emerald及编号。
+    generator-tool-given: '<green>资源点工具：右键地面设点，+1生成资源，+2显示倒计时。</green>'
+    generator-invalid: '<yellow>请选择小圈内实心方块，并留出上方两格。</yellow>'
+    duplicate-generator: '<yellow>此处已有资源点，请勿重复选择；移动同编号资源点请选择新位置。</yellow>'
+    bed-tool-given: '<green>床位工具：左键床头，右键床尾。</green>'
+    wrong-bed-part: '<yellow>左键选床头，右键选床尾，必须是同一张床。</yellow>'
+    bed-head-selected: '<green>已选中床头。</green>'
+    bed-foot-selected: '<green>已选中床尾。</green>'
+    bed-pair-ready: '<aqua>床位有效，正在保存。</aqua>'
+    invalid-bed-pair: '<red>所选方块不是同一张方向一致的床。</red>'
+    duplicate-bed: '<red>这张床已被其他阵营使用，请选择另一张床。</red>'
+
+# 起床战争通用展示文字；支持MiniMessage，空行会保留。
+bedwars:
+  # 八个阵营显示名称；英文键用于命令与存储，不要修改键名。
+  sides:
+    red: '<red>红队</red>'
+    blue: '<blue>蓝队</blue>'
+    green: '<#80C71F>绿队</#80C71F>'
+    yellow: '<yellow>黄队</yellow>'
+    aqua: '<aqua>青队</aqua>'
+    white: '<white>白队</white>'
+    pink: '<light_purple>粉队</light_purple>'
+    gray: '<gray>灰队</gray>'
+  # 选择器名称、说明支持MiniMessage；普通指南针不会被识别为选择器。
+  generator-tool:
+    name: '<gradient:#80DEEA:#B388FF><bold>{type}资源点选择器</bold></gradient> <gray>#{id}</gray>'
+    lore:
+      - '<dark_gray>让补给各就各位</dark_gray>'
+      - '<gray>右键小圈内的实心地面方块</gray>'
+      - '<gray>上方1格生成资源，上方2格显示倒计时</gray>'
+      - ''
+      - '<yellow>➥ 选择后自动保存 · 仅管理员可用</yellow>'
+  # 公共资源类型名称；基地使用上方八队名称并同时生成铁锭与金锭。
+  generator-types:
+    diamond: '<aqua>钻石</aqua>'
+    emerald: '<green>绿宝石</green>'
+  # 全息字保持两行；{iron}/{gold}/{diamond}/{emerald}为距离下次刷新秒数。
+  # 满额时暂停产出，下一周期重新检查；等待开赛不产资源。
+  generator-hologram:
+    title: '<bold>{type}补给</bold>'
+    waiting: '<gray>等待比赛开始</gray>'
+    base: '<gray>铁锭</gray> <white>{iron}s</white> <dark_gray>·</dark_gray> <gold>金锭</gold> <white>{gold}s</white>'
+    base-emerald: '<gray>铁</gray> <white>{iron}s</white> <gold>金</gold> <white>{gold}s</white> <green>绿宝石</green> <white>{emerald}s</white>'
+    diamond: '<gray>下次刷新</gray> <aqua>{diamond}s</aqua>'
+    emerald: '<gray>下次刷新</gray> <green>{emerald}s</green>'
+  # 背包实物货币名称，不使用服务器Vault余额支付商店。
+  currencies:
+    iron_ingot: '铁锭'
+    gold_ingot: '金锭'
+    diamond: '钻石'
+    emerald: '绿宝石'
+  # 商店NPC名字；村民购买个人物资，末影人购买全队强化。
+  npc:
+    shop: '<yellow><bold>物资商店</bold></yellow>'
+    upgrades: '<aqua><bold>团队强化</bold></aqua>'
+  # 商店追加到商品说明后的价格与操作提示。
+  shop:
+    price: '<gray>价格：</gray><yellow>{price} {currency}</yellow>'
+    buy: '<green>➥ 点击购买</green>'
+    maxed: '<gray>已达最高等级</gray>'
+    upgrade-level: '<gray>当前等级：</gray><aqua>{level}/{max}</aqua>'
+    selected-category: '<green>➥ 当前分类</green>'
+    switch-category: '<aqua>➥ 点击查看</aqua>'
+  # 只在场地大圈内显示，退出大圈或结算立即清理；最多15行，重复空行允许。
+  # {side0}～{side7} 为八个阵营的床状态及剩余人数，{time}剩余时间。
+  # {next_upgrade}下次资源升级倒计时，{teams}/{players}报名数量，{phase}比赛阶段，{viewer_side}本人阵营。
+  sidebar:
+    title: '<gradient:#FFD36E:#FF8A65><bold>团队起床战争</bold></gradient>'
+    intact: '<green>✔</green>'
+    broken: '<red>✘</red>'
+    eliminated: '<dark_gray>✘</dark_gray>'
+    unused: '<dark_gray>—</dark_gray>'
+    team-line: '{side} <dark_gray>│</dark_gray> {status} <white>{count}</white>'
+    # 未参赛阵营行与非参赛观察者的阵营文本，支持 MiniMessage。
+    unused-line: '{side} <dark_gray>│</dark_gray> {status}'
+    no-side: '<dark_gray>观战</dark_gray>'
+    max-resources: '已满级'
+    # 尚未凑齐团队时取代计时数字；{teams}/{required} 为已报名/所需团队数。
+    waiting-teams: '等待 {teams}/{required} 队'
+    lines:
+      - ''
+      - '<white>{phase}</white> <dark_gray>│</dark_gray> <yellow>{time}</yellow>'
+      - '<gray>资源升级</gray> <aqua>{next_upgrade}</aqua>'
+      - ''
+      - '{side0}'
+      - '{side1}'
+      - '{side2}'
+      - '{side3}'
+      - '{side4}'
+      - '{side5}'
+      - '{side6}'
+      - '{side7}'
+      - ''
+      - '<gray>我的阵营</gray> {viewer_side}'
+      - ''
+  # 计分板阶段文字。
+  phases:
+    idle: '等待报名'
+    inviting: '等待报名'
+    gathering: '名单确认'
+    preparing: '准备开始'
+    starting: '传送入场'
+    running: '对战中'
+    celebrating: '赛后庆祝'
+    returning: '玩家退场'
+    resetting: '场地重置'
+    cooldown: '场地冷却'
+    error: '场地维护'
+  # 床位选择工具名字与说明；{side} 为阵营显示名。
+  bed-tool:
+    name: '<yellow>床位选择器</yellow> <gray>·</gray> {side}'
+    lore:
+      - '<dark_gray>场地设置</dark_gray>'
+      - '<gray>左键选床头 · 右键选床尾</gray>'
+      - '<gray>同一张床的两点选齐后自动保存</gray>'
+      - ''
+      - '<yellow>➥ 选中位置显示金色粒子</yellow>'
+  # 控制台反作弊拦截模板；{reason} 为检测类型，最多每玩家10秒一条。
+
+
+# 官方 GrimAC 接入的控制台提示；原因变量来自前置 API 加载结果。
+integration:
+  grim:
+    ready: '内置 GrimAC 源码引擎已就绪：仅正式团队赛选手启用检测。'
+    missing: '内置反作弊尚未就绪，请检查依赖下载状态。'
+    failed: '内置团队赛反作弊启动失败，比赛报名已暂停：{reason}'
+    # PlugMan 等工具在服务器运行中重新启用插件时的提示；不影响普通配置重载。
+    restart-required: '内置团队赛反作弊需要完整重启服务器后启用，当前比赛报名已暂停；日常团队功能仍可使用。'

@@ -1,0 +1,11 @@
+# 菜单统一成长条：团队等级、团队详情、职业总览、职业详情及等级里程碑。
+# 修改后执行 /cloudteam reload；只改变显示样式，不改变经验、等级或升级条件。
+# 分段数量：整数5～40，默认25（每段代表4%），各菜单保持相同长度。
+segments: 25
+# 每段字符：一个可见字符，不允许颜色标签/控制字符；默认竖线，避免旧空心斜块。
+# 建议使用原版字体支持的 |；资源包字体会影响最终显示宽度。
+symbol: '|'
+# 已完成部分：MiniMessage格式，必须包含{bar}；默认薄荷绿到青蓝渐变。
+completed-format: '<gradient:#69F0AE:#40C4FF>{bar}</gradient>'
+# 未完成部分：MiniMessage格式，必须包含{bar}；深灰底使进度一眼可辨。
+remaining-format: '<dark_gray>{bar}</dark_gray>'

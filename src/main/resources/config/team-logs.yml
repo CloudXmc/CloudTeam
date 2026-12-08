@@ -1,0 +1,15 @@
+# 团队操作日志保留策略；修改后 /cloudteam reload，不影响任务/经济/成员/签到记录。
+team-logs:
+  # 是否自动删除超过保留时间的团队日志；true/false，默认 true。
+  enabled: true
+  # 保留最近多少天；整数 1～3650，默认 7；天按连续 24 小时计算。
+  retention-days: 7
+  # 后台清理间隔，单位秒，整数 60～86400；启动/重载后首次延迟 1 秒清理，默认每小时一次。
+  cleanup-interval-seconds: 3600
+  # 是否仅在 config.yml 的 maintenance-server: true 的子服执行；true/false，默认 true。
+  # 共享 MySQL 建议仅指定一台维护服；单服保持 maintenance-server: true 即可。
+  only-maintenance-server: true
+  # 每条删除语句最多删除的行数；整数 1～5000，默认 1000，避免一次事务过大。
+  batch-size: 1000
+  # 每轮最多执行的批数；整数 1～100，默认 10；超出部分留待下轮清理。
+  max-batches: 10

@@ -1,0 +1,57 @@
+# 起床战争独立规则；比赛时限、每日限制、封禁和金币奖励在 team-competition.yml。
+lobby:
+  # 凑齐 minimum-teams 支团队并完成进场后开始报名倒计时；单位秒，范围 15～300。
+  # 倒计时中仍可报名；到时锁定名单，再进入 team-competition.yml 中的准备倒计时。
+  # 不足人数时持续等待；倒计时期间低于 minimum-teams 支队会清零倒计时并重新等待。
+  registration-seconds: 60
+  # 启动倒计时所需的不同团队数，范围 3～maximum-teams；默认3队。
+  minimum-teams: 3
+  # 单局最多参赛团队数，范围 3～8；场地必须事先设置至少 minimum-teams 个完整阵营。
+  maximum-teams: 8
+  # 每支团队最多参赛人数，范围 1～5；成员自行点击公屏邀请参加，不要求队长在场。
+  members-per-team: 5
+  # 报名规则迁移版本，正整数；保持默认1，旧版2队配置首次更新时会迁移为3队。
+  start-rule-version: 1
+# 每队只设一个出生点：站在目标位置执行 /cloudteam arena spawn red（阵营可替换）。
+# 开局与复活均使用该点，保留设置时的朝向；旧多点场地沿用每队第一个点。
+# 复活后在本队出生点锁定的时间，单位秒，范围 1～30，默认3秒；不再先去观战区等待。
+# 锁定期间不能移动、攻击、操作背包或商店；床被拆前已进入复活流程的玩家仍可完成本次复活。
+respawn-seconds: 3
+# 内部复活规则迁移版本，非负整数；保持默认1，勿手动删除，避免重复迁移旧默认值。
+respawn-rule-version: 1
+# 复活保护，单位秒，范围 0～10，0 关闭；主动攻击立即解除，保护期间不能拆床。
+invulnerability-seconds: 3
+# 击杀奖励：正式对局击败敌方玩家后发给击杀者；数量设为0关闭。
+kill-reward:
+  # 奖励资源，仅支持 IRON_INGOT、GOLD_INGOT、DIAMOND、EMERALD。
+  material: IRON_INGOT
+  # 每次有效击杀奖励数量，范围 0～64；默认8个铁锭。
+  amount: 8
+# 自动拆除所有参赛阵营床的时间，从正式开赛起计算，单位秒，0 关闭，范围 0～3600。
+# 推荐小于 team-competition.yml 中的 duration-seconds；默认第 8 分钟拆床，第 20 分钟结算。
+beds-destroy-seconds: 480
+# 基地范围半径，用于治疗池和入侵陷阱，范围 3～24 格，以本队基础资源点为中心。
+base-radius: 8
+generators:
+  # 第一次全局资源提速时间，单位秒，范围 30～3600；钻石/绿宝石产量变为 2 倍。
+  upgrade-seconds: 180
+  # 第二次提速时间，单位秒，须大于第一次，最高 7200；钻石/绿宝石产量变为 3 倍。
+  second-upgrade-seconds: 360
+  # 每个生成点附近未拾取资源数量上限，范围 4～128；达到后暂停生成。
+  item-cap: 48
+  # 场地允许的资源点总数上限，范围4～32；每个已启用阵营都需基础资源点，另需至少一个diamond及emerald点。
+  max-points: 16
+  # 基地铁锭基础生成间隔，单位秒，范围 1～60；熔炉强化可提高每次产量。
+  iron-seconds: 1
+  # 基地金锭基础生成间隔，单位秒，范围 1～120。
+  gold-seconds: 5
+  # 公共钻石基础生成间隔，单位秒，范围 1～300。
+  diamond-seconds: 20
+  # 公共绿宝石基础生成间隔，单位秒，范围 1～300。
+  emerald-seconds: 30
+  # 资源点全息倒计时：客户端虚拟文字，无碰撞，不会生成服务端实体。
+  hologram:
+    # true显示，false关闭；仅大圈内且距离资源点不超过range的玩家可见。
+    enabled: true
+    # 实际显示距离，单位方块，整数4～64；每秒检查，离开范围自动移除。
+    range: 24

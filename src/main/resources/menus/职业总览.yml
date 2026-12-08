@@ -1,0 +1,217 @@
+# 玩家十个职业等级总览
+menu-version: 5
+resource-version: 6
+title: '职业养成'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业档案</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 你的十种可能</dark_gray>'
+      - '<gray>主职业：</gray><white><current_profession></white>'
+      - '<gray>十个职业，各自记录成长</gray>'
+      - '<red>离队后全部职业成长会清空</red>'
+    custom-model-data: 0
+    action: NONE
+  architect:
+    slot: 20
+    material: BRICKS
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>建筑师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 建造专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#FFD180:#FF8A65>➥ 点击查看建筑师</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: ARCHITECT
+  fisher:
+    slot: 21
+    material: FISHING_ROD
+    isEnchant: false
+    name: '<gradient:#80DEEA:#40C4FF><bold>钓鱼佬</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 垂钓专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击查看钓鱼佬</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: FISHER
+  miner:
+    slot: 22
+    material: IRON_PICKAXE
+    isEnchant: false
+    name: '<gradient:#B0BEC5:#78909C><bold>采矿家</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 矿业专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看采矿家</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: MINER
+  farmer:
+    slot: 23
+    material: WHEAT
+    isEnchant: false
+    name: '<gradient:#AED581:#7CB342><bold>农场主</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 农耕专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击查看农场主</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: FARMER
+  hunter:
+    slot: 24
+    material: BOW
+    isEnchant: false
+    name: '<gradient:#FF8A80:#D84315><bold>狩猎者</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 狩猎专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#FF8A80:#FFD180>➥ 点击查看狩猎者</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: HUNTER
+  chef:
+    slot: 29
+    material: CAMPFIRE
+    isEnchant: false
+    name: '<gradient:#FFCC80:#FF8A65><bold>料理师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 烹饪专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#FFD180:#FF8A65>➥ 点击查看料理师</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: CHEF
+  blacksmith:
+    slot: 30
+    material: ANVIL
+    isEnchant: false
+    name: '<gradient:#CFD8DC:#90A4AE><bold>锻造师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 锻造专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击查看锻造师</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: BLACKSMITH
+  enchanter:
+    slot: 31
+    material: ENCHANTING_TABLE
+    isEnchant: false
+    name: '<gradient:#B388FF:#7C4DFF><bold>附魔师</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 附魔专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看附魔师</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: ENCHANTER
+  merchant:
+    slot: 32
+    material: EMERALD
+    isEnchant: false
+    name: '<gradient:#69F0AE:#00BFA5><bold>杂货商</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 交易专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击查看杂货商</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: MERCHANT
+  explorer:
+    slot: 33
+    material: COMPASS
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold>探险家</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 探索专精</dark_gray>'
+      - '<gray>等级：</gray><aqua><level>/10</aqua>'
+      - '<gray>经验：</gray><white><experience>/<required_experience></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<progress_bar> <gray><progress_percent>%</gray>'
+      - ''
+      - '<gray>升级还需：</gray><yellow><remaining_experience> 经验</yellow>'
+      - '<gradient:#8DEBFF:#B9A7FF>➥ 点击查看探险家</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSION_DETAIL
+    profession: EXPLORER
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队详情</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

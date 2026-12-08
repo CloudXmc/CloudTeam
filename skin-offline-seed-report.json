@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "offline owner connected",
+    "server profile captured",
+    "two viewers connected",
+    "both viewers load offline owner texture"
+  ],
+  "messages": [
+    "[mcMMO] Overhaul Era - 2.3.002",
+    "[mcMMO] https://www.mcmmo.org - mcMMO Website",
+    "",
+    "SKIN captured=true",
+    "[mcMMO] Overhaul Era - 2.3.002",
+    "[mcMMO] https://www.mcmmo.org - mcMMO Website",
+    "",
+    "",
+    "[mcMMO] Overhaul Era - 2.3.002",
+    "[mcMMO] https://www.mcmmo.org - mcMMO Website",
+    "",
+    "SKIN owner=8d04a7f9-9646-336b-a57b-9670d91a6eab loaded=true offline=true",
+    "SKIN owner=8d04a7f9-9646-336b-a57b-9670d91a6eab loaded=true offline=true"
+  ],
+  "errors": []
+}

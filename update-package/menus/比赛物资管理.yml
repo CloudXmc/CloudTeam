@@ -1,0 +1,102 @@
+# 比赛随机物资模板管理；仅 cloudteam.admin 可通过 /cloudteam arena rewards 打开。
+# 固定奖励区 9 格、随机奖励区 21 格；点击背包物品复制模板，点击模板删除，不会扣取背包原物品。
+# 模板仅用于赛场木桶，不可拿出；Esc/返回均放弃未保存的修改。
+menu-version: 2
+resource-version: 2
+# 界面标题：不使用颜色代码；固定 54 格，保证按钮位置对齐。
+title: '比赛物资管理'
+size: 54
+# 边框图标；material 为原版物品名，name/lore 支持 MiniMessage。
+filler:
+  material: WHITE_STAINED_GLASS_PANE
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+items:
+  # 顶部说明固定第 4 格。
+  summary:
+    # 固定顶部第 4 格，说明物品不执行动作。
+    slot: 4
+    action: NONE
+    material: BARREL
+    name: '<gradient:#80DEEA:#B388FF><bold>比赛物资</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 为下一场准备惊喜</dark_gray>'
+      - '<gray>左键背包物品：添加固定奖励</gray>'
+      - '<gray>右键背包物品：添加随机奖励</gray>'
+      - ''
+      - '<gray>固定奖励每桶必定出现</gray>'
+      - '<gray>随机奖励按配置抽取</gray>'
+      - '<red>一击斧由配置自动放入一个木桶</red>'
+  fixed-label:
+    slot: 9
+    action: NONE
+    material: GOLD_BLOCK
+    name: '<gold><bold>固定奖励</bold></gold>'
+    lore:
+      - '<gray>每个已选木桶都会放入</gray>'
+      - '<gray>上限 9 组物品</gray>'
+  random-label:
+    slot: 23
+    action: NONE
+    material: CHEST
+    name: '<aqua><bold>随机奖励</bold></aqua>'
+    lore:
+      - '<gray>每桶按配置随机抽取</gray>'
+      - '<gray>上限 21 组物品</gray>'
+  # 保存、返回和分组清空按钮位于底部，保持 54 格布局对齐。
+  save:
+    slot: 47
+    action: NONE
+    material: LIME_CONCRETE
+    name: '<green><bold>保存物资</bold></green>'
+    lore:
+      - '<dark_gray>◆ 准备就绪</dark_gray>'
+      - '<gray>保存固定与随机奖励，下次重置生效</gray>'
+      - ''
+      - '<green>➥ 点击保存</green>'
+  back:
+    slot: 49
+    action: BACK
+    material: ARROW
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>关闭编辑，不保存本次修改</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+  clear-fixed:
+    slot: 51
+    action: NONE
+    material: RED_CONCRETE
+    name: '<red><bold>清空固定奖励</bold></red>'
+    lore:
+      - '<dark_gray>◆ 重新布置</dark_gray>'
+      - '<gray>移除当前页面的固定奖励</gray>'
+      - '<gray>点击保存后才会生效</gray>'
+      - ''
+      - '<red>➥ 点击清空</red>'
+  clear-random:
+    slot: 52
+    action: NONE
+    material: RED_CONCRETE
+    name: '<red><bold>清空随机奖励</bold></red>'
+    lore:
+      - '<dark_gray>◆ 重新布置</dark_gray>'
+      - '<gray>移除当前页面的随机奖励</gray>'
+      - '<gray>点击保存后才会生效</gray>'
+      - ''
+      - '<red>➥ 点击清空</red>'
+
+# 木桶标记工具，只识别自身 PDC 标签，不会把普通烈焰棒当选择器。
+selector:
+  material: BLAZE_ROD
+  name: '<gradient:#FFD180:#FF8A65><bold>比赛木桶选择器</bold></gradient>'
+  lore:
+    - '<dark_gray>◆ 随机物资点</dark_gray>'
+    - '<gray>右键小圈内的木桶进行标记</gray>'
+    - '<gray>Shift＋右键取消，重复选择不会添加</gray>'
+    - '<gray>手持时，已选木桶显示金色轮廓粒子</gray>'
+    - ''
+    - '<yellow>➥ 仅管理员可用</yellow>'

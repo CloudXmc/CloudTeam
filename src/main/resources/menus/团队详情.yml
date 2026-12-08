@@ -1,0 +1,107 @@
+# 团队详情入口：集中查看团队成长、职业与成员
+menu-version: 7
+resource-version: 8
+title: '团队详情'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: WRITTEN_BOOK
+    isEnchant: false
+    name: '<gradient:#8DEBFF:#B9A7FF><bold><team_name></bold></gradient>'
+    lore:
+      - '<gradient:#8DEBFF:#B9A7FF>◆ 团队档案</gradient>'
+      - '<gray>队长：</gray><white><leader_name></white>'
+      - '<gray>成员：</gray><yellow><member_count>/<member_limit></yellow>'
+      - '<gray>等级：</gray><aqua><team_level>/10</aqua>'
+      - ''
+      - '<gradient:#FF8A80:#FFD180>◆ 成长福利</gradient>'
+      - '<gray>等级上限：</gray><yellow><member_level_cap> 级</yellow>'
+      - '<gray>额外生命：</gray><red>+<health_bonus></red>'
+      - ''
+      - '<gray><team_description></gray>'
+    custom-model-data: 0
+    action: NONE
+  team-level:
+    slot: 19
+    material: EXPERIENCE_BOTTLE
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>团队等级</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 共同成长</dark_gray>'
+      - '<gray>团队等级：</gray><aqua><team_level>/10</aqua>'
+      - '<gray>成长值：</gray><white><team_experience>/<team_required></white>'
+      # 进度条变量自带完成/剩余配色，勿在外层套整条渐变。
+      - '<team_progress_bar> <gray><team_progress_percent>%</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击查看等级福利</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_LEVEL
+  professions:
+    slot: 21
+    material: NETHER_STAR
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>职业养成</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 你的拿手好戏</dark_gray>'
+      - '<gray>主职业：</gray><white><profession_name></white>'
+      - '<gray>职业等级：</gray><aqua><profession_level>/10</aqua>'
+      - ''
+      - '<gradient:#80DEEA:#B388FF>➥ 点击查看职业养成</gradient>'
+    custom-model-data: 0
+    action: OPEN_PROFESSIONS
+  members:
+    slot: 23
+    material: CHEST
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>成员列表</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 身边的同伴</dark_gray>'
+      - '<gray>成员：</gray><yellow><member_count>/<member_limit></yellow>'
+      - '<gray>在线：</gray><green><online_member_count> 人</green>'
+      - ''
+      - '<gradient:#FFD180:#FF8A65>➥ 点击查看成员档案</gradient>'
+    custom-model-data: 0
+    action: OPEN_MEMBERS
+  leave:
+    slot: 25
+    material: OAK_DOOR
+    isEnchant: false
+    name: '<yellow><bold>退出团队</bold></yellow>'
+    lore:
+      - '<dark_gray>◆ 离开团队</dark_gray>'
+      - '<gray>离开前请再想一想</gray>'
+      - '<red>成员与全部职业等级会清空</red>'
+      - ''
+      - '<yellow>➥ 点击进入退出确认</yellow>'
+    custom-model-data: 0
+    action: REQUEST_LEAVE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回我的团队</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

@@ -1,0 +1,8 @@
+{
+  "upstream": "https://github.com/GrimAnticheat/Grim",
+  "tag": "v2.3.74",
+  "commit": "f31ba923100d9a991939d7ea24fde541d6fa2929",
+  "license": "GPL-3.0",
+  "sourceFiles": 611,
+  "sourceAdaptation": "Dependency namespace alignment for independently loaded runtime libraries; plugin host and match-only scope are maintained in this source tree."
+}

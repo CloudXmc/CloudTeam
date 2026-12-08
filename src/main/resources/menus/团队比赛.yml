@@ -1,0 +1,80 @@
+# 槽位从 0 开始；45 格为 5 行。标题使用原版默认颜色。
+menu-version: 2
+resource-version: 2
+title: '团队比赛'
+size: 45
+# 音效格式为 名称:音量:音调；留空使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+# 边框模式 BORDER；材质与名称沿用服主样式。
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+# 物品槽位不重复；action 为插件内置动作，自定义模型编号 0 为原版图标。
+items:
+  summary:
+    slot: 4
+    material: SHIELD
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A80><bold>团队比赛</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 一场属于你们的较量</dark_gray>'
+      - '<gray>守护床位 · 收集资源 · 拆床决战</gray>'
+      - '<gray>最多 8 队，每队最多 5 人</gray>'
+      - '<gray>任意队员均可报名，其他成员手动参加</gray>'
+    custom-model-data: 0
+    action: NONE
+  join:
+    slot: 21
+    material: IRON_SWORD
+    isEnchant: false
+    name: '<gradient:#A8E6CF:#80DEEA><bold>发起比赛</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 约上另一支团队</dark_gray>'
+      - '<gray>队长或队员均可报名并前往准备大厅</gray>'
+      - '<gray>全服发布邀请，其他玩家点击参加</gray>'
+      - ''
+      - '<gray>每次只开放一场，结束后冷却 1 分钟</gray>'
+      - ''
+      - '<gradient:#A8E6CF:#80DEEA>➥ 点击参赛并邀请对手</gradient>'
+    custom-model-data: 0
+    action: JOIN_TEAM_COMPETITION
+  rules:
+    slot: 23
+    material: BOOK
+    isEnchant: false
+    name: '<gradient:#B7AFE9:#E9BCDB><bold>比赛规则</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 开始之前看一眼</dark_gray>'
+      - '<gray>床在可以复活，床毁后死亡最终淘汰</gray>'
+      - '<gray>死亡清空背包，不产生掉落物品</gray>'
+      - '<gray>永久护甲与团队强化保留，退服直接淘汰</gray>'
+      - '<gray>比赛期间禁用指令和其他菜单</gray>'
+      - ''
+      - '<gray>统一比赛装备，原背包与位置赛后恢复</gray>'
+      - '<gray>比赛不计职业成长，不触发 mcMMO 技能</gray>'
+    custom-model-data: 0
+    action: NONE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回团队任务分类</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

@@ -1,0 +1,135 @@
+{
+  "checks": [
+    "captains connected",
+    "captain waiting",
+    "invitation delivered",
+    "match starts with only 2 of 20 team members online",
+    "red helmet and chestplate dyed and locked",
+    "blue helmet and chestplate dyed and locked",
+    "armor click, shift, hotbar, offhand, drop, creative, drag, right-click and dispenser guards pass",
+    "match ends",
+    "original helmet and chestplate restored after match",
+    "normal inventory and access restored"
+  ],
+  "messages": [
+    {
+      "name": "BlueLead",
+      "text": "[mcMMO] Overhaul Era - 2.3.002"
+    },
+    {
+      "name": "BlueLead",
+      "text": "[mcMMO] https://www.mcmmo.org - mcMMO Website"
+    },
+    {
+      "name": "BlueLead",
+      "text": ""
+    },
+    {
+      "name": "BlueLead",
+      "text": ""
+    },
+    {
+      "name": "RedLead",
+      "text": "[mcMMO] Overhaul Era - 2.3.002"
+    },
+    {
+      "name": "RedLead",
+      "text": "[mcMMO] https://www.mcmmo.org - mcMMO Website"
+    },
+    {
+      "name": "RedLead",
+      "text": ""
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE item ready"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE original armor ready"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE scheduled armor"
+    },
+    {
+      "name": "BlueLead",
+      "text": "PROBE item ready"
+    },
+    {
+      "name": "BlueLead",
+      "text": "PROBE original armor ready"
+    },
+    {
+      "name": "BlueLead",
+      "text": "PROBE scheduled armor"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 已到准备大厅，请在聊天框输入对方队长的玩家名。\n输入 T 取消；输入内容不会发送到公屏。"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 已向 测试蓝队 的队长发送比赛邀请。"
+    },
+    {
+      "name": "BlueLead",
+      "text": "[团队系统] 测试红队 邀请你的团队参加比赛，58 秒内有效。\n[➥ 接受比赛] [拒绝比赛]\n接受后双方所有在线队员都会传送到准备大厅。"
+    },
+    {
+      "name": "BlueLead",
+      "text": "[团队系统] 双方已集结，请准备，倒计时结束后传送至各自出生点。"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 双方已集结，请准备，倒计时结束后传送至各自出生点。"
+    },
+    {
+      "name": "BlueLead",
+      "text": "[团队系统] 比赛开始！淘汰对方全体成员即可获胜。"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 比赛开始！淘汰对方全体成员即可获胜。"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE armor-checks=31 color=RED success=true"
+    },
+    {
+      "name": "BlueLead",
+      "text": "PROBE armor-checks=31 color=BLUE success=true"
+    },
+    {
+      "name": "RedLead",
+      "text": ""
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 比赛结束！测试红队 获胜！"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE armor-restored=true"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE phase=COOLDOWN pos=1200.0,66.57116437920416,1200.0 mode=SURVIVAL item=ItemStack{EMERALD x 7} restricted=false"
+    },
+    {
+      "name": "RedLead",
+      "text": "PROBE admin ok"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 正在关闭团队菜单、结束本服进行中任务并清理计分板，请等待完成提示。"
+    },
+    {
+      "name": "RedLead",
+      "text": "[团队系统] 本服菜单与任务已清理，可以卸载并更新 CloudTeam；启用新版后恢复服务。"
+    }
+  ],
+  "errors": [
+    "Error: prepareupdate completes during cooldown"
+  ]
+}

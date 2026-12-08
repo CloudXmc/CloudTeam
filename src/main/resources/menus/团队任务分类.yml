@@ -1,0 +1,74 @@
+# 槽位从 0 开始；45 格为 5 行。标题使用原版默认颜色。
+menu-version: 1
+resource-version: 1
+title: '团队任务'
+size: 45
+# 音效格式为 名称:音量:音调；留空使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+# 边框模式 BORDER；材质与名称沿用服主样式。
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+# 物品槽位不重复；action 为插件内置动作，自定义模型编号 0 为原版图标。
+items:
+  summary:
+    slot: 4
+    material: TARGET
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>团队任务</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 日常相伴 · 并肩一战</dark_gray>'
+      - '<gray>做一份委托，也赴一场约定</gray>'
+      - '<gray>选择你想参与的玩法</gray>'
+    custom-model-data: 0
+    action: NONE
+  daily:
+    slot: 21
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#A8E6CF:#80DEEA><bold>日常委托</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 属于你的日常</dark_gray>'
+      - '<gray>根据当前职业领取三档委托</gray>'
+      - '<gray>每档每日一次，次日 00:00 重置</gray>'
+      - ''
+      - '<gradient:#A8E6CF:#80DEEA>➥ 点击查看日常委托</gradient>'
+    custom-model-data: 0
+    action: OPEN_DAILY_TASKS
+  competition:
+    slot: 23
+    material: IRON_SWORD
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A80><bold>团队比赛</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 与同伴并肩作战</dark_gray>'
+      - '<gray>任意队员均可发起，在线成员手动参赛</gray>'
+      - '<gray>守护床位 · 收集资源 · 拆床决战</gray>'
+      - ''
+      - '<gradient:#FFD180:#FF8A80>➥ 点击查看团队比赛</gradient>'
+    custom-model-data: 0
+    action: OPEN_TEAM_COMPETITION
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore:
+      - '<dark_gray>◆ 界面导航</dark_gray>'
+      - '<gray>返回我的团队</gray>'
+      - ''
+      - '<green>➥ 点击返回</green>'
+    custom-model-data: 0
+    action: BACK

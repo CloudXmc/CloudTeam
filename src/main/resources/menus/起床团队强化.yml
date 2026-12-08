@@ -1,0 +1,92 @@
+# 起床战争独立菜单；槽位从0开始，标题使用原版默认颜色。
+# 商品与强化必须保持既有英文ID；名称、说明、价格均可修改，重载后新局生效。
+menu-version: 2
+resource-version: 2
+# 显示标题，不使用颜色代码。
+title: '团队强化'
+# 固定界面大小，物资54格、强化45格。
+size: 45
+# 音效格式：原版音效名:音量(0～2):音调(0.5～2)。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+# 外圈填充；沿用服主白玻璃分隔板。
+filler:
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+# 顶部第4格说明，name/lore支持MiniMessage；仅展示，不执行强化。
+summary:
+  material: NETHER_STAR
+  name: '<gradient:#80DEEA:#B388FF><bold>团队强化</bold></gradient>'
+  lore:
+    - '<dark_gray>◆ 一份投入，全队受益</dark_gray>'
+    - '<gray>上排提升战力，下排守护基地</gray>'
+    - '<gray>使用钻石升级，仅本局生效</gray>'
+# 底行居中返回；只关闭本商店，不执行外部菜单指令。
+back:
+  slot: 40
+  material: ARROW
+  name: '<green><bold>返回比赛</bold></green>'
+  lore:
+    - '<dark_gray>◆ 继续守护你的床</dark_gray>'
+    - ''
+    - '<green>➥ 点击返回比赛</green>'
+# 全队升级统一消耗钻石；costs依次为每一阶的独立费用(1～4096)，不是累计价格。
+# 只强化本局本队；赛后全部清除。槽位须为中间区域且不重复。
+# 锋利/治疗池/陷阱最多1阶，急迫最多2阶，保护/熔炉最多4阶。
+upgrades:
+  sharpness:
+    slot: 11
+    material: IRON_SWORD
+    name: '<aqua><bold>锋利附魔</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 进攻强化</dark_gray>'
+      - '<gray>全队剑类武器获得锋利Ⅰ</gray>'
+    costs: [4]
+  protection:
+    slot: 13
+    material: IRON_CHESTPLATE
+    name: '<aqua><bold>护甲保护</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 防御强化</dark_gray>'
+      - '<gray>全队四件护甲获得保护Ⅰ～Ⅳ</gray>'
+    costs: [2, 4, 8, 16]
+  haste:
+    slot: 15
+    material: GOLDEN_PICKAXE
+    name: '<aqua><bold>挖掘急迫</bold></aqua>'
+    lore:
+      - '<dark_gray>◆ 工具强化</dark_gray>'
+      - '<gray>全队获得急迫Ⅰ～Ⅱ</gray>'
+    costs: [2, 4]
+  forge:
+    slot: 29
+    material: FURNACE
+    name: '<gold><bold>资源熔炉</bold></gold>'
+    lore:
+      - '<dark_gray>◆ 资源补给</dark_gray>'
+      - '<gray>提高基地铁锭与金锭产量</gray>'
+      - '<gray>满阶额外生成绿宝石</gray>'
+    costs: [2, 4, 6, 8]
+  heal_pool:
+    slot: 31
+    material: BEACON
+    name: '<gold><bold>基地治疗</bold></gold>'
+    lore:
+      - '<dark_gray>◆ 休整恢复</dark_gray>'
+      - '<gray>队员在本队基地内获得生命恢复</gray>'
+    costs: [1]
+  trap:
+    slot: 33
+    material: TRIPWIRE_HOOK
+    name: '<gold><bold>基地陷阱</bold></gold>'
+    lore:
+      - '<dark_gray>◆ 入侵预警</dark_gray>'
+      - '<gray>敌人进入基地时触发失明与缓慢</gray>'
+      - '<gray>触发消耗后，可再次购买</gray>'
+    costs: [1]

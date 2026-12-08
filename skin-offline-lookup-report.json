@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "two viewers connected",
+    "both viewers load same-name premium skin without skin plugin"
+  ],
+  "messages": [
+    "[mcMMO] Overhaul Era - 2.3.002",
+    "[mcMMO] https://www.mcmmo.org - mcMMO Website",
+    "",
+    "",
+    "[mcMMO] Overhaul Era - 2.3.002",
+    "[mcMMO] https://www.mcmmo.org - mcMMO Website",
+    "",
+    "SKIN owner=b50ad385-829d-3141-a216-7e7d7539ba7f loaded=false offline=true",
+    "SKIN owner=b50ad385-829d-3141-a216-7e7d7539ba7f loaded=false offline=true",
+    "SKIN owner=b50ad385-829d-3141-a216-7e7d7539ba7f loaded=true offline=true",
+    "SKIN owner=b50ad385-829d-3141-a216-7e7d7539ba7f loaded=true offline=true"
+  ],
+  "errors": []
+}

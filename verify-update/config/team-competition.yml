@@ -1,0 +1,45 @@
+# 团队比赛独立配置；场地通过 /cloudteam arena 设置，保存在 competition/ 目录。
+# 总开关：true 开启本子服比赛；false 停止接收新邀请。
+enabled: true
+# 比赛邀请有效期，单位秒，范围 15～300；超时归还队长并释放场地。
+invitation-seconds: 60
+# 双方在线成员集结后的准备倒计时，单位秒，范围 5～60。
+preparation-seconds: 10
+# 单局最长时间，单位秒，范围 60～3600；到时存活人数相同则平局。
+duration-seconds: 900
+# 结束后场地冷却，单位秒，范围 60～3600；重置未成功也不会提前开放。
+cooldown-seconds: 60
+# 小圈最大方块数量，含空气；范围 4096～1048576。只备份/重置小圈，大圈只封锁。
+max-arena-blocks: 262144
+# 默认虚空淘汰 Y 高度，范围 -2048～2048；低于或等于此高度即淘汰。
+# /cloudteam arena void 高度 可为本次待保存场地覆盖此值，不必额外选择一个位置点。
+void-y: 0
+# 默认最高搭建 Y 坐标，范围 -2048～2048；允许在此高度放置，禁止放置到更高处。
+# /cloudteam arena height 128 可为本次待保存场地覆盖此值；实际也受圈地顶部限制。
+build-max-y: 128
+# 木桶随机物资：从管理员 /cloudteam arena rewards 保存的模板池抽取。
+# 右键 /cloudteam arena selector 工具标记小圈内木桶；最多标记 256 个。
+# 每次重置先清空木桶，再随机抽取模板（可重复），打乱放入空槽位；空池则木桶为空。
+barrels:
+  # 每桶最少抽取的物品组数，范围 1～27；一组数量沿用模板数量。
+  minimum-items: 3
+  # 每桶最多抽取的物品组数，范围 1～27；小于 minimum-items 时自动交换范围。
+  maximum-items: 8
+  # 已选木桶粒子提示：每秒刷新一次，仅手持选择器且拥有 cloudteam.admin 的玩家本人可见。
+  selection-particles:
+    # true 显示金色立方体边线；false 关闭粒子显示，不影响坐标去重与补货。
+    enabled: true
+    # 管理员附近显示范围，单位方块，整数 4～64；不加载或扫描区块。
+    range: 32
+    # 每位管理员最多显示最近几个已选木桶，整数 1～32，避免粒子过多。
+    max-visible: 16
+
+# 一次性一击斧：开启后每次比赛补货只会随机放入一个已选木桶。
+# 斧头仅能对敌方比赛玩家造成淘汰，命中后立即消耗；不会对队友、场外玩家或观战者生效。
+one-hit-axe:
+  # 总开关，默认关闭；修改后重载插件即可生效。
+  enabled: false
+  # 斧头材质，必须是原版斧头材料；无效值自动使用 NETHERITE_AXE。
+  material: NETHERITE_AXE
+  # 斧头显示名称，支持 MiniMessage。
+  name: '<red><bold>一击斧</bold></red>'

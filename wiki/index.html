@@ -1,0 +1,2858 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CloudTeam 0.13.56 团队系统完整中文Wiki：安装、权限、职业、起床战争、配置、运维与开发API。">
+<title>CloudTeam 团队系统 · 中文 Wiki</title>
+<style>
+:root{color-scheme:light;--ink:#243333;--muted:#637473;--accent:#137b70;--line:#e1e8e6;--paper:#fff;--bg:#f5f8f7;--nav:#142c2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}
+aside{position:fixed;inset:0 auto 0 0;width:278px;background:var(--nav);color:#ebf7f4;padding:30px 22px;overflow-y:auto}.brand{font-size:27px;font-weight:750;letter-spacing:-1px}.brand b{color:#ffd36e}.sub{color:#9ebbb5;font-size:13px;margin-top:4px}.badge{display:inline-block;border:1px solid #47635a;color:#ffda8d;border-radius:6px;padding:1px 9px;font-size:12px;margin-top:14px}.search-label{display:block;font-size:12px;margin-top:26px;color:#b4cbc5}input{width:100%;border:1px solid #4e6962;border-radius:8px;background:#203c37;padding:8px 10px;color:#fff;outline:none}input:focus{border-color:#8ee1c7;box-shadow:0 0 0 2px #8ee1c744}input::placeholder{color:#b5c9c2}nav{margin-top:20px}nav a{display:flex;gap:11px;align-items:flex-start;color:#caddd5;font-size:13px;padding:9px 7px;border-radius:7px;line-height:1.6;margin:2px 0}nav a span{color:#7faca1;font-size:11px;min-width:29px;padding-top:2px}nav a:hover,nav a.active{background:#2e4e45;color:#fff;text-decoration:none}.nav-footer{margin-top:24px;border-top:1px solid #38564b;padding-top:16px;color:#9ebbb5;font-size:12px}.print{border:1px solid #5c756b;border-radius:7px;background:transparent;color:#dbece5;padding:5px 12px;margin-top:10px}
+main{max-width:1260px;margin-left:278px;padding:36px 48px 90px}.hero{padding:16px 0 27px;display:flex;justify-content:space-between;align-items:center;gap:14px}.hero strong{font-size:14px;color:var(--accent)}.hero span{color:var(--muted);font-size:12px}#result{font-size:13px;color:var(--muted);margin-bottom:14px}article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:33px 38px;margin-bottom:28px;box-shadow:0 5px 24px #153c2c03;scroll-margin-top:22px;overflow-wrap:anywhere}article[hidden],nav a[hidden]{display:none}h1,h2,h3,h4{line-height:1.4;color:#193e37}h1{font-size:27px;margin:0 0 23px;letter-spacing:-.5px}h2{font-size:21px;margin:37px 0 17px;padding-top:12px;border-top:1px solid #edf1ef}h3{font-size:17px;margin:26px 0 12px}p{margin:13px 0}li{margin:6px 0}ul,ol{padding-left:25px}strong{font-weight:700}code{font:12.5px/1.7 Consolas,"Microsoft YaHei",monospace;background:#edf4f0;color:#176451;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{position:relative;background:#172e2c;color:#e2f4eb;border-radius:9px;padding:19px 18px;overflow:auto;tab-size:2;line-height:1.75;max-width:100%}pre code{color:inherit;background:none;padding:0;white-space:pre;font-size:12px;overflow-wrap:normal}pre .copy{position:sticky;float:right;top:0;right:0;margin:-7px -6px 7px 10px;background:#38574e;color:#e3f2e9;border:1px solid #58786c;border-radius:5px;font-size:11px;padding:2px 9px}.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:78px}th{background:#edf5f0;color:#244e40;font-weight:650}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafcfb}td code{font-size:11.5px}blockquote{border-left:3px solid #d9af57;background:#fff9ec;padding:4px 17px;margin:20px 0;color:#65502e}.to-top{display:inline-block;border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-size:12px;color:var(--muted)}#empty{border:1px dashed #bccfc5;border-radius:12px;padding:36px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;text-align:center;padding-top:15px}
+@media(min-width:1500px){main{margin-left:calc(278px + (100vw - 1500px)/2)}}
+@media(max-width:900px){aside{position:static;width:100%;padding:22px 22px 16px}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{font-size:12px;padding:5px 8px}nav a span{min-width:18px}.nav-footer{display:none}.search-label{margin-top:14px}main{margin:0;padding:15px 16px 40px}.hero{padding:6px 0 15px;flex-wrap:wrap}article{padding:24px 19px;border-radius:10px}h1{font-size:23px}h2{font-size:19px}table{font-size:12px}th,td{padding:8px 10px}pre code{font-size:11px}}
+@media print{aside,.hero,#result,.to-top,.copy,footer{display:none!important}main{margin:0;padding:0;max-width:none}article{display:block!important;border:0;box-shadow:none;padding:0;margin:0 0 25px;border-radius:0;break-before:page}article:first-of-type{break-before:auto}body{background:#fff;font-size:10pt}h1{font-size:20pt}h2{font-size:14pt;break-after:avoid}pre{background:#f0f4f1;color:#172e2c;white-space:pre-wrap}pre code{white-space:pre-wrap;font-size:8pt}.table-wrap{overflow:visible}table{font-size:8pt}tr{break-inside:avoid}a{color:#164d3f}p,li{orphans:2;widows:2}}
+</style></head><body>
+<aside><div class="brand">Cloud<b>Team</b></div><div class="sub">团队系统 · 中文使用手册</div><div class="badge">v0.13.56 / 2026.11.22</div>
+<label class="search-label" for="search">查找章节内容</label><input id="search" type="search" placeholder="输入指令、虚空、签到……" autocomplete="off">
+<nav aria-label="文档目录"><a href="#chapter-0" data-chapter="chapter-0"><span>首页</span>CloudTeam 团队系统 Wiki</a>
+<a href="#chapter-1" data-chapter="chapter-1"><span>01</span>安装与首次配置</a>
+<a href="#chapter-2" data-chapter="chapter-2"><span>02</span>玩家玩法</a>
+<a href="#chapter-3" data-chapter="chapter-3"><span>03</span>指令与权限</a>
+<a href="#chapter-4" data-chapter="chapter-4"><span>04</span>起床战争场地教程</a>
+<a href="#chapter-5" data-chapter="chapter-5"><span>05</span>比赛规则与配置</a>
+<a href="#chapter-6" data-chapter="chapter-6"><span>06</span>配置与菜单定制</a>
+<a href="#chapter-7" data-chapter="chapter-7"><span>07</span>运维与常见问题</a>
+<a href="#chapter-8" data-chapter="chapter-8"><span>08</span>变量与开发 API</a>
+<a href="#chapter-9" data-chapter="chapter-9"><span>09</span>默认职业委托表</a>
+<a href="#chapter-10" data-chapter="chapter-10"><span>10</span>默认商店与强化表</a></nav><div class="nav-footer">xWtree · CloudXmc<br>离线可读，无需网络<br><button class="print" type="button" onclick="window.print()">打印 / 保存为 PDF</button></div></aside>
+<main><div class="hero"><strong>从组队到起床战争，一份完整指南</strong><span>按当前源码与默认配置整理</span></div><div id="result" aria-live="polite">11 个章节 · 支持关键词筛选</div><div id="empty" hidden>没有匹配的章节，请换一个关键词。</div><article id="chapter-0" aria-label="CloudTeam 团队系统 Wiki"><h1>CloudTeam 团队系统 Wiki</h1>
+<p>适用版本：<strong>0.13.56</strong> · 更新日期：<strong>2026-11-22</strong><br>开发者：<strong>xWtree</strong> · 项目组织：<a href="https://github.com/CloudXmc">CloudXmc</a></p>
+<p>CloudTeam 面向生存服的小型团队，包含团队管理、十种生活职业、成员成长、签到、日常委托和八阵营起床战争。本 Wiki 根据当前源码和内置配置整理；表中的“默认”指 0.13.56 新安装配置，旧服实际设置请以自己的文件为准。</p>
+<p>双击 <a href="#chapter-0">离线网页版</a> 可在浏览器阅读、按关键词筛选章节、复制代码及打印；不需要网络。Markdown文件可直接用于GitHub或自己的文档站。</p>
+<h2>阅读入口</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#chapter-1">01 安装与首次配置</a></td>
+<td>前置、权限、目录、首次启动、群组服配置</td>
+</tr>
+<tr>
+<td><a href="#chapter-2">02 玩家玩法</a></td>
+<td>创建加入、队长管理、职业、等级、签到、日常委托、比赛流程</td>
+</tr>
+<tr>
+<td><a href="#chapter-3">03 指令与权限</a></td>
+<td>玩家、队长、管理员、场地指令及示例</td>
+</tr>
+<tr>
+<td><a href="#chapter-4">04 起床战争场地教程</a></td>
+<td>从零圈地、统一出生点、床、商店、四种资源、编辑与重置</td>
+</tr>
+<tr>
+<td><a href="#chapter-5">05 比赛规则与配置</a></td>
+<td>报名倒计时、复活、结算、奖池、道具、反作弊</td>
+</tr>
+<tr>
+<td><a href="#chapter-6">06 配置与菜单定制</a></td>
+<td>配置文件索引、菜单布局、消息、进度条、队标与皮肤</td>
+</tr>
+<tr>
+<td><a href="#chapter-7">07 运维与常见问题</a></td>
+<td>更新重载、备份、恢复、排错和上线验收</td>
+</tr>
+<tr>
+<td><a href="#chapter-8">08 变量与开发 API</a></td>
+<td>PlaceholderAPI、只读接口、Folia 集成示例</td>
+</tr>
+<tr>
+<td><a href="#chapter-9">09 默认职业委托表</a></td>
+<td>十职业 × 三档，目标、数量、时限和实际条件</td>
+</tr>
+<tr>
+<td><a href="#chapter-10">10 默认商店与强化表</a></td>
+<td>商品数量、货币、价格、动作和团队强化费用</td>
+</tr>
+</tbody></table></div>
+<h2>这一版需要记住的规则</h2>
+<ul>
+<li>普通团队默认是 <strong>5 / 7 / 10 人档</strong>；单场比赛每队默认最多 <strong>5 人</strong>，两者独立。</li>
+<li>比赛最多 <strong>8 支团队、40 人</strong>，默认至少 <strong>3 支不同团队</strong>才开始报名倒计时。</li>
+<li><strong>任意队员均可打开比赛菜单并代表本队发起报名</strong>，不要求队长在线或参赛。</li>
+<li>报名成功后在<strong>全服公屏</strong>发送可点击邀请，其他人手动参加；没有强制全员拉入和队内邀请流程。</li>
+<li>比赛每日玩家次数、团队次数默认均为 <strong>0，即无限制</strong>；职业委托仍是每档每天完成一次。</li>
+<li>一局正式比赛默认 <strong>20 分钟</strong>；第 <strong>8 分钟</strong>自动拆床；正常结算后庆祝 <strong>10 秒</strong>再离场。</li>
+<li>大圈负责封锁，<strong>只重置小圈</strong>；准备点、观战点可以在小圈外，但必须位于大圈内并高于虚空线。</li>
+<li>当前只有<strong>一个活动场地、一场同时进行的比赛</strong>。<code>arena save 名字</code> 是保存当前场地，不是建立可并发轮换的多地图列表。</li>
+</ul>
+<h2>快速入口</h2>
+<p>玩家打开系统：</p>
+<pre><code class="language-text">/cloudteam menu
+</code></pre>
+<p>玩家直接打开比赛页：</p>
+<pre><code class="language-text">/cloudteam competition menu
+</code></pre>
+<p>管理员开始建场请按 <a href="#chapter-4">场地教程</a> 的顺序执行。不要跳过小圈快照保存，也不要照旧版文档只建两个阵营。</p>
+<h2>文档边界</h2>
+<p>目标核心为 Folia 1.21.11，代码构建目标为 Java 21。不同分支核心、外部插件或资源包的实际表现应在部署服核对；声明 <code>folia-supported</code> 不等于所有环境均已实测。MySQL 按服主要求尚未测试，本 Wiki 提供配置方法，不宣称已经完成双服联调。</p>
+<p>0.13.55 将 Grim 源码编译进 CloudTeam 的隔离模块，替换原外置 Grim 大圈接入；仅正式团队赛存活选手执法。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-1" aria-label="安装与首次配置"><h1>安装与首次配置</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<h2>1. 运行环境与前置</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求或用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>服务端</td>
+<td>目标 Folia 1.21.11；普通 Bukkit/Paper 路径需结合所用核心验收，不能把 Folia 调度支持理解成纯 Spigot 全功能保证</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>编译目标 Java 21；实际 Java 版本同时满足服务器核心要求</td>
+</tr>
+<tr>
+<td>CloudTeam</td>
+<td>使用 <code>CloudTeam-0.13.56.jar</code>，只保留一个版本</td>
+</tr>
+<tr>
+<td>Vault + 经济插件</td>
+<td>创建团队、扩充人数、更换职业和赛后金币奖励；当前服使用 XConomy</td>
+</tr>
+<tr>
+<td>PacketEvents</td>
+<td>任务/比赛侧栏及资源点虚拟全息；项目指定 2.14.0，缺失时尝试下载，下载后需要重启</td>
+</tr>
+<tr>
+<td>内置 GrimAC</td>
+<td>基于 2.3.74 源码，仅正式团队赛选手执法；无需独立 GrimAC 插件。旧外置版本需移除</td>
+</tr>
+<tr>
+<td>LuckPerms</td>
+<td>根据主权限组计算 default / vip / svip 签到收益</td>
+</tr>
+<tr>
+<td>PlaceholderAPI</td>
+<td>向聊天、TAB、排行榜等插件输出团队和职业变量</td>
+</tr>
+<tr>
+<td>CraftEngine</td>
+<td>可选，自定义资源包队标物品适配</td>
+</tr>
+<tr>
+<td>森罗物语厨房</td>
+<td>可选，料理师和厨房相关委托；插件识别名为 <code>KaleidoscopeCookeryPlugin</code></td>
+</tr>
+<tr>
+<td>mcMMO</td>
+<td>可选，比赛期间技能/属性隔离联动</td>
+</tr>
+<tr>
+<td>GSit</td>
+<td>可选，比赛及观战时禁坐、禁骑乘联动</td>
+</tr>
+<tr>
+<td>SweetFlight</td>
+<td>当前服的飞行插件；比赛飞行隔离、退出恢复及观战兼容需同时核对使用版本</td>
+</tr>
+</tbody></table></div>
+<p>SQLite JDBC 通过插件声明的运行库加载。MySQL 使用的 MariaDB 驱动在启用 MySQL 且缺失驱动文件时下载到插件数据目录的 <code>lib/</code>。首次启动应允许下载所需依赖；下载失败时按中文日志处理。</p>
+<h2>2. 安装顺序</h2>
+<ol>
+<li>关闭服务器，备份世界与现有插件数据。</li>
+<li>把 CloudTeam JAR 和所需前置放入 <code>plugins/</code>，移走旧版同名 JAR。</li>
+<li>启动服务器，等待数据库初始化和“数据服务已就绪”；当前普通菜单应加载 <strong>27/27</strong>，比赛商店、强化和物资管理由独立服务处理。</li>
+<li>如果提示 PacketEvents 下载完成或已存在但尚未加载，重启服务器。</li>
+<li>检查经济服务确实被识别，然后设置权限。</li>
+<li>修改配置并执行 <code>/cloudteam reload</code>。数据库连接方式、依赖安装和 JAR 更新使用重启生效。</li>
+<li>先验证团队基础功能，再按教程建比赛场地。</li>
+</ol>
+<p><code>economy.enabled: true</code> 且 <code>economy.require-vault: true</code> 时，缺少可用 Vault 经济服务会拒绝依赖金币的创建操作。不要仅安装 Vault 而忘记安装并启用实际经济插件。</p>
+<h2>3. 权限</h2>
+<p>目前公开使用两个权限节点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>节点</th>
+<th>默认</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cloudteam.use</code></td>
+<td>true</td>
+<td>玩家菜单、创建加入、签到、聊天、比赛报名等</td>
+</tr>
+<tr>
+<td><code>cloudteam.admin</code></td>
+<td>OP，包含 use</td>
+<td>重载、代开菜单、全息、团队管理指令、比赛场地、物资和封禁</td>
+</tr>
+</tbody></table></div>
+<p>LuckPerms 示例：</p>
+<pre><code class="language-text">/lp group default permission set cloudteam.use true
+/lp group admin permission set cloudteam.admin true
+</code></pre>
+<p>把 <code>admin</code> 换成服务器自己的管理组名。团队内部的队长身份独立校验；管理员节点不会把普通队员自动变成队长，也不应发给普通玩家。团队比赛页已对普通队员开放，无需额外的“队长权限”。</p>
+<p>旧的 <code>cloudteam.chat</code>、<code>cloudteam.menu</code>、<code>cloudteam.create</code> 等节点不作为当前授权方式。玩家聊天使用 <code>cloudteam.use</code> 即可。</p>
+<h2>4. 数据目录</h2>
+<p>下面均相对于 <code>plugins/CloudTeam/</code>：</p>
+<pre><code class="language-text">CloudTeam/
+├─ config.yml                    主配置：数据库、等级、签到、变量、全息、同步
+├─ messages.yml                  消息、Title、侧栏文字和工具说明
+├─ config/                       各系统独立规则
+├─ menus/                        中文菜单文件
+├─ cloudteam.db                  默认SQLite数据库
+├─ competition/
+│  ├─ arena.bin                  当前场地定义与小圈方块快照
+│  ├─ bedwars-arena.yml           阵营床、出生点、商店和资源坐标
+│  ├─ supplies.bin               木桶选择与固定/随机模板池
+│  └─ players/                   玩家进场前恢复记录
+├─ skin-cache/                   已采集皮肤与失败查询缓存
+├─ upgrade-backups/              配置/菜单自动升级前备份
+└─ lib/                          按需下载的外部驱动
+</code></pre>
+<p>场地快照、恢复记录和 SQLite 都是运行数据，不能当作“没用的缓存”删除。尤其不能在恢复未完成时删除 <code>competition/players/</code>。</p>
+<h2>5. 首次建议核对项</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件 / 节点</th>
+<th>本服建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>config.yml → server-id</code></td>
+<td>每个子服不同，例如 <code>survival</code>、<code>lobby</code></td>
+</tr>
+<tr>
+<td><code>maintenance-server</code></td>
+<td>单服 true；群组服只指定维护子服为 true</td>
+</tr>
+<tr>
+<td><code>storage.type</code></td>
+<td>单服默认 sqlite</td>
+</tr>
+<tr>
+<td><code>professions.progression-enabled</code></td>
+<td>生存服 true；不提供成长的主城 false</td>
+</tr>
+<tr>
+<td><code>team-creation.large-teams.enabled</code></td>
+<td>当前默认 true，对应5/7/10人</td>
+</tr>
+<tr>
+<td><code>config/team-competition.yml → enabled</code></td>
+<td>仅实际提供比赛的子服开启</td>
+</tr>
+<tr>
+<td>赛后返回</td>
+<td>恢复参赛前的位置、背包与状态；不再执行主城指令</td>
+</tr>
+<tr>
+<td><code>daily-limit.player-matches / team-matches</code></td>
+<td>当前均0，不限制每日比赛场数</td>
+</tr>
+<tr>
+<td><code>config/skin-cache.yml → lookup-by-name</code></td>
+<td>CloudSkin服保持false，优先真实服务端皮肤</td>
+</tr>
+</tbody></table></div>
+<h2>6. SQLite 与群组服 MySQL</h2>
+<h3>单服</h3>
+<pre><code class="language-yaml">storage:
+  type: sqlite
+  sqlite-file: cloudteam.db
+cross-server-sync:
+  enabled: false
+</code></pre>
+<p>这只是对应节点示例，不是完整主配置，请合并到原文件，避免产生重复顶级节点。</p>
+<h3>群组服</h3>
+<p>各子服的 <code>server-id</code> 必须不同，连接同一 MySQL 数据库，开启 <code>cross-server-sync.enabled</code>。只选择一台维护服执行全局清理；不希望主城获得职业、成员和团队成长时，把其 <code>professions.progression-enabled</code> 设 false。</p>
+<pre><code class="language-yaml">server-id: survival
+maintenance-server: true
+storage:
+  type: mysql
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: cloudteam
+    username: cloudteam
+    password: &#39;改成实际密码&#39;
+    use-ssl: false
+    connection-timeout-ms: 5000
+    driver-jar: lib/mariadb-java-client-3.4.1.jar
+    driver-download-url: https://repo1.maven.org/maven2/org/mariadb/jdbc/mariadb-java-client/3.4.1/mariadb-java-client-3.4.1.jar
+cross-server-sync:
+  enabled: true
+  poll-interval-seconds: 2
+  retention-hours: 24
+</code></pre>
+<p>本版没有经过 MySQL 运行测试。共享团队数据不等于共享世界场地、背包恢复文件或跨服匹配系统；比赛地图和 <code>competition/</code> 数据仍属于部署比赛的子服。本文不提供自动 SQLite→MySQL 搬库命令，切换前先制定数据迁移与回滚方案。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-2" aria-label="玩家玩法"><h1>玩家玩法</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<h2>1. 大厅与创建团队</h2>
+<p>执行 <code>/cloudteam</code> 或 <code>/cloudteam menu</code> 进入“选择团队”。大厅有十个真实团队展示位，空位不代表可加入的空团队；可翻页、筛选和查看邀请。退出整个大厅后再次打开，筛选应恢复默认。</p>
+<p>没有团队时，点击“创建团队”，菜单关闭后在聊天框输入队名。输入被本插件拦截，不会作为普通消息发到公屏；默认60秒内完成，输入完整的 <code>T</code>、<code>取消</code> 或 <code>cancel</code> 可取消。按后续提示选择职业、确认职业和人数档位，支付成功后进入“我的团队”。</p>
+<p>当前大型档位默认：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>容量</th>
+<th align="right">创建费用</th>
+<th align="right">升级到下一档</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5人</td>
+<td align="right">10000金币</td>
+<td align="right">5→7：50000金币</td>
+</tr>
+<tr>
+<td>7人</td>
+<td align="right">25000金币</td>
+<td align="right">7→10：100000金币</td>
+</tr>
+<tr>
+<td>10人</td>
+<td align="right">50000金币</td>
+<td align="right">已到最高档</td>
+</tr>
+</tbody></table></div>
+<p>5→10累计两步为150000金币。关闭大型团队开关才使用旧的3/4/5人创建档位；切换开关不强行改变已存在团队的容量。</p>
+<p>创建或成功加入后默认有1小时冷却，退出、重登、重启或切换共享数据子服都不会直接清除已写入的冷却。</p>
+<h2>2. 队名、介绍和公告</h2>
+<ul>
+<li>队名默认2～6个可见字符，颜色代码不算长度。</li>
+<li>禁止与其他团队重名；比较时忽略颜色等差异，换个颜色不能绕过重名检查。</li>
+<li>支持安全MiniMessage颜色、<code>&amp;</code>颜色码和连续的<code>#RRGGBB</code>颜色写法；默认禁止粗体。</li>
+<li>创建和改名都会检查敏感词，管理员也应通过管理命令查询旧名字，避免直接改数据库。</li>
+<li>团队介绍默认最多48个可见字符；用于大厅对外展示。</li>
+<li>团队公告用于内部安排，公告菜单会显示作者、更新时间；当前输入说明上限64字。</li>
+</ul>
+<p>例如：</p>
+<pre><code class="language-text">#97d9e1云#a4dbe3朵#b2dee5小#bfe1e8队
+</code></pre>
+<p>默认敏感词包含“管理员”“官方”“服主”等，请先检查配置是否符合自己的命名政策。</p>
+<h2>3. 加入、邀请与招募</h2>
+<p>在大厅查看团队，再按该团队的入队方式申请或加入。创建/加入需要先完成职业选择。同一个团队允许多位成员选择同一个职业。</p>
+<p>队长可以邀请在线玩家，也可以审批入队申请。新发邀请默认有效3天，申请默认有效24小时；改配置不会追改数据库中旧邀请的截止时间。</p>
+<p>队长在管理页控制招募与入队方式。停止招募的团队在大厅排序后移；招募开关与容量、成员身份检查共同生效。不要把“停止招募”理解成解散团队。</p>
+<h2>4. 队长与普通成员</h2>
+<p>普通成员可以查看团队、签到、成长、做委托、更换自己的职业、参与团队聊天和代表团队发起比赛。</p>
+<p>队长负责基础设置、队标、邀请审批、成员管理、转让队长、扩充人数和解散。插件没有“副队长/团队管理员”这一内部职位。普通成员不能打开管理页；服务器管理员权限也不是团队内部职位。</p>
+<p>队长不能直接离队，应先转让队长或明确解散。离队、被移出、解散涉及成长清除，确认前阅读菜单警告；重新加入不会恢复旧团队成员成长。</p>
+<h2>5. 队标</h2>
+<p>入口：我的团队→团队管理→队标设置。</p>
+<p>手持想作为队标的物品，进入选择/预览，再确认保存。<strong>空手选择表示恢复默认创建者头像</strong>，不是保存空气。离开或返回未确认时不应视为已保存。</p>
+<p>默认头像属于原创建者，转让队长不自动改成新队长头像。使用CloudSkin时优先采集服务器实际提供的皮肤；离线显示依赖已采集的缓存。自定义资源包物品需要玩家客户端加载匹配的资源包，载体材质本身并不代表模型已加载。</p>
+<h2>6. 三种等级</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th align="right">上限</th>
+<th>成长来源/作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>团队等级</td>
+<td align="right">10级</td>
+<td>签到、合法职业行为转化；提供团队生命加成与成员等级上限</td>
+</tr>
+<tr>
+<td>成员等级</td>
+<td align="right">100级</td>
+<td>在线经验、职业经验转化；受到团队等级×10的上限约束</td>
+</tr>
+<tr>
+<td>职业等级</td>
+<td align="right">10级</td>
+<td>当前职业对应行为；不与成员等级混为一谈</td>
+</tr>
+</tbody></table></div>
+<p>默认每级团队提供2点额外生命，10级最多20点额外生命，即10颗心。生命值单位是“点”，2点才是一颗心。比赛会隔离这些团队加成。</p>
+<p>团队采用<strong>累计成长值换算等级</strong>。数组中的数值仍是逐级门槛，不是每级累计总门槛：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>团队等级</th>
+<th align="right">达到该等级所需累计成长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">2000</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">6000</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">14000</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">28000</td>
+</tr>
+<tr>
+<td>6</td>
+<td align="right">50000</td>
+</tr>
+<tr>
+<td>7</td>
+<td align="right">82000</td>
+</tr>
+<tr>
+<td>8</td>
+<td align="right">126000</td>
+</tr>
+<tr>
+<td>9</td>
+<td align="right">184000</td>
+</tr>
+<tr>
+<td>10</td>
+<td align="right">260000</td>
+</tr>
+</tbody></table></div>
+<p>例如累计6500成长，团队为3级、本级进度500，下一级还需7500。提高配置门槛后，原累计成长对应的等级可能下降；不是继续锁住修改前的7级、9级。</p>
+<p>成员默认每在线一分钟5经验、每日上限600，职业经验默认按25%转为成员经验；1级团队成员最高10级，2级最高20级，直到100级。成员升级公式为 <code>100 + (当前等级 - 1) × 25</code>。</p>
+<h2>7. 十种职业</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>ID</th>
+<th>主要成长方式</th>
+<th align="right">单次基础经验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>建筑师</td>
+<td>architect</td>
+<td>放置有效方块</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>钓鱼佬</td>
+<td>fisher</td>
+<td>成功钓获</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>采矿家</td>
+<td>miner</td>
+<td>挖掘自然矿石</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>农场主</td>
+<td>farmer</td>
+<td>收获成熟作物</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>狩猎者</td>
+<td>hunter</td>
+<td>击杀敌对生物</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>料理师</td>
+<td>chef</td>
+<td>森罗厨房出餐或原版烹饪</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>锻造师</td>
+<td>blacksmith</td>
+<td>制作、修复装备</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>附魔师</td>
+<td>enchanter</td>
+<td>成功附魔</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>杂货商</td>
+<td>merchant</td>
+<td>村民交易</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>探险家</td>
+<td>explorer</td>
+<td>首次发现生物群系</td>
+<td align="right">20</td>
+</tr>
+</tbody></table></div>
+<p>基础经验不代表任意重复行为都能计数，仍需符合物品、事件和防刷条件。每日职业经验默认上限2000；当前逐级曲线总计195000，从1级零经验满额成长理论至少98天，不代表所有职业每天都能轻松达到上限。</p>
+<h3>更换职业</h3>
+<p>职业总览/职业详情→更换职业→选择→确认。队长和普通成员均可，默认每次10000金币。</p>
+<p>更换后的职业为<strong>0级、0经验</strong>；换回原职业也不会继承旧职业等级。团队等级、成员等级、已领里程碑、当天经验额度和任务完成限制保留；进行中的职业委托结束。0→1使用第一个职业经验门槛。不能靠反复换职业刷每日任务或里程碑。</p>
+<h2>8. 签到</h2>
+<p>每天每位成员一次，北京时间00:00重置，收益是<strong>团队成长值</strong>，不是金币或直接增加一个团队等级。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LP主组</th>
+<th>菜单显示名</th>
+<th align="right">倍率</th>
+<th align="right">默认成长值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>default</td>
+<td>普通玩家</td>
+<td align="right">1</td>
+<td align="right">50</td>
+</tr>
+<tr>
+<td>vip</td>
+<td>会员玩家</td>
+<td align="right">1.25</td>
+<td align="right">63</td>
+</tr>
+<tr>
+<td>svip</td>
+<td>永久会员</td>
+<td align="right">1.5</td>
+<td align="right">75</td>
+</tr>
+</tbody></table></div>
+<p>按LuckPerms<strong>主组名称</strong>匹配，50×1.25=62.5经四舍五入为63。仅添加某个权限节点或继承VIP组，不保证主组已经变成vip；以LP查询结果为准。页面按当前身份显示实际收益和当天签到状态。</p>
+<h2>9. 日常委托</h2>
+<p>我的团队→团队任务→日常委托。当前职业提供三档不同目标，一次只接受一个。接受后出现右侧进度、进度条和剩余时间。</p>
+<ul>
+<li>每档每日最多完成一次；做完第一档还可以做第二、三档。</li>
+<li>完成后的该档在次日北京时间00:00恢复；不是完成后等待24小时。</li>
+<li>退服、掉线、被踢视为放弃当前任务；重新上线不继续倒计时。</li>
+<li>换职业、离队不能清掉当天已完成档位；重载终止正在进行的任务。</li>
+<li>达成目标必须符合材料、来源、维度、附魔条件等；说明和配置规则应同时修改。</li>
+<li>当前委托不额外发金币或物品；日常职业行为仍按成长规则处理。</li>
+</ul>
+<p>详见<a href="#chapter-9">默认职业委托表</a>。本节“每日各一次”与比赛的每日无限制是两套规则。</p>
+<h2>10. 团队聊天</h2>
+<p><code>/cloudteam chat</code>切换团队频道。默认每秒至少间隔一次，8秒窗口最多4条，15秒内限制重复内容，每条最长120字符。</p>
+<p>拥有<code>cloudteam.admin</code>的管理员默认常开监听；<code>/cloudteam spy off</code>不能关闭个人监听。服务器统一关闭需要修改<code>config/team-chat.yml → spy-enabled</code>。</p>
+<h2>11. 参加起床战争</h2>
+<p>任意队员通过“团队任务→团队比赛→发起比赛”代表本队报名。成功入准备大厅后，全服公屏显示团队名邀请和【点击参加】。每个人需要手动参加，满员按本局每队上限计算。</p>
+<p>默认凑齐3个不同团队、进场完成后开始60秒报名倒计时；不足3队时继续等待。倒计时中掉到不足3队会清零并重新等待，某人退出只移除本人，整队最后一人退出才移除此队。锁定名单后再10秒准备，正式开局。</p>
+<p>准备时可以使用快捷栏最后一格退出床；开局后移除该床。死亡且床已毁后转观战：生存模式、隐身、可飞行，不得攻击、拾物、碰撞或干扰建筑，最后一格有退出物品。中途退服按弃赛处理，恢复流程不保留重新参赛资格。</p>
+<p>完整战斗规则见<a href="#chapter-5">比赛规则</a>。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-3" aria-label="指令与权限"><h1>指令与权限</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<p>主指令<code>/cloudteam</code>，实际注册别名<code>/cteam</code>。当前没有注册<code>/team</code>别名；如果本服能用<code>/team</code>，应检查其他插件或自定义别名来源。</p>
+<p>下文<code>&lt;参数&gt;</code>表示必填，<code>[参数]</code>表示可选，输入时不带尖括号。玩家团队指令默认共用1秒限速，管理员默认也不绕过；控制台和Tab补全不受此限速。</p>
+<h2>1. 玩家功能</h2>
+<p>需要<code>cloudteam.use</code>，团队内部行为仍校验身份和数据状态。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/cloudteam</code>、<code>/cloudteam menu</code></td>
+<td>打开选择团队大厅</td>
+</tr>
+<tr>
+<td><code>/cloudteam help</code></td>
+<td>显示帮助</td>
+</tr>
+<tr>
+<td><code>/cloudteam create &lt;容量&gt; &lt;队名&gt;</code></td>
+<td>命令方式创建；容量取当前启用档位，需先选择职业，推荐使用GUI完成流程</td>
+</tr>
+<tr>
+<td><code>/cloudteam profession &lt;职业ID或中文名&gt;</code></td>
+<td>未入队时选择初始职业；已入队时打开职业详情，不是免费切职业命令</td>
+</tr>
+<tr>
+<td><code>/cloudteam checkin</code></td>
+<td>团队签到</td>
+</tr>
+<tr>
+<td><code>/cloudteam chat</code></td>
+<td>切换团队聊天频道</td>
+</tr>
+<tr>
+<td><code>/cloudteam apply &lt;队名&gt; [申请说明]</code></td>
+<td>申请加入指定团队，建议使用无空格队名或GUI</td>
+</tr>
+<tr>
+<td><code>/cloudteam accept &lt;无颜色队名&gt;</code></td>
+<td>按邀请中的纯文字队名接受；带空格队名推荐直接用邀请GUI</td>
+</tr>
+<tr>
+<td><code>/cloudteam decline &lt;无颜色队名&gt;</code></td>
+<td>按纯文字队名拒绝有效团队邀请</td>
+</tr>
+<tr>
+<td><code>/cloudteam leave</code></td>
+<td>普通成员退出团队；队长应先转让或解散</td>
+</tr>
+<tr>
+<td><code>/cloudteam competition</code>、<code>competition menu</code></td>
+<td>打开团队比赛页，队员可用</td>
+</tr>
+<tr>
+<td><code>/cloudteam competition join</code></td>
+<td>自主报名；空闲时由首位成员创建报名局</td>
+</tr>
+<tr>
+<td><code>/cloudteam competition invite</code></td>
+<td>已在本局报名时发布本局全服邀请，不再输入对方队长名</td>
+</tr>
+<tr>
+<td><code>/cloudteam competition accept &lt;本局UUID&gt;</code></td>
+<td>公屏可点击邀请使用的入场命令；票据过期失效</td>
+</tr>
+<tr>
+<td><code>/cloudteam competition decline &lt;本局UUID&gt;</code></td>
+<td>兼容旧邀请命令；不是退出比赛命令</td>
+</tr>
+</tbody></table></div>
+<p><code>accept/decline</code>查找普通团队邀请时使用纯文字队名，<code>competition accept/decline</code>才使用比赛票据UUID。正常玩家直接点击菜单或聊天按钮即可，无需手动复制UUID。</p>
+<h2>2. 队长功能</h2>
+<p>需要是本团队的真实队长，除服务器管理子指令外，不靠额外“队长权限节点”授权。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/cloudteam invite &lt;在线玩家名&gt;</code></td>
+<td>邀请成员，默认有效3天</td>
+</tr>
+<tr>
+<td><code>/cloudteam approve &lt;申请人名&gt;</code></td>
+<td>审批该玩家的有效入队申请</td>
+</tr>
+<tr>
+<td><code>/cloudteam reject &lt;申请人名&gt;</code></td>
+<td>拒绝申请</td>
+</tr>
+<tr>
+<td><code>/cloudteam transfer &lt;成员名&gt;</code></td>
+<td>转让队长</td>
+</tr>
+<tr>
+<td><code>/cloudteam kick &lt;成员名&gt;</code></td>
+<td>移出成员</td>
+</tr>
+<tr>
+<td><code>/cloudteam disband confirm</code></td>
+<td>明确确认解散，成员成长等按离队规则清理</td>
+</tr>
+<tr>
+<td><code>/cloudteam notice &lt;公告内容&gt;</code></td>
+<td>修改团队公告</td>
+</tr>
+<tr>
+<td><code>/cloudteam description &lt;介绍内容&gt;</code></td>
+<td>修改介绍，默认最多48可见字符</td>
+</tr>
+</tbody></table></div>
+<p>队标、人数档位升级、改名、招募开关等操作由“团队管理”GUI提供。文档不添加源码不存在的<code>/cloudteam upgrade</code>或<code>rename</code>命令。</p>
+<h2>3. 服务器管理员</h2>
+<p>需要<code>cloudteam.admin</code>。<code>&lt;团队&gt;</code>可使用团队名或UUID，带复杂颜色/空格的名字优先用UUID。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/cloudteam menu &lt;在线玩家名&gt;</code></td>
+<td>为指定玩家打开大厅；控制台也可代开</td>
+</tr>
+<tr>
+<td><code>/cloudteam reload</code></td>
+<td>重载配置，终止本服进行中的职业任务；当前比赛按取消/恢复流程处理</td>
+</tr>
+<tr>
+<td><code>/cloudteam spy [on或off]</code></td>
+<td>查询管理员团队聊天监听状态；目前不支持个人关闭</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin list [页码]</code></td>
+<td>列出团队，页码从1开始</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin info &lt;团队&gt;</code></td>
+<td>查看UUID、人数、等级、本级经验及累计成长</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin delete &lt;团队&gt; confirm</code></td>
+<td>删除指定团队，包含确认参数</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin setlevel &lt;团队&gt; &lt;1～10&gt;</code></td>
+<td>设置团队等级，不当作自然升级发奖励/广播</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin setexp &lt;团队&gt; &lt;本级成长值&gt;</code></td>
+<td>设置本级进度，范围0～本级门槛减1，满级仅0；不是直接设置累计总成长</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin setcapacity &lt;团队&gt; &lt;容量&gt;</code></td>
+<td>设置可用档位；不能把容量改到低于已有成员数</td>
+</tr>
+<tr>
+<td><code>/cloudteam admin prepareupdate</code></td>
+<td>在第三方卸载前停止新业务、结束活动并等待恢复完成</td>
+</tr>
+<tr>
+<td><code>/cloudteam holo set</code></td>
+<td>以管理员当前位置设置团队榜位置</td>
+</tr>
+<tr>
+<td><code>/cloudteam holo remove</code></td>
+<td>移除团队榜</td>
+</tr>
+<tr>
+<td><code>/cloudteam holo refresh</code></td>
+<td>刷新团队榜</td>
+</tr>
+</tbody></table></div>
+<p>删除别人团队示例：</p>
+<pre><code class="language-text">/cloudteam admin info 云朵小队
+/cloudteam admin delete 云朵小队 confirm
+</code></pre>
+<p>如果名称不好输入，先<code>admin list</code>查询，再使用完整UUID。删除不是比赛封禁，也不会自动退还历史创建/升级金币。</p>
+<h3>比赛封禁</h3>
+<pre><code class="language-text">/cloudteam competition ban-player &lt;玩家名或UUID&gt; [原因]
+/cloudteam competition unban-player &lt;玩家名或UUID&gt;
+/cloudteam competition ban-team &lt;团队名或UUID&gt; [原因]
+/cloudteam competition unban-team &lt;团队名或UUID&gt;
+</code></pre>
+<p>可由控制台管理。封禁限制报名，开赛前还会重新核查；不要将其理解为服务器账号Ban或立即强制终止已运行比赛。离线服改名可能改变UUID，优先核对实际数据身份。</p>
+<h2>4. 场地管理</h2>
+<p>需要管理员玩家本人执行；圈地、站位、工具操作不能由控制台替代。每步等待保存成功提示，详细顺序见<a href="#chapter-4">建场教程</a>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>参数/作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/cloudteam arena a</code></td>
+<td>准星对准6格内方块，选大圈A</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena b</code></td>
+<td>准星对准6格内方块，选大圈B</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena inner-a</code></td>
+<td>准星对准方块，选小圈A</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena inner-b</code></td>
+<td>准星对准方块，选小圈B</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena wait</code></td>
+<td>当前站位及朝向设为准备点</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena spectator</code></td>
+<td>当前站位及朝向设为观战点</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena void &lt;Y&gt;</code></td>
+<td>待保存场地的虚空线，默认0，范围-2048～2048</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena height &lt;Y&gt;</code></td>
+<td>待保存场地搭建最高Y，默认128；同时受小圈顶部限制</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena save &lt;场地名&gt;</code></td>
+<td>保存当前唯一场地和小圈快照；名称英文数字下划线短横线，1～32字符</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena spawn &lt;阵营&gt;</code></td>
+<td>当前站位设为该阵营统一出生点</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena bedtool &lt;阵营&gt;</code></td>
+<td>给床位工具，左键床头、右键床尾，选齐自动保存</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena bed &lt;阵营&gt;</code></td>
+<td>直接瞄准6格内完整床登记</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena shop &lt;阵营&gt;</code></td>
+<td>当前站位设为物资商店位置</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena upgrades &lt;阵营&gt;</code></td>
+<td>当前站位设为全队强化商店位置</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena generator &lt;类型&gt; [编号]</code></td>
+<td>以站位记录资源点；新建场推荐使用下面的地面选择器</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena generatortool &lt;类型&gt; [编号]</code></td>
+<td>给资源点工具，右键实心地面登记</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena remove-generator &lt;资源点ID&gt;</code></td>
+<td>删除资源点，如<code>diamond-1</code></td>
+</tr>
+<tr>
+<td><code>/cloudteam arena selector</code></td>
+<td>给木桶选择器；右键加入、潜行右键移除</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena rewards</code></td>
+<td>打开管理员固定/随机模板池</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena edit on</code></td>
+<td>进入管理员地图编辑模式</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena edit off</code></td>
+<td>退出编辑并重新保存当前小圈快照</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena cancel</code></td>
+<td>清除自己未保存的大圈/小圈/大厅/高度选点</td>
+</tr>
+<tr>
+<td><code>/cloudteam arena reset</code></td>
+<td>空闲或维护错误时尝试手动恢复小圈；不用于中断当前对局</td>
+</tr>
+</tbody></table></div>
+<p>阵营：<code>red blue green yellow aqua white pink gray</code>。资源类型额外支持<code>diamond emerald</code>。阵营基础资源点ID就是阵营名，例如<code>red</code>；公共点ID按类型和编号组合，例如<code>diamond-1</code>。公共点编号默认1。</p>
+<p>旧的<code>arena red 1</code>、<code>arena blue 1</code>、<code>arena spawn red 1</code>等多出生点兼容形式仍在，<strong>新场地统一用<code>arena spawn red</code>，每队一个出生点</strong>。Tab会保留部分兼容参数，不代表每队还要设置五个出生点。</p>
+<h2>5. 常用示例</h2>
+<pre><code class="language-text"># 玩家：打开比赛页（游戏中不要输入这一行注释）
+/cloudteam competition menu
+
+# 管理：把团队调到7人容量
+/cloudteam admin setcapacity 云朵小队 7
+
+# 管理：限制某人参加比赛
+/cloudteam competition ban-player xWtree 维护测试
+
+# 管理：解除比赛限制
+/cloudteam competition unban-player xWtree
+</code></pre>
+<p>游戏内逐条执行命令，不粘贴注释。<code>prepareupdate</code>执行成功后插件处于等待更新状态，不是一次普通配置重载；应继续完成计划中的停服/换包操作。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-4" aria-label="起床战争场地教程"><h1>起床战争场地教程</h1>
+<p><a href="#chapter-0">返回目录</a> · <a href="#chapter-5">比赛规则与配置</a></p>
+<p>本教程按0.13.56实际流程编写：<strong>先保存大/小圈，再配置至少三个完整阵营，最后测试</strong>。同一时间只有一个当前场地；保存其他名字不等于新增一张可轮换地图。</p>
+<h2>1. 开始前准备</h2>
+<ol>
+<li>给自己<code>cloudteam.admin</code>。</li>
+<li>场地放在独立、已加载的世界，避免大圈覆盖正常生存区、主城出生点或重要地标。</li>
+<li>场地建筑、床、地板和资源点承载地面先摆好，预留足够高度与通路。</li>
+<li>建议先完整做好三个基地；只做红蓝两队无法满足当前默认三队开局条件。</li>
+<li>把服务器世界出生点和可用的场外返回点放在大圈XZ范围外。</li>
+<li>确认没有正在报名、准备、比赛或重置；每次异步保存后等成功提示再继续。</li>
+</ol>
+<p>本文命令逐条执行，位置点要先站好，方块点要先瞄准。不同管理员的未保存圈地不会自动合并，应由同一人完成A/B和大厅选点。</p>
+<h2>2. 认识大圈和小圈</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>作用</th>
+<th>是否备份还原</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大圈</td>
+<td>封锁场地、识别赛场范围、准备与观战空间</td>
+<td>否</td>
+</tr>
+<tr>
+<td>小圈</td>
+<td>战斗、搭建、床、基地与资源点所在区域</td>
+<td>是，含空气和方块实体数据</td>
+</tr>
+</tbody></table></div>
+<p><strong>大圈的XZ水平区域用于阻止未参赛玩家进入，不能靠飞到高处或钻到地下绕过。</strong> 数据本身仍保存三维范围；保存时准备点、观战点必须满足大圈三维范围校验。计分板显示也按大圈实际三维范围判断。</p>
+<p>小圈必须完整位于大圈内。参赛者不得越出小圈水平边界，搭建还同时受到最高Y和小圈顶部限制。</p>
+<p>观战点可以位于小圈正上方，也可以在小圈外的观战平台：只要它位于大圈内、且高于虚空线即可。因此大圈顶点应包含观战高度。</p>
+<h2>3. 选大圈</h2>
+<p>准星对准大圈第一个对角<strong>方块</strong>，距离不超过6格：</p>
+<pre><code class="language-text">/cloudteam arena a
+</code></pre>
+<p>对准另一个三维对角方块：</p>
+<pre><code class="language-text">/cloudteam arena b
+</code></pre>
+<p>不是站在哪里就把哪里设成A/B。若提示没瞄准有效方块，靠近并重新瞄准；没有成功提示时原选点不变。高空可以先搭临时方块辅助瞄准。</p>
+<h2>4. 选小圈</h2>
+<p>同样瞄准两个三维对角方块：</p>
+<pre><code class="language-text">/cloudteam arena inner-a
+/cloudteam arena inner-b
+</code></pre>
+<p>两条命令分别在瞄准各自角点时执行。小圈高度应覆盖完整地图、床、商店和允许搭建的空气空间；不要只圈一层地板，否则上层玩家建筑不会纳入重置。</p>
+<p>计算体积时<strong>包含空气和两端方块</strong>：</p>
+<pre><code class="language-text">体积 = (最大X - 最小X + 1)
+     × (最大Y - 最小Y + 1)
+     × (最大Z - 最小Z + 1)
+</code></pre>
+<p>例如小圈从<code>(0,40,0)</code>到<code>(199,139,199)</code>，体积为<code>200×100×200=4000000</code>，在默认5000000上限内。这里只演示体积计算；大圈必须更大，并包含准备/观战点。</p>
+<p><code>config/team-competition.yml → max-arena-blocks</code>范围4096～5000000，默认5000000；另有16384个分片限制。大圈不计入备份体积。别为了满足体积上限把小圈顶层贴到地面；优先缩小没用的水平面积或选择合适高度。</p>
+<h2>5. 准备点、观战点、虚空线和限高</h2>
+<p>站在安全的准备大厅位置，调整朝向：</p>
+<pre><code class="language-text">/cloudteam arena wait
+</code></pre>
+<p>站在观战点：</p>
+<pre><code class="language-text">/cloudteam arena spectator
+</code></pre>
+<p>设置本次场地高度：</p>
+<pre><code class="language-text">/cloudteam arena void 0
+/cloudteam arena height 128
+</code></pre>
+<p>虚空线不是单独的传送点，也不需要选择一个方块。比赛玩家掉到此线触发死亡/淘汰流程。小圈底部到虚空线之间可作为下落通道，不以小圈底面直接代替虚空线。</p>
+<p><code>height 128</code>表示最高允许搭建Y，不是“从地面往上128格”。它仍受小圈顶部限制。世界最小、最大建筑高度也参与合法性检查。</p>
+<p>这两条高度命令写入的是<strong>待保存设置</strong>，需要随下一步<code>save</code>保存；只修改配置默认值不会重写已经保存的地图定义。</p>
+<h2>6. 保存当前场地和快照</h2>
+<pre><code class="language-text">/cloudteam arena save bedwars
+</code></pre>
+<p>名字允许1～32位英文字母、数字、下划线、短横线。确认收到场地保存成功提示后再继续。</p>
+<p>首次保存不要求先配置红蓝出生点，必须具备：大圈A/B、小圈A/B、准备点和观战点；所有位置位于同一世界。此时保存的是当前小圈地图状态，床和木桶最好已经摆好。</p>
+<p>保存后不要直接输入第二个名字当作“增加另一张图”。当前实现只有一份<code>competition/arena.bin</code>；重划场地前请先备份。</p>
+<h2>7. 配置每个基地</h2>
+<p>八个可用阵营：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>显示阵营</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>red</td>
+<td>红队</td>
+</tr>
+<tr>
+<td>blue</td>
+<td>蓝队</td>
+</tr>
+<tr>
+<td>green</td>
+<td>黄绿色的绿队</td>
+</tr>
+<tr>
+<td>yellow</td>
+<td>黄队</td>
+</tr>
+<tr>
+<td>aqua</td>
+<td>青队</td>
+</tr>
+<tr>
+<td>white</td>
+<td>白队</td>
+</tr>
+<tr>
+<td>pink</td>
+<td>粉队</td>
+</tr>
+<tr>
+<td>gray</td>
+<td>灰队</td>
+</tr>
+</tbody></table></div>
+<p>每个已登记床的阵营必须有<strong>床、统一出生点、物资商店、强化商店、基础铁金资源点</strong>。已登记的任何阵营缺项都可能使整个布局未就绪，并不是自动忽略这个半成品基地；实际报名队数取“配置最大队数”和“已通过整体校验的基地数”的较小值。</p>
+<h3>7.1 一个统一出生点</h3>
+<p>站在红队出生平台，脚下有安全地板、头顶留空间、调整朝向：</p>
+<pre><code class="language-text">/cloudteam arena spawn red
+</code></pre>
+<p>每队仅一个点，开局和每次复活共用，不再要求红队五点、蓝队五点。旧编号形式只作兼容，新建按本命令设置即可。</p>
+<h3>7.2 床头床尾</h3>
+<p>床必须是完整的原版床，放在小圈内，高于虚空线。获取选择器：</p>
+<pre><code class="language-text">/cloudteam arena bedtool red
+</code></pre>
+<p>主手持工具，<strong>左键床头，右键床尾</strong>。两部分必须属于同一张床、方向一致，不能被其他阵营占用；两点选齐后自动保存。工具会提示选错的是头还是尾。</p>
+<p>简便方式是瞄准6格内完整床：</p>
+<pre><code class="language-text">/cloudteam arena bed red
+</code></pre>
+<p>不要把普通羊毛当作床选点，也不要把两个阵营登记到同一张床。比赛中敌方拆床走专门规则，地图保护不会意味着床永远不能拆。</p>
+<h3>7.3 两种商店</h3>
+<p>站在村民应该出现的位置：</p>
+<pre><code class="language-text">/cloudteam arena shop red
+</code></pre>
+<p>站在末影人强化商店位置：</p>
+<pre><code class="language-text">/cloudteam arena upgrades red
+</code></pre>
+<p>这两条记录<strong>管理员当前站位</strong>，不是瞄准方块。为NPC留安全地板和交互空间。NPC在对局按流程生成、结束清理，不需要自己永久摆村民或安装Citizens。</p>
+<p>正式比赛允许使用<strong>所有阵营的比赛商店</strong>；购买强化仍作用于购买者自己的队伍。</p>
+<h3>7.4 基础铁金资源点</h3>
+<pre><code class="language-text">/cloudteam arena generatortool red
+</code></pre>
+<p>手持工具，右键小圈内一块实心地面。地面上方两格应通畅：物品在上方1格生成，全息在上方2格显示。一个阵营的基础点同时出铁和金，<strong>不需要单独的iron/gold两个点</strong>。</p>
+<p>重复坐标会拒绝；同一阵营重新选择其他坐标会移动基础点。基础点ID就是<code>red</code>，每队只有一个；公共点才使用<code>diamond-1</code>这类带编号ID。</p>
+<h3>7.5 蓝队、绿队及其余阵营</h3>
+<p>把上面命令中的<code>red</code>替换为<code>blue</code>，再替换为<code>green</code>，在各自基地重复完整五项设置。至少三套完整基地才能满足默认开局人数；想开放八队就做好全部八套。</p>
+<h2>8. 公共钻石和绿宝石点</h2>
+<p>至少各一个：</p>
+<pre><code class="language-text">/cloudteam arena generatortool diamond 1
+/cloudteam arena generatortool emerald 1
+</code></pre>
+<p>每次取工具后都要到对应位置右键地面，收到成功提示再继续下一点。增加第二点使用编号2：</p>
+<pre><code class="language-text">/cloudteam arena generatortool diamond 2
+</code></pre>
+<p>删除示例：</p>
+<pre><code class="language-text">/cloudteam arena remove-generator diamond-2
+</code></pre>
+<p>资源点总数默认最多16，可配置4～32。八队各一个基础点，加上公共钻石、绿宝石至少需要10个点。基础铁金点、公共钻石点、公共绿宝石点已经覆盖四种货币。</p>
+<h2>9. 地图编辑与重新保存</h2>
+<p>已保存场地、无活动时：</p>
+<pre><code class="language-text">/cloudteam arena edit on
+</code></pre>
+<p>完成建筑、床周边、出生点地板等修改后：</p>
+<pre><code class="language-text">/cloudteam arena edit off
+</code></pre>
+<p>退出编辑会重新捕获小圈快照，等待成功提示。这一步决定下次重置保留什么。只修改了世界方块、没有更新快照，重置后会恢复旧地图。</p>
+<p>编辑模式用于已有地图，不等于重新选择A/B。重新划范围或改变已保存虚空/限高时，需要重选必要点并<code>save</code>；操作前备份，重划后逐项核对原基地坐标是否仍有效。</p>
+<h2>10. 可选木桶物资</h2>
+<p>木桶是额外玩法，不是商店货币生成器。先放好木桶并更新小圈快照，再登记：</p>
+<pre><code class="language-text">/cloudteam arena selector
+</code></pre>
+<p>右键木桶加入；<strong>潜行右键</strong>移除。普通右键重复选择只提示已选，不会当作取消。最多256个，只能选择当前小圈内木桶。持选择器时附近已选木桶显示粒子，只有管理员本人看到。</p>
+<pre><code class="language-text">/cloudteam arena rewards
+</code></pre>
+<p>打开独立管理员模板池：选择固定/随机池，点击自己背包的物品复制模板，点击上方模板移除，完成后点保存。关闭未保存视为放弃本次编辑；不会把模板拿进玩家背包。具体补货规则见<a href="#chapter-5">比赛规则</a>。</p>
+<h2>11. 测试与开放</h2>
+<ol>
+<li>确认PacketEvents已经启用，比赛页不再提示侧栏前置缺失。</li>
+<li>用三个不同团队的测试成员分别报名，验证普通队员也能发起。</li>
+<li>看全服邀请、等待状态、60秒报名倒计时和10秒准备Title/声音。</li>
+<li>到各阵营检查出生、皮革队服、村民与末影人、铁金及钻绿资源。</li>
+<li>拆敌床、被击杀/掉虚空、观战退出、断线恢复各测一次。</li>
+<li>结算后等10秒庆祝，再验证返回参赛前位置、飞行、原背包恢复。</li>
+<li>小圈重置后收到完成提示；冷却结束且场地可用后收到可报名提示。</li>
+</ol>
+<p>需要手动检查还原时，在无活动状态执行<code>/cloudteam arena reset</code>。当前手动重置成功后回到可用状态，不额外开启一轮60秒冷却；<strong>正常已开赛对局结束才应用赛后冷却</strong>。不要用该命令强行打断比赛。</p>
+<h2>12. 最简建场清单</h2>
+<pre><code class="language-text">□ 大圈 A、B
+□ 小圈 inner-a、inner-b
+□ 准备 wait、观战 spectator
+□ 虚空线 void、搭建高度 height
+□ save 成功
+□ 红队：spawn、bed、shop、upgrades、基础generator
+□ 蓝队：spawn、bed、shop、upgrades、基础generator
+□ 绿队：spawn、bed、shop、upgrades、基础generator
+□ 公共diamond、emerald
+□ 编辑完毕重新捕获快照
+□ 三队测试、复活测试、赛后恢复和重置测试
+</code></pre>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-5" aria-label="比赛规则与配置"><h1>比赛规则与配置</h1>
+<p><a href="#chapter-0">返回目录</a> · <a href="#chapter-4">建场教程</a></p>
+<h2>1. 报名与倒计时</h2>
+<p>入口为我的团队→团队任务→团队比赛，或<code>/cloudteam competition menu</code>。普通队员与队长均可发起，必须属于真实团队；同一玩家不能重复进入，同一团队也不会占用两个阵营。</p>
+<p>第一位成员成功报名后创建当前报名局，并在成功进准备大厅后全服公告邀请。公屏使用团队名而不是队长名，其他成员自行点击参加；没有队内频道邀请或强制把在线成员全部拉进场。</p>
+<p>默认流程：</p>
+<pre><code class="language-text">空闲 → 首位队员发起
+     → 等待至少3支不同团队且传送完成
+     → 60秒报名倒计时（可继续加入）
+     → 锁定并重新核查名单、封禁和每日额度
+     → 10秒准备Title与音效
+     → 正式对战20分钟
+     → 胜负/平局结算和排行
+     → 10秒庆祝
+     → 恢复玩家、执行返回指令
+     → 重置小圈并等待冷却
+     → 场地就绪，再次开放
+</code></pre>
+<p>少于3队时持续等待，未正式开赛的报名取消不占每日次数、不应用正常赛后冷却。报名倒计时中退到不足3队会清零并重新等待；单人退出只移除本人，最后一名队员退出才删除本队。不能理解成“任何人退就全局取消”，也不能在不足门槛时继续倒计时。</p>
+<h2>2. 默认时间与人数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>配置文件</th>
+<th>节点</th>
+<th align="right">默认</th>
+<th>允许范围/说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bedwars.yml</code></td>
+<td><code>lobby.minimum-teams</code></td>
+<td align="right">3</td>
+<td>3～最大队数</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>lobby.maximum-teams</code></td>
+<td align="right">8</td>
+<td>3～8；也受完整基地数量限制</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>lobby.members-per-team</code></td>
+<td align="right">5</td>
+<td>每队1～5人，不受普通团队10人档覆盖</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>lobby.registration-seconds</code></td>
+<td align="right">60秒</td>
+<td>15～300</td>
+</tr>
+<tr>
+<td><code>team-competition.yml</code></td>
+<td><code>preparation-seconds</code></td>
+<td align="right">10秒</td>
+<td>5～60</td>
+</tr>
+<tr>
+<td><code>team-competition.yml</code></td>
+<td><code>duration-seconds</code></td>
+<td align="right">1200秒</td>
+<td>60～3600；正式比赛时限</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>beds-destroy-seconds</code></td>
+<td align="right">480秒</td>
+<td>0关闭，最高3600；从正式开赛起计</td>
+</tr>
+<tr>
+<td><code>team-competition.yml</code></td>
+<td><code>finish-celebration.seconds</code></td>
+<td align="right">10秒</td>
+<td>0～60，0跳过庆祝</td>
+</tr>
+<tr>
+<td><code>team-competition.yml</code></td>
+<td><code>cooldown-seconds</code></td>
+<td align="right">60秒</td>
+<td>60～3600；只在重置成功且冷却到期后开放</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>respawn-seconds</code></td>
+<td align="right">3秒</td>
+<td>出生点锁定，1～30</td>
+</tr>
+<tr>
+<td><code>bedwars.yml</code></td>
+<td><code>invulnerability-seconds</code></td>
+<td align="right">3秒</td>
+<td>锁定结束后保护，0～10</td>
+</tr>
+</tbody></table></div>
+<p><code>invitation-seconds</code>是旧双队邀请兼容项，不是当前起床战争报名倒计时；改报名时间请改<code>bedwars.yml → lobby.registration-seconds</code>。</p>
+<h2>3. 进场隔离与装备</h2>
+<p>准备时保存原背包和恢复状态，清除自身药水效果、关闭比赛飞行，体型统一1倍，隔离团队额外生命和有关属性。正式对战的基础最大生命按20点处理，不把团队10级带来的额外20点带进来。比赛中限制mcMMO技能；外部强化插件是否存在未覆盖效果仍需在本服测试。</p>
+<p>头盔和胸甲是阵营染色皮革队服，准备和对战不可脱下、替换或丢弃。永久护甲只升级<strong>裤子和鞋子</strong>，权重顺序为锁链1、铁2、钻石3，不能重复购买同级或降级；不应出现“买钻石全套却是铁胸甲”的误解，因为胸甲始终是皮革队服。</p>
+<p>开局后移除准备阶段退出床。正式比赛期间禁止执行玩家指令和打开外部菜单，包括PlayerMenu；比赛自己的商店、强化和符合阶段规则的赛场容器不属于外部菜单。</p>
+<p>队友互相伤害取消。比赛准备、正式对战和观战限制GSit坐下/骑乘，赛后解除本局限制。外部宠物实体和场外投射物进入战斗区受到拦截，仍应在部署服验证具体宠物插件的召唤方式。</p>
+<h2>4. 战斗、虚空与复活</h2>
+<ul>
+<li>床还在：死亡/虚空按本局复活处理，回到本队统一出生点，锁定3秒。锁定期间不能移动、攻击、操作物品或商店，可以转视角。</li>
+<li>锁定结束后默认保护3秒，主动攻击解除；保护期间不能拆床。</li>
+<li>已进入复活流程后床才被拆，本次已经开始的复活仍可完成。</li>
+<li>床已毁再死亡：最终淘汰，转观战。</li>
+<li>退服、掉线：直接弃赛，不保留回来接着打的资格；恢复状态通过在线/重登恢复流程处理。</li>
+<li>被敌人有效攻击后15秒内掉进虚空，击杀归最近符合规则的攻击者；超出标记窗口按环境虚空处理。</li>
+<li>死亡不掉落实体物品；复活清空随身资源和非永久道具，仅保留本局永久裤鞋与团队强化，补基础装备。</li>
+<li>每次有效击杀默认奖励8个本局铁锭，可在<code>kill-reward</code>调整，不等于把死者完整背包转给击杀者。</li>
+</ul>
+<p>击杀反馈、被谁击败、自家床毁Title、淘汰提示、闪电视觉效果与音效由比赛流程处理。闪电是无伤害视觉效果，不用于真实劈人或烧地图。</p>
+<h2>5. 胜负、排行与庆祝</h2>
+<p>仅剩一支有未淘汰成员的团队时，该队获胜。超时比较未最终淘汰人数，第一名并列则平局。默认第8分钟所有参赛阵营床自动被拆，不再复活；比赛时限仍到第20分钟。</p>
+<p>正式开局向全服广播“团队比赛开始”；结算公屏排行榜只展示前三。对局提示和右侧板不是永久全服BossBar，侧栏仅大圈内玩家可见。</p>
+<p>正常胜负或平局后停留10秒，每秒在仍处圈内的获胜队伍玩家周围生成<strong>真实Firework烟花实体</strong>，短暂升空后呈现原生爆裂，不造成伤害；平局不发射。取消、重载或停服恢复不强行等待庆祝。</p>
+<pre><code class="language-yaml">finish-celebration:
+  seconds: 10
+  fireworks: true
+finish-return:
+  enable-flight: true
+</code></pre>
+<p>位于<code>config/team-competition.yml</code>。返回指令以<strong>参赛玩家身份</strong>执行，不带斜杠；必须已有对应地标和权限。指令留空则使用参赛前返回位置。<code>enable-flight: true</code>在恢复并离开大圈后尝试自动开启飞行；false只恢复原飞行状态。SweetFlight其他区域禁飞规则可能继续生效，应同时检查飞行插件配置。</p>
+<p>恢复和离场之后再重置小圈。重置完成但冷却未完会广播剩余秒数；冷却已完且场地可用才发可报名提示。若还在维护/留有选点锁，会等待；重置失败保持关闭报名，不虚报完成。</p>
+<h2>6. 观战</h2>
+<p>本局被淘汰玩家进入<strong>可飞行、完全隐身的生存模式观战</strong>。不是原版Spectator模式。限制攻击、拾物、物品操作、交互与碰撞，避免阻挡建筑或干扰战斗；快捷栏最后一格提供退出。</p>
+<p>观战飞行有SweetFlight兼容处理。若第三方插件持续覆盖状态，需要检查版本和冲突；不要把普通观战者发为OP来绕过问题。</p>
+<h2>7. 四种资源与提速</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>生成位置</th>
+<th align="right">基础间隔</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>铁锭</td>
+<td>各队基础点</td>
+<td align="right">1秒</td>
+</tr>
+<tr>
+<td>金锭</td>
+<td>同一基础点</td>
+<td align="right">5秒</td>
+</tr>
+<tr>
+<td>钻石</td>
+<td>公共diamond点</td>
+<td align="right">20秒</td>
+</tr>
+<tr>
+<td>绿宝石</td>
+<td>公共emerald点</td>
+<td align="right">30秒</td>
+</tr>
+</tbody></table></div>
+<p>默认180秒、360秒时钻石/绿宝石每次产量分别变成2倍、3倍；不是把间隔直接改为原值的一半和三分之一。每点附近未拾取资源上限48，满了暂停生成；总资源点默认上限16。</p>
+<p>资源点倒计时为客户端虚拟全息，默认开启、范围24格，每秒更新，且查看者须在大圈内。它与<code>config.yml → hologram</code>控制的团队排行榜是两个系统。</p>
+<h2>8. 商店、货币与强化</h2>
+<p>村民出售个人物资，末影人出售本队强化；<strong>所有阵营的比赛商店都可使用</strong>，与其所属颜色无关。其他外部交易村民不能替代比赛商店。</p>
+<p>货币是带本局标记的铁、金、钻石和绿宝石。外部物品即使材质相同也不能当本局资源支付；本局资源不能跨局复用。比赛结束恢复原背包，不能把购买装备或模板木桶物资带出生存区。</p>
+<p>商品价格、数量和Lore在<code>menus/起床物资商店.yml</code>，强化费用在<code>menus/起床团队强化.yml</code>。本局永久护甲和团队强化到本局结束清除，不是永久保存到下一场。完整默认商品见<a href="#chapter-10">附表</a>。</p>
+<h2>9. 战术道具</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>道具</th>
+<th>使用与限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>火焰弹</td>
+<td>主手左/右键发射，共用使用冷却；有爆炸与弹飞，自身火球跳不造成自伤，队友/观战受保护</td>
+</tr>
+<tr>
+<td>风弹</td>
+<td>左/右键发射，用于击退与机动</td>
+</tr>
+<tr>
+<td>TNT</td>
+<td>合法放置后点燃；爆炸保护原地图和床</td>
+</tr>
+<tr>
+<td>搭桥蛋</td>
+<td>右键，生成三格宽本队羊毛路线，默认最远32格，不覆盖实心方块</td>
+</tr>
+<tr>
+<td>救援平台</td>
+<td>下落中右键，脚下生成临时3×3平台，默认10秒消失；越过虚空线或不在合法小圈位置不能救</td>
+</tr>
+<tr>
+<td>追踪罗盘</td>
+<td>右键更新最近敌人方向/距离，3秒冷却，不消耗；排除队友和观战者</td>
+</tr>
+<tr>
+<td>重锤</td>
+<td>保留原版下落重击，死亡丢失</td>
+</tr>
+<tr>
+<td>盾牌、弩、蛛网、药水</td>
+<td>使用各自原版操作，同时受到本局交互、边界和保护规则限制</td>
+</tr>
+</tbody></table></div>
+<p><code>config/比赛道具.yml</code>控制火焰弹击退半径/水平/垂直、搭桥距离与并发、平台时长和冷却、罗盘冷却等。道具生成方块总预算默认8192，拆掉不返还本局预算，下一局重算；普通手动搭建不占该道具预算。</p>
+<p>爆炸仅可破坏小圈内本局放置方块，原地图、床、商店不按普通爆炸破坏；防爆玻璃和黑曜石保留。床需要合法敌方拆床动作。出生点/资源点保护阻止堵塞关键位置，调整地图时应留足空间。</p>
+<h2>10. 木桶与一击斧</h2>
+<p><code>arena selector</code>标记木桶，普通右键加入、潜行右键删除。<code>arena rewards</code>打开<strong>管理员独立模板菜单</strong>，不会出现在正常玩家菜单。</p>
+<p>固定池的每组物品会给每个有效木桶放一份；随机池默认抽3～8组，可重复抽同一模板，保留模板数量。每次补货先清空木桶，再打乱槽位，不代表对局进行中一直定时刷新木桶。木桶最多27格，固定模板过多会挤占随机项空间。</p>
+<p>模板操作为复制而非存取：点击管理员背包物品添加模板，不拿走原物；点击模板删除；切换固定/随机池；清空只清当前池；保存提交。关闭未保存不提交。</p>
+<p>一次性斧默认关闭：</p>
+<pre><code class="language-yaml">one-hit-axe:
+  enabled: true
+  material: NETHERITE_AXE
+  name: &#39;&lt;red&gt;&lt;bold&gt;一击斧&lt;/bold&gt;&lt;/red&gt;&#39;
+</code></pre>
+<p>开启后每次补货在有效已选木桶中随机一个放入一把。合法命中敌方玩家即删除斧并播放破坏音效，<strong>不依赖耐久消耗</strong>，适配不掉耐久服。命中队友、观战者或场外玩家不触发合法秒杀；敌方床还在时仍按床规则复活。</p>
+<h2>11. 每日次数、封禁、金币奖励</h2>
+<p>当前默认：</p>
+<pre><code class="language-yaml">daily-limit:
+  rule-version: 1
+  player-matches: 0
+  team-matches: 0
+rewards:
+  winner: 1000
+  participation: 250
+  draw: 500
+</code></pre>
+<p><code>0</code>代表无限制，玩家范围0～20，团队0～50。0.13.55首次升级会备份旧配置并把这两项改0，以后改为有限次数会保留；不要删除<code>rule-version</code>导致再次迁移。</p>
+<p>正式开赛才消费预留次数；无限制仍记录比赛，且<strong>不会绕过玩家/团队封禁</strong>。次数与日常委托无关，只有设置了正数上限才涉及北京时间00:00后的可玩次数恢复。</p>
+<p>金币奖励通过Vault发放，单项设0关闭。账本防止重复领取；支付结果不明不会自动重付，需要人工核查，不能把报错后重复发钱当作安全恢复方式。</p>
+<h2>12. 边界与反作弊</h2>
+<p>大圈XZ区域禁止非管理员、非流程报名者进入；场外射击、掉落物、宠物生物进入场内有拦截。实体巡检有调度间隔，不等于能在所有跨插件传送发生前同步取消。</p>
+<p>小圈保护原地图，允许本局合法搭建和拆除，另受高度、基地、出生/资源点保护限制。<code>blocked-death-return-commands</code>专门阻止大圈内死亡回传指令，对管理员也生效；参赛者本来就禁用所有指令。</p>
+<p>旧的简易手长、悬空检测已移除，现为 <strong>GrimAC 2.3.74 源码内置模块</strong>。只安装新版 CloudTeam JAR，移除上次随包的独立 GrimAC 插件。CloudTeam 原有 PacketEvents 前置继续保留，用于侧栏、虚拟全息和观战封包隔离。</p>
+<p><code>config/competition-grim.yml</code> 的 <code>enabled</code> 默认 true。只有正式 RUNNING 对局、存活且不在复活等待/眩晕/物资恢复中的选手启用违规、拦包与回拉。普通生存、准备大厅、观战、庆祝及赛后全部不执法。大圈用于封锁，不能再把处于大圈当成反作弊执法资格。</p>
+<p>客户端协议状态持续跟踪，避免开局临时注入缺少区块/速度历史；此跟踪不等于全服处罚。没有临时修改 LuckPerms 权限组或附加豁免。已有 <code>grim.disabled</code> / <code>grim.exempt</code> 仍会受到尊重，普通玩家不要授予这些节点。</p>
+<p>首次安装请完整重启；依赖在插件数据 <code>lib/</code> 异步准备并校验 SHA-512，看到“内置 GrimAC 源码引擎已就绪”后可报名。安装时已在线的热加载连接缺少协议历史，需要重新登录才能报名。引擎未就绪时不会放行比赛报名；普通生存不受影响。<code>enabled: false</code> 表示服主明确关闭比赛检测，仍可比赛。</p>
+<p><code>/cloudteam reload</code> 只刷新总开关，保留单个引擎。详细阈值/处罚配置在 <code>plugins/CloudTeam/anticheat/grim/</code>，修改后完整重启。控制台默认显示告警；不注册独立 <code>/grim</code> 命令，不启动独立违规数据库，不新增自动封禁命令。旧 <code>refresh-ticks</code> 不再读取。</p>
+<p>Folia 1.21.11-14（529aabc）实服测试已验证引擎启动、离线玩家连接、真实 Reach 违规入口的作用域门控、配置重载单实例与停用任务清理。另有全部比赛阶段的离线状态测试。尚未穷举全部外挂、协议及实战道具组合，不宣称完整比赛反作弊验收；没有测试 MySQL。对应源码与 GPLv3 许可证随版本提供。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-6" aria-label="配置与菜单定制"><h1>配置与菜单定制</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<p>本文路径都相对于<code>plugins/CloudTeam/</code>。修改前备份文件，YML使用UTF-8、空格缩进，不能使用Tab缩进。示例只展示相关节点，合并时不能重复创建已有顶级节点。</p>
+<h2>1. 配置文件索引</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>config.yml</code></td>
+<td>数据库、server-id、维护服、团队/成员/职业等级、签到组、变量边框、团队排行榜、跨服同步</td>
+</tr>
+<tr>
+<td><code>messages.yml</code></td>
+<td>提示、广播、Title、任务与比赛侧栏、比赛工具文本、中文显示标签</td>
+</tr>
+<tr>
+<td><code>config/team-creation.yml</code></td>
+<td>人数档位、创建价、扩容价、创建加入冷却、邀请和申请有效期、介绍限长、创建升级广播开关</td>
+</tr>
+<tr>
+<td><code>config/team-name-rules.yml</code></td>
+<td>队名可见长度、颜色、粗体、敏感词、唯一性规则</td>
+</tr>
+<tr>
+<td><code>config/team-chat.yml</code></td>
+<td>团队聊天防刷、消息长度、管理员监听</td>
+</tr>
+<tr>
+<td><code>config/team-logs.yml</code></td>
+<td>日志保留天数、批量清理、维护服限制</td>
+</tr>
+<tr>
+<td><code>config/command-limits.yml</code></td>
+<td>玩家团队指令频率、管理员是否绕过</td>
+</tr>
+<tr>
+<td><code>config/menu-interactions.yml</code></td>
+<td>聊天输入超时和取消词</td>
+</tr>
+<tr>
+<td><code>config/menu-progress.yml</code></td>
+<td>普通菜单成长条段数、字符、完成/未完成样式</td>
+</tr>
+<tr>
+<td><code>config/profession-change.yml</code></td>
+<td>更换职业开关和10000金币费用</td>
+</tr>
+<tr>
+<td><code>config/profession-tasks.yml</code></td>
+<td>十种职业的三档委托、目标数量、时限和精确条件</td>
+</tr>
+<tr>
+<td><code>config/skin-cache.yml</code></td>
+<td>CloudSkin实际纹理缓存、同名正版查询回退及失败间隔</td>
+</tr>
+<tr>
+<td><code>config/team-competition.yml</code></td>
+<td>比赛开关、准备/对局/庆祝/冷却、返回、选区上限、虚空/限高默认值、木桶、一击斧、每日限制、金币奖励</td>
+</tr>
+<tr>
+<td><code>config/bedwars.yml</code></td>
+<td>起床报名、队数、队内人数、复活、保护、自动拆床、资源生成/提速及资源全息</td>
+</tr>
+<tr>
+<td><code>config/competition-grim.yml</code></td>
+<td>内置团队赛反作弊总开关；作用范围固定为正式对局选手</td>
+</tr>
+<tr>
+<td><code>config/比赛道具.yml</code></td>
+<td>火焰弹弹飞、搭桥蛋、救援平台、追踪罗盘和生成额度</td>
+</tr>
+</tbody></table></div>
+<p>普通规则修改后执行<code>/cloudteam reload</code>；比赛中不要为了测试文案频繁重载，当前比赛会被取消恢复。商店与战术道具使用本局快照，不应期待对局中途替换文件立即改变正在运行的规则。</p>
+<h2>2. 常改参数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>应改位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5/7/10人切换为3/4/5人</td>
+<td><code>team-creation.yml → team-creation.large-teams.enabled: false</code></td>
+</tr>
+<tr>
+<td>创建/加入冷却半小时</td>
+<td><code>team-creation.membership-cooldown-seconds: 1800</code></td>
+</tr>
+<tr>
+<td>邀请3天</td>
+<td><code>team-creation.invitation-validity-seconds: 259200</code></td>
+</tr>
+<tr>
+<td>介绍限长</td>
+<td><code>team-creation.description-max-length</code>，默认48，范围1～512</td>
+</tr>
+<tr>
+<td>扩容价格</td>
+<td>大型：<code>team-creation.large-teams.upgrade-costs</code>；小型：<code>team-creation.upgrade-costs</code></td>
+</tr>
+<tr>
+<td>每日比赛无限制</td>
+<td><code>team-competition.yml → daily-limit.player-matches: 0</code>和<code>team-matches: 0</code></td>
+</tr>
+<tr>
+<td>比赛20分钟</td>
+<td><code>team-competition.yml → duration-seconds: 1200</code></td>
+</tr>
+<tr>
+<td>三队才倒计时</td>
+<td><code>bedwars.yml → lobby.minimum-teams: 3</code></td>
+</tr>
+<tr>
+<td>每队比赛最多5人</td>
+<td><code>bedwars.yml → lobby.members-per-team: 5</code>，当前范围1～5</td>
+</tr>
+<tr>
+<td>床8分钟后自动拆</td>
+<td><code>bedwars.yml → beds-destroy-seconds: 480</code>；0关闭</td>
+</tr>
+<tr>
+<td>管理监听总开关</td>
+<td><code>team-chat.yml → spy-enabled</code></td>
+</tr>
+<tr>
+<td>日志保留7天</td>
+<td><code>team-logs.yml → team-logs.retention-days: 7</code></td>
+</tr>
+<tr>
+<td>主城不提供成长</td>
+<td>主城<code>config.yml → professions.progression-enabled: false</code></td>
+</tr>
+</tbody></table></div>
+<p><code>rule-version</code>、<code>resource-version</code>、<code>migration-version</code>等内部标记控制一次性迁移，日常调参数不要删除或降低。0.13.55首次升级按服主要求将每日比赛玩家/团队上限置0，写前备份；以后手动设置正上限会保留。</p>
+<h2>3. 团队与职业难度</h2>
+<p>团队逐级门槛：</p>
+<pre><code class="language-yaml">team:
+  level-required-experience: [2000, 4000, 8000, 14000, 22000, 32000, 44000, 58000, 76000, 0]
+</code></pre>
+<p>职业逐级门槛：</p>
+<pre><code class="language-yaml">professions:
+  daily-experience-cap: 2000
+  level-required-experience: [1500, 3000, 6000, 10500, 16500, 24000, 33000, 43500, 57000, 0]
+</code></pre>
+<p>两段位于同一个主配置不同节点，不可把团队曲线误写进职业配置。数组共10项，末项0对应满级后无需再升级；前九项是每次升级需要的增量。</p>
+<p>团队按累计成长重新换算等级，提高门槛可能使等级和成员可达上限降低。调整前保留数据库备份并记录累计成长，不能只看旧的team_level列判断是否生效。职业更换后的0级是独立规则，不能照团队1级起算混用。</p>
+<h2>4. 菜单文件</h2>
+<p>普通菜单共27份，位于<code>menus/</code>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大厅/组队</td>
+<td>主菜单、团队浏览、创建团队、团队邀请</td>
+</tr>
+<tr>
+<td>职业</td>
+<td>职业选择、职业确认、职业总览、职业详情</td>
+</tr>
+<tr>
+<td>团队信息</td>
+<td>我的团队、团队详情、团队等级、团队档位、团队签到</td>
+</tr>
+<tr>
+<td>队长管理</td>
+<td>团队管理、成员列表、成员管理、邀请成员、入队申请、团队公告、团队日志、基础设置、队标设置</td>
+</tr>
+<tr>
+<td>通用与玩法</td>
+<td>操作确认、玩法说明、团队任务、团队任务分类、团队比赛</td>
+</tr>
+</tbody></table></div>
+<p>上表文件名均带<code>.yml</code>。另有独立的<code>起床物资商店.yml</code>、<code>起床团队强化.yml</code>、<code>比赛物资管理.yml</code>，不计入普通27个菜单的加载计数，也不要把管理员物资管理动作插到普通大厅。</p>
+<h3>普通菜单结构</h3>
+<pre><code class="language-yaml"># 普通菜单示例；保留原文件的版本和动作，仅演示字段。
+title: &#39;我的团队&#39;
+size: 45
+sounds:
+  open: &#39;BLOCK_NOTE_BLOCK_PLING:0.55:1.35&#39;
+  click: &#39;UI_BUTTON_CLICK:0.55:1.2&#39;
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: &#39;&lt;yellow&gt;✧ 闪闪发光的边框 ✧&lt;/yellow&gt;&#39;
+  lore:
+    - &#39;&lt;gray&gt;嘿嘿嘿～&lt;/gray&gt;&#39;
+    - &#39;&lt;gray&gt;戳我干嘛呀小坏蛋～&lt;/gray&gt;&#39;
+  custom-model-data: 0
+items:
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: &#39;&lt;green&gt;&lt;bold&gt;返回&lt;/bold&gt;&lt;/green&gt;&#39;
+    lore:
+      - &#39;&lt;gray&gt;返回上一级菜单&lt;/gray&gt;&#39;
+      - &#39;&#39;
+      - &#39;&lt;green&gt;➥ 点击返回&lt;/green&gt;&#39;
+    custom-model-data: 0
+    action: BACK
+</code></pre>
+<p>标题使用原版默认颜色，不加颜色代码。物品名/Lore可以MiniMessage渐变；分隔板沿用服主的白玻璃样式，操作提示用<code>➥</code>。</p>
+<h3>槽位与对齐</h3>
+<p>槽位从0开始：</p>
+<pre><code class="language-text">第1行： 0  1  2  3  4  5  6  7  8
+第2行： 9 10 11 12 13 14 15 16 17
+第3行：18 19 20 21 22 23 24 25 26
+第4行：27 28 29 30 31 32 33 34 35
+第5行：36 37 38 39 40 41 42 43 44
+第6行：45 46 47 48 49 50 51 52 53
+</code></pre>
+<p>45格菜单没有49、50槽；底行居中是40。54格底行居中是49。<code>size</code>只能9的倍数，最大54。移动按钮前检查重复槽位，后定义项可能覆盖前项，边框也可能挡住不合理位置。</p>
+<p>大厅默认十个团队槽：<code>[20,21,22,23,24,29,30,31,32,33]</code>；动态数据模板使用<code>slots</code>，不要复制十份同动作静态物品充数。没有绑定真实团队的数据位不可加入。</p>
+<h3>动作与导航</h3>
+<p><code>BACK</code>按会话返回上一级，<code>CLOSE</code>关闭，<code>NONE</code>只展示。不要把返回按钮改成<code>OPEN_MAIN</code>一类源码不存在的随意英文ID；沿用原文件动作，修改文字和位置即可。</p>
+<p>大厅49为返回游戏菜单，50为我的团队/创建团队：</p>
+<pre><code class="language-yaml">action: &#39;PLAYER_COMMAND:playermenu open menu&#39;
+</code></pre>
+<p>该动作以点击玩家身份直接执行，不由CloudTeam主动先关团队菜单，不以控制台身份执行。PlayerMenu打开新GUI后由Minecraft替换当前界面；需检查目标插件指令与玩家权限。</p>
+<p><code>&lt;team_name&gt;</code>、<code>&lt;checkin_status&gt;</code>这类是CloudTeam菜单内部变量；<code>%cloudteam_team_name%</code>是PAPI变量；<code>{player}</code>这类通常是消息占位符。不要把三种写法互换，也不要在任意位置假设所有变量都可用。</p>
+<h2>5. 商店定制</h2>
+<p>商店与强化使用专用结构，不能照普通<code>items</code>菜单随意增加动作。</p>
+<p>商品常用字段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>category</code></td>
+<td>已存在七分类ID：blocks/weapons/armor/tools/ranged/potions/utility</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>原版材质，用当前核心支持的枚举名</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>每次购买数量1～64</td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>IRON_INGOT/GOLD_INGOT/DIAMOND/EMERALD</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>每次花费1～4096枚</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>ITEM、ARMOR、POTION、FIREBALL、TNT、WIND_CHARGE、BRIDGE_EGG、RESCUE_PLATFORM、TRACKING_COMPASS等现有动作</td>
+</tr>
+<tr>
+<td><code>armor-weight</code></td>
+<td>永久护甲实际档位1锁链/2铁/3钻石</td>
+</tr>
+<tr>
+<td><code>potion</code></td>
+<td>药水效果ID；时长和等级见对应商品</td>
+</tr>
+<tr>
+<td><code>name/lore</code></td>
+<td>支持MiniMessage；价格/点击提示由商店追加</td>
+</tr>
+</tbody></table></div>
+<p>保留现有商品/强化ID与分类ID，每类最多10种商品；商品居中排列，护甲按权重从低到高。物资页54格，强化页45格；强化costs是各阶独立费用，不是累计总价。调整费用后执行重载，按新局验证。</p>
+<h2>6. 消息、广播、Title与计分板</h2>
+<p>主消息前缀和创建广播示例：</p>
+<pre><code class="language-yaml">prefix: &#39;&lt;dark_gray&gt;[&lt;/dark_gray&gt;&lt;gradient:#FFD36E:#FF8A65&gt;团队系统&lt;/gradient&gt;&lt;dark_gray&gt;]&lt;/dark_gray&gt; &#39;
+</code></pre>
+<p>创建广播沿用<code>{player}</code>、<code>{capacity_name}</code>、<code>{team}</code>，不要把<code>capacity_name</code>当作纯数字；它用于“几人”容量名称。复制消息时保留该消息原有变量，不能随意新增没有传入的<code>{xxx}</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文字类型</th>
+<th>messages.yml节点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>任务侧栏</td>
+<td><code>team-task.sidebar</code></td>
+</tr>
+<tr>
+<td>比赛侧栏</td>
+<td><code>bedwars.sidebar</code></td>
+</tr>
+<tr>
+<td>比赛阶段中文</td>
+<td><code>bedwars.phases</code>，兼容<code>competition.phase</code></td>
+</tr>
+<tr>
+<td>准备/开始/结束/床毁大屏</td>
+<td><code>competition.bedwars.title</code>与<code>subtitle</code></td>
+</tr>
+<tr>
+<td>开局广播</td>
+<td><code>competition.started</code></td>
+</tr>
+<tr>
+<td>公屏邀请</td>
+<td><code>competition.bedwars.public-invitation</code></td>
+</tr>
+<tr>
+<td>赛场重置/可报名</td>
+<td><code>competition.reset-complete</code>、<code>reset-complete-waiting</code>、<code>reset-ready</code>、<code>reset-unavailable</code></td>
+</tr>
+<tr>
+<td>默认/vip/svip显示名</td>
+<td><code>menu.group-display</code></td>
+</tr>
+</tbody></table></div>
+<p>侧栏最多15行，<code>lines</code>列表里的<code>&#39;&#39;</code>用来留白。比赛侧栏支持<code>{phase}</code>、<code>{time}</code>、<code>{next_upgrade}</code>、<code>{viewer_side}</code>和<code>{side0}</code>～<code>{side7}</code>；其余变量以原注释为准。计分板行太长会受客户端字体、资源包和显示宽度影响，优先缩短中文标签，不靠连续空格强行对齐。</p>
+<p>普通菜单成长条在<code>config/menu-progress.yml</code>；<strong>任务计分板进度条在<code>messages.yml → team-task.sidebar</code></strong>，是独立设置。默认25段<code>|</code>，完成薄荷绿到青蓝，未完成深灰。调整普通菜单条不会自动改变右侧任务条。</p>
+<h2>7. 团队榜与资源全息</h2>
+<p>主配置<code>hologram.enabled</code>控制团队实时榜，默认关闭，默认前三、20格、60秒刷新；<code>only-maintenance-server</code>限制是否只在维护服创建。使用<code>holo set/remove/refresh</code>管理。</p>
+<p>比赛资源点全息位于<code>config/bedwars.yml → generators.hologram</code>，默认开启、24格、每秒更新。修改团队榜范围不会改变比赛资源倒计时范围；两者也不属于另一个PlayerTop插件。</p>
+<h2>8. 皮肤与资源包图标</h2>
+<p>默认队标为空手确认恢复的创建者头像，皮肤采集自服务端profile，保存于<code>skin-cache/</code>。CloudSkin服默认<code>lookup-by-name: false</code>，避免拿同名正版账号的皮肤冒充本服皮肤。</p>
+<p>若从未采集过创建者有效皮肤，离线查看无法凭空生成；让该玩家正常上线并确认其他玩家能看到皮肤，再重新打开菜单。不要通过反复删除缓存、频繁请求Mojang来解决429。</p>
+<p>自定义资源包队标要拿<strong>实际有模型数据的物品</strong>进行选择和确认；只手动写原版载体名无法替代模型数据。检查玩家资源包加载状态、模型键/CustomModelData与CraftEngine版本，切换资源包后重新预览确认。队标仅保留展示所需元数据，不把原武器附魔属性等多余提示当作团队Lore展示。</p>
+<h2>9. 自动升级与自定义保护</h2>
+<p>缺少配置会自动补齐；配置写回前保留备份。部分旧默认文案、规则会精确迁移；普通菜单资源版本提升时可能备份后整页替换，不能一概认为所有自定义都不会变化。</p>
+<p>0.13.55对“团队比赛”“团队任务分类”只定向替换已知旧Lore，保留布局、自定义名称及说明，不通过整页资源版本升级覆盖。发现升级后布局变了，先看<code>upgrade-backups/</code>，比对后合并，不能直接把旧整份配置覆盖回来而丢失新动作。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-7" aria-label="运维与常见问题"><h1>运维与常见问题</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<h2>1. 更新与重载</h2>
+<h3>更新JAR</h3>
+<p>推荐停服更新：结束活动→正常停止服务器→备份→替换JAR且只留一份→启动→看数据库/菜单/依赖日志→测试。</p>
+<p>必须用第三方热卸载工具时，先：</p>
+<pre><code class="language-text">/cloudteam admin prepareupdate
+</code></pre>
+<p>等待准备完成提示，再进行计划内卸载换包。该命令会停止新业务并等恢复流程，不是普通“刷新一下菜单”。完全卸载的空档没有CloudTeam监听器，插件无法继续拦截遗留菜单或第三方操作，所以停服更新仍更稳妥。</p>
+<h3>普通配置重载</h3>
+<pre><code class="language-text">/cloudteam reload
+</code></pre>
+<p>重载会终止当前在线职业任务，已完成的每日档位仍保留；当前活动比赛会走取消、玩家恢复和地图处理，不从旧实例继续比赛。不要把它作为比赛中的调参热生效按钮。</p>
+<p>数据库连接信息、JAR和依赖更换使用重启。只改文件但没重载、修改了另一份备份文件，或服务器实际运行旧JAR，都不会得到预期效果。</p>
+<h2>2. 备份内容</h2>
+<p>至少备份：</p>
+<ul>
+<li><code>plugins/CloudTeam/</code>完整目录，包含全部配置、消息、菜单、皮肤和<code>competition/</code>。</li>
+<li>SQLite数据库，或MySQL一致性备份。</li>
+<li>比赛所在世界；小圈快照只恢复所选范围，不能替代世界备份。</li>
+<li>经济插件数据，用于核查扣款/退款/奖励。</li>
+</ul>
+<p>最简单可靠的方式是在正常停服后复制。运行时SQLite可能涉及WAL等关联文件，不能只随手复制一个正在变化的<code>.db</code>就宣称拿到一致备份；使用数据库支持的备份方式，或停服后完整复制。</p>
+<h2>3. 玩家恢复与异常处理</h2>
+<p><code>competition/players/</code>保存进场前的背包、位置、飞行和其他恢复状态。退出或异常重启后可能需要玩家重登以完成在线恢复。未核查前不要删这些文件，也不要手工把比赛背包和原背包同时发给玩家，避免恢复后重复获得物品。</p>
+<p>出现“硬控”、残留观战、飞行打不开时：</p>
+<ol>
+<li>先记录准确时间、玩家名/UUID、当前动作、版本及完整前后日志。</li>
+<li>看是否仍有有效报名/准备/复活流程，复活点默认锁定3秒属于设计。</li>
+<li>看控制台是否出现恢复/传送失败、异步线程错误、数据库错误或插件重复加载。</li>
+<li>留存玩家恢复文件和经济记录；不要先清数据库试运气。</li>
+<li>在无活动、数据已保存情况下正常重启，让当前版本走恢复流程；仍异常再带日志排查。</li>
+</ol>
+<p>本文没有杜撰一个“强制解冻/清背包/补物”的管理员命令。<code>arena reset</code>只重置地图，不等于强制修复所有玩家状态。</p>
+<h2>4. 比赛无法报名</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>提示/现象</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据服务未就绪</td>
+<td>等数据库初始化；看依赖下载或连接错误</td>
+</tr>
+<tr>
+<td>需要PacketEvents</td>
+<td>装好2.14.0并重启；下载完不等于已加载</td>
+</tr>
+<tr>
+<td>至少需要3个完整阵营</td>
+<td>每队床、统一spawn、shop、upgrades、基础资源点，以及全场diamond/emerald</td>
+</tr>
+<tr>
+<td>场地配置不完整</td>
+<td>检查世界、圈内、高于虚空线、床是否完整以及坐标文件是否保存成功</td>
+</tr>
+<tr>
+<td>赛场忙/暂不可用</td>
+<td>看当前报名、比赛、重置、冷却和维护状态；等重置成功</td>
+</tr>
+<tr>
+<td>冷却过了仍未开放</td>
+<td>地图重置未完/失败、场地锁或管理员未保存选点；冷却到期不代表强制开放</td>
+</tr>
+<tr>
+<td>管理选点后别人无法报名</td>
+<td>完成save，或选点管理员执行<code>arena cancel</code>清除未完成选区</td>
+</tr>
+<tr>
+<td>默认无限制却提示次数上限</td>
+<td>确认运行0.13.55、当前生效文件两项为0；<code>rule-version: 1</code>后手动正数不会再被覆盖</td>
+</tr>
+<tr>
+<td>玩家不在团队</td>
+<td>必须先加入真实团队，管理员权限不直接替代团队报名身份</td>
+</tr>
+</tbody></table></div>
+<p>只有两个团队就不开始是当前默认设计，不能把<code>minimum-teams</code>改2来采用旧文档；加载范围为至少3。</p>
+<h2>5. 圈地和重置问题</h2>
+<h3>观战点在小圈上方不能保存？</h3>
+<p>观战点无需在小圈里，但必须在大圈三维范围内、高于虚空线；把大圈顶面包含观战高度。六个必需点需要同一个世界，由同一管理员完成未保存选点。</p>
+<h3>体积超限</h3>
+<p>算小圈含空气的三维体积，两端都算。当前最大5000000方块，另有限制分片数；不是将大圈虚空全部备份。优先缩小无用XZ范围或高度，不能无限抬上限。</p>
+<h3>改了地图，一重置又回旧样</h3>
+<p>编辑地图后要<code>arena edit off</code>重新捕获快照并等成功提示。重划圈地则重新选必要点并save。床、木桶如果是在快照后新放，重置可能直接还原成空气。</p>
+<h3>重置很慢</h3>
+<p>小圈面积、高度、方块实体数量和磁盘/区块加载都会影响耗时。冷却只是“不得早于这个时间开放”，不是重置超时强行完成；延长冷却能调整等待策略，不能修复真实的重置失败。失败时保留场地关闭，先查看错误原因。</p>
+<h3>谁能进圈</h3>
+<p>未参赛普通玩家不能进入大圈XZ投影，管理员可以；准备/比赛按报名流程放行。不要把公共主城放在此区域，也别让服务器默认出生点落在其中。管理员能进不代表能在非编辑模式任意改图，也不绕过死亡回传禁令。</p>
+<h2>6. 战斗问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>说明/检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>床拆不掉</td>
+<td>拆的是敌方已登记床？已进入正式比赛？自己处复活保护？床头床尾是否属于同一张床？</td>
+</tr>
+<tr>
+<td>地图方块挖不动</td>
+<td>原地图不可破坏属于设计，仅本局搭建和合法敌床走可破坏流程</td>
+</tr>
+<tr>
+<td>买钻石甲却仍皮革胸甲</td>
+<td>永久甲只换裤鞋；头盔和胸甲保留阵营皮革队服</td>
+</tr>
+<tr>
+<td>高级护甲买不了</td>
+<td>检查armor-weight是否锁链1、铁2、钻石3，是否同级/降级，是否有足够本局签名资源</td>
+</tr>
+<tr>
+<td>不能用别的村民</td>
+<td>只允许比赛登记商店；现在允许所有阵营比赛商店，不允许外部交易村民</td>
+</tr>
+<tr>
+<td>死亡没有资源掉落</td>
+<td>设计为不掉落，复活清背包；击杀者另获配置奖励，不是自动拿到全部死者资源</td>
+</tr>
+<tr>
+<td>虚空没算玩家击杀</td>
+<td>核查有效敌方攻击是否在15秒内、攻击者/目标是否仍满足本局条件</td>
+</tr>
+<tr>
+<td>救援平台没生效</td>
+<td>必须在下降、虚空线以上且小圈合法位置，失败不消耗；已过线不能救</td>
+</tr>
+<tr>
+<td>开局没有退出床</td>
+<td>正式开局移除准备退出床属于设计；淘汰观战另有退出物品</td>
+</tr>
+<tr>
+<td>观战还能被别人看见/打人</td>
+<td>检查是否真正处于本局观战、外部插件是否重写隐身或状态，留存复现日志</td>
+</tr>
+<tr>
+<td>比赛结束不能坐下</td>
+<td>核查是否还有旧插件实例或其他GSit限制，不应通过把所有玩家发OP解决</td>
+</tr>
+</tbody></table></div>
+<h2>7. 飞行与返回</h2>
+<p>正常比赛结束庆祝后统一返回参赛前的位置，恢复原背包和状态。0.13.56已删除赛后自动主城传送及失败提示；旧<code>finish-return.command</code>会备份后移除，不需要配置PlayerWarp地标。</p>
+<p>准备/对战会关飞行，观战单独允许飞行；恢复离开大圈后按<code>finish-return.enable-flight</code>处理。SweetFlight的Residence禁飞区域等仍可能覆盖开启结果，检查返回点是否也处于禁飞区。不要在比赛尚未结束或恢复未完成时反复执行<code>/sf on</code>作为诊断依据。</p>
+<h2>8. 菜单、语言和皮肤</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>检查路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>队员打不开比赛页</td>
+<td>确认JAR为0.13.55，不是旧版仅改了YML；队员确实已入队</td>
+</tr>
+<tr>
+<td>还是队长邀请旧说明</td>
+<td>本版会精确迁移旧默认Lore；自定义过的句子需要自己更新</td>
+</tr>
+<tr>
+<td>按钮重叠或消失</td>
+<td>size/slot边界、重复槽位、动态slots与静态按钮冲突</td>
+</tr>
+<tr>
+<td>返回跳错页</td>
+<td>保留原BACK动作和父级流程，不随意改成某个固定菜单动作</td>
+</tr>
+<tr>
+<td>点击无效</td>
+<td>action拼写、队长/成员身份、页面会话是否过期、后台是否恢复/更新准备中</td>
+</tr>
+<tr>
+<td>物品被取出</td>
+<td>保存复现操作（Shift/数字键/拖拽/热卸载时机）；使用更新准备和停服流程，勿删除监听空档问题的证据</td>
+</tr>
+<tr>
+<td>消息显示<code>{变量}</code></td>
+<td>使用该消息原有变量名，检查手动加的变量是否有实际提供</td>
+</tr>
+<tr>
+<td>改了GUI的◆但聊天仍有</td>
+<td>GUI和messages.yml不同；服主去除语言装饰的要求不等于清掉GUI分组Lore</td>
+</tr>
+<tr>
+<td>离线头像默认Steve/Alex</td>
+<td>创建者是否曾提供有效CloudSkin profile？缓存是否存在？玩家资源包是否影响显示？</td>
+</tr>
+<tr>
+<td>429</td>
+<td>减少同名正版回退查询，CloudSkin保持lookup-by-name=false；不要只隐藏日志而忽略限流来源</td>
+</tr>
+<tr>
+<td>资源包队标变原版载体</td>
+<td>确认客户端包、实际物品模型数据、CraftEngine适配；不是只改material</td>
+</tr>
+</tbody></table></div>
+<h2>9. 等级与签到</h2>
+<p>提高团队升级门槛后，团队会按累计成长重新换算，不应期待继续保留旧等级。管理查询可看到本级成长和累计成长；不要误把<code>admin setexp</code>当作累计总成长设置。</p>
+<p>VIP加成按LP主组匹配；菜单显示名“会员玩家/永久会员”只是文字，并不会创建或改动LP权限组。若主组为default，即使继承vip也先检查LP主组解析结果。</p>
+<p>更换职业归零的是当前职业等级和经验，<strong>不清成员等级</strong>；真正离队才按离队规则清除成长。完成某档委托后需次日00:00才重做，其他档可继续，不能靠换职业重置。</p>
+<h2>10. 上线验收清单</h2>
+<pre><code class="language-text">□ 启动版本正确且只加载一份CloudTeam
+□ 数据库就绪、经济服务识别、PacketEvents启用
+□ 大厅空格不可加入、筛选退出恢复、翻页和返回正确
+□ 创建/加入先选职业，输入不进公屏，金币只扣一次
+□ 邀请3天、创建/加入冷却、招募排序、介绍限长有效
+□ 成员不能管理团队，但可以发起比赛和更换职业
+□ 签到状态、主组加成、团队累计成长与成员上限一致
+□ 委托进度/失败/下线/每日档位限制正确
+□ 三队才倒计时，退到不足三队重新等待
+□ 床、出生、商店、四种资源和限高/边界正确
+□ 队服锁定、护甲权重、资源签名与反重复交易正确
+□ 击杀/虚空归属、复活、床毁Title、观战退出正确
+□ 比赛20分钟、结算前三、10秒庆祝、主城/飞行/背包恢复
+□ 仅小圈重置，成功/冷却/失败提示与实际状态一致
+□ 更新后没有旧实例重新拉回比赛或限制普通玩家
+</code></pre>
+<p>这是一份部署服验收表，不表示本次写Wiki执行了这些实服测试。报告问题时附插件版本、核心版本、操作步骤、时间与完整错误日志；MySQL仍属于未验证范围。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-8" aria-label="变量与开发 API"><h1>变量与开发 API</h1>
+<p><a href="#chapter-0">返回目录</a></p>
+<h2>1. PlaceholderAPI</h2>
+<p>安装PlaceholderAPI后CloudTeam注册<code>cloudteam</code>内部扩展，不需要下载一个名为cloudteam的eCloud扩展。数据来自在线玩家缓存，刚上线/更新后的异步刷新可能有延迟；未知或未缓存值可能为空。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%cloudteam_team_name%</code></td>
+<td>带颜色团队名，不附带方括号</td>
+</tr>
+<tr>
+<td><code>%cloudteam_team_name_plain%</code></td>
+<td>无颜色纯团队名</td>
+</tr>
+<tr>
+<td><code>%cloudteam_show_name%</code></td>
+<td>带配置前后缀的显示名，无团队时用default</td>
+</tr>
+<tr>
+<td><code>%cloudteam_team_name_bracketed%</code></td>
+<td>与show_name同类的带边框显示名</td>
+</tr>
+<tr>
+<td><code>%cloudteam_leader_name%</code></td>
+<td>队长名</td>
+</tr>
+<tr>
+<td><code>%cloudteam_member_count%</code></td>
+<td>当前成员数</td>
+</tr>
+<tr>
+<td><code>%cloudteam_member_limit%</code></td>
+<td>普通团队容量，不是比赛队内人数上限</td>
+</tr>
+<tr>
+<td><code>%cloudteam_team_level%</code></td>
+<td>团队等级</td>
+</tr>
+<tr>
+<td><code>%cloudteam_team_required%</code></td>
+<td>当前团队等级升下一级所需的完整门槛，满级0；不是剩余成长</td>
+</tr>
+<tr>
+<td><code>%cloudteam_team_total_experience%</code></td>
+<td>团队累计成长</td>
+</tr>
+<tr>
+<td><code>%cloudteam_member_level%</code></td>
+<td>个人成员等级</td>
+</tr>
+<tr>
+<td><code>%cloudteam_member_level_cap%</code></td>
+<td>当前团队允许的成员等级上限</td>
+</tr>
+<tr>
+<td><code>%cloudteam_health_bonus%</code></td>
+<td>团队额外生命，单位点</td>
+</tr>
+<tr>
+<td><code>%cloudteam_profession%</code></td>
+<td>当前职业英文ID</td>
+</tr>
+<tr>
+<td><code>%cloudteam_profession_name%</code></td>
+<td>当前职业中文名</td>
+</tr>
+<tr>
+<td><code>%cloudteam_profession_level%</code></td>
+<td>当前职业等级</td>
+</tr>
+<tr>
+<td><code>%cloudteam_profession_experience%</code></td>
+<td>当前存储的职业经验进度</td>
+</tr>
+<tr>
+<td><code>%cloudteam_lp_group%</code></td>
+<td>解析得到的LP主组名称</td>
+</tr>
+<tr>
+<td><code>%cloudteam_checkin_status%</code></td>
+<td>当前是“请前往团队签到页查看”的引导文本，不是实时已签到布尔值</td>
+</tr>
+</tbody></table></div>
+<p>实时签到状态以签到菜单的数据库查询为准，不要用<code>%cloudteam_checkin_status%</code>做发奖条件。</p>
+<p>主配置边框：</p>
+<pre><code class="language-yaml">placeholders:
+  default: &#39;&#39;
+  prefixBrackets: &#39;&amp;7[&amp;f&#39;
+  suffixBrackets: &#39;&amp;7]&#39;
+</code></pre>
+<p>没有团队默认不显示任何内容。希望不带边框时直接用<code>team_name</code>或<code>team_name_plain</code>，不要在调用插件里重复套一次方括号。</p>
+<p>玩家名后灰色职业名的配置思路：</p>
+<pre><code class="language-text">玩家名 &amp;7[%cloudteam_profession_name%]
+</code></pre>
+<p>“玩家名”要换成目标聊天/TAB/排行榜插件自己支持的玩家变量；CloudTeam不会为它创建通用的<code>%player%</code>变量。目标插件也需要支持PAPI解析和<code>&amp;</code>颜色。</p>
+<p>调试示例：</p>
+<pre><code class="language-text">/papi parse me %cloudteam_team_name_plain%
+/papi parse me %cloudteam_profession_name%
+/papi parse me %cloudteam_profession_level%
+</code></pre>
+<h2>2. 获取只读API</h2>
+<p>包名：<code>com.cloudxmc.cloudteam.api</code>。插件启用时通过Bukkit<code>ServicesManager</code>注册<code>CloudTeamApi</code>，查询返回<code>CompletableFuture</code>和不可变record快照。</p>
+<p>在你的插件<code>plugin.yml</code>声明：</p>
+<pre><code class="language-yaml">softdepend: [CloudTeam]
+</code></pre>
+<p>如果没有CloudTeam就无法提供你的插件功能，可使用<code>depend: [CloudTeam]</code>。编译时引用CloudTeam JAR/API，依赖设<code>provided</code>或<code>compileOnly</code>，不要把CloudTeam类复制、shade进自己的JAR，避免服务接口类身份不一致。</p>
+<pre><code class="language-java">import com.cloudxmc.cloudteam.api.CloudTeamApi;
+import org.bukkit.Bukkit;
+
+var registration = Bukkit.getServicesManager()
+        .getRegistration(CloudTeamApi.class);
+if (registration == null) {
+    getLogger().warning(&quot;CloudTeam尚未可用&quot;);
+    return;
+}
+CloudTeamApi api = registration.getProvider();
+</code></pre>
+<p>服务已注册仍可能处于数据库初始化中；调用失败通过Future异常返回。不要只凭“插件启用”假定所有查询都已完成。</p>
+<h2>3. 接口</h2>
+<pre><code class="language-java">CompletableFuture&lt;PlayerData&gt; getPlayerData(UUID playerUuid);
+CompletableFuture&lt;Optional&lt;ProfessionData&gt;&gt; getProfession(UUID playerUuid);
+CompletableFuture&lt;Optional&lt;TeamData&gt;&gt; getTeam(UUID playerUuid);
+</code></pre>
+<p>支持按UUID读取包括离线玩家的数据。没有职业/团队时对应Optional为空；不要向接口传null UUID。API目前只读，没有创建团队、加经验、扣款、发奖或改比赛状态的公开写接口。</p>
+<h3>数据结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>record</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PlayerData</code></td>
+<td>playerUuid、playerName、profession、team</td>
+</tr>
+<tr>
+<td><code>ProfessionData</code></td>
+<td>id、name、level、experience</td>
+</tr>
+<tr>
+<td><code>TeamData</code></td>
+<td>teamId、name、leaderUuid、leaderName、memberCount、memberLimit、level、totalExperience、recruiting</td>
+</tr>
+</tbody></table></div>
+<p><code>TeamData.name()</code>是团队存储的显示名，可能包含MiniMessage颜色；下游按目标格式转换，避免把标签直接印到只支持<code>&amp;</code>颜色的文本框。</p>
+<h2>4. Folia调用示例</h2>
+<p>本例放在你自己的插件类中，<code>this</code>是调用方JavaPlugin。在玩家所属线程先获取UUID，再异步查询；回调仅处理快照，写回玩家时使用其Entity调度器：</p>
+<pre><code class="language-java">UUID uuid = player.getUniqueId();
+api.getPlayerData(uuid).thenAccept(data -&gt; {
+    String profession = data.profession()
+            .map(p -&gt; p.name() + &quot; &quot; + p.level() + &quot;级&quot;)
+            .orElse(&quot;未选择职业&quot;);
+
+    player.getScheduler().runDelayed(this, task -&gt; {
+        if (!isEnabled() || !player.isOnline()) return;
+        player.sendMessage(Component.text(&quot;当前职业：&quot; + profession));
+    }, null, 1L);
+}).exceptionally(error -&gt; {
+    getLogger().warning(&quot;读取CloudTeam数据失败：&quot; + error.getMessage());
+    return null;
+});
+</code></pre>
+<p>需要导入<code>java.util.UUID</code>、<code>net.kyori.adventure.text.Component</code>，并将示例接入调用方的生命周期检查。若调用方同时支持非Folia服务器，把调度放进自己的统一包装器；这里展示的是Folia实体线程写回要点，不是完整可直接粘贴的插件工程。</p>
+<p>不要在Region/Entity回调中使用<code>future.get()</code>、<code>join()</code>等待数据库；Future回调中也不要直接读取背包、位置或其他Region实体。跨边界传递record、UUID和文本，访问活体回到归属上下文。</p>
+<h2>5. 重载与缓存</h2>
+<p>调用方不要长期保留卸载前的provider或无限累计离线玩家Future。监听依赖启停，失效时清理引用，需要时重新从ServicesManager获取。自身关闭后拒绝旧回调写回；缓存设置过期和最大容量。</p>
+<p>排行榜若要批量读取，应控制并发和刷新频率，合并相同UUID请求，不要每次渲染一行就重新查询数据库。API没有提供“查询所有团队”或“全职业排行”的公开接口，本页不虚构这些方法；PlayerTop应使用现有只读职业/团队快照或经过确认的专用集成。</p>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-9" aria-label="默认职业委托表"><h1>默认职业委托表</h1>
+<p><a href="#chapter-0">返回目录</a> · <a href="#chapter-2">玩家玩法</a></p>
+<p>适用CloudTeam 0.13.56。下表从当前内置<code>config/profession-tasks.yml</code>生成，实际服务器自定义值以自己的文件为准。每档每日完成一次、北京时间00:00重置，一次只能接受一个任务；退出游戏视为放弃，比赛每日无限制不影响本规则。</p>
+<p>目标按真实来源/材料/生物/附魔等级/维度匹配；表中材料与生物ID为Bukkit枚举，群系为命名空间ID。sources空表示不限来源，keys空表示不限制键，不是任意职业动作都可计数。详见各任务条件。</p>
+<h2>建筑师（architect）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>石筑基业</td>
+<td>放置 384 个石材建筑方块</td>
+<td>45分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>木作长廊</td>
+<td>放置 512 个木板方块</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>精装匠心</td>
+<td>放置 640 个砖、石英或玻璃装饰方块</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>石筑基业</strong>：来源 <code>place</code>；目标 <code>STONE</code>、<code>COBBLESTONE</code>、<code>STONE_BRICKS</code>、<code>MOSSY_STONE_BRICKS</code>、<code>DEEPSLATE_BRICKS</code>、<code>DEEPSLATE_TILES</code>、<code>POLISHED_ANDESITE</code>、<code>POLISHED_DIORITE</code>、<code>POLISHED_GRANITE</code>。</li>
+<li><strong>木作长廊</strong>：来源 <code>place</code>；目标 <code>OAK_PLANKS</code>、<code>SPRUCE_PLANKS</code>、<code>BIRCH_PLANKS</code>、<code>JUNGLE_PLANKS</code>、<code>ACACIA_PLANKS</code>、<code>DARK_OAK_PLANKS</code>、<code>MANGROVE_PLANKS</code>、<code>CHERRY_PLANKS</code>、<code>BAMBOO_PLANKS</code>、<code>PALE_OAK_PLANKS</code>、<code>CRIMSON_PLANKS</code>、<code>WARPED_PLANKS</code>。</li>
+<li><strong>精装匠心</strong>：来源 <code>place</code>；目标 <code>BRICKS</code>、<code>QUARTZ_BLOCK</code>、<code>SMOOTH_QUARTZ</code>、<code>QUARTZ_BRICKS</code>、<code>QUARTZ_PILLAR</code>、<code>GLASS</code>、<code>WHITE_STAINED_GLASS</code>、<code>ORANGE_STAINED_GLASS</code>、<code>MAGENTA_STAINED_GLASS</code>、<code>LIGHT_BLUE_STAINED_GLASS</code>、<code>YELLOW_STAINED_GLASS</code>、<code>LIME_STAINED_GLASS</code>、<code>PINK_STAINED_GLASS</code>、<code>GRAY_STAINED_GLASS</code>、<code>LIGHT_GRAY_STAINED_GLASS</code>、<code>CYAN_STAINED_GLASS</code>、<code>PURPLE_STAINED_GLASS</code>、<code>BLUE_STAINED_GLASS</code>、<code>BROWN_STAINED_GLASS</code>、<code>GREEN_STAINED_GLASS</code>、<code>RED_STAINED_GLASS</code>、<code>BLACK_STAINED_GLASS</code>。</li>
+</ul>
+<h2>钓鱼佬（fisher）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>河鲜满篓</td>
+<td>钓获 32 条鳕鱼或鲑鱼</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>奇鱼寻踪</td>
+<td>钓获 16 条河豚或热带鱼</td>
+<td>75分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>水底遗珍</td>
+<td>钓获 6 件宝藏类渔获</td>
+<td>120分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>河鲜满篓</strong>：来源 <code>fish</code>；目标 <code>COD</code>、<code>SALMON</code>。</li>
+<li><strong>奇鱼寻踪</strong>：来源 <code>fish</code>；目标 <code>PUFFERFISH</code>、<code>TROPICAL_FISH</code>。</li>
+<li><strong>水底遗珍</strong>：来源 <code>fish</code>；目标 <code>ENCHANTED_BOOK</code>、<code>NAME_TAG</code>、<code>SADDLE</code>、<code>BOW</code>、<code>FISHING_ROD</code>、<code>NAUTILUS_SHELL</code>。</li>
+</ul>
+<h2>采矿家（miner）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>矿灯初耀</td>
+<td>挖掘 96 块自然煤矿或铜矿</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>深岩冶金</td>
+<td>挖掘 128 块自然铁、金、红石或青金石矿</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>珍矿勘探</td>
+<td>挖掘 32 块自然钻石、绿宝石矿或远古残骸</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>矿灯初耀</strong>：来源 <code>mine</code>；目标 <code>COAL_ORE</code>、<code>DEEPSLATE_COAL_ORE</code>、<code>COPPER_ORE</code>、<code>DEEPSLATE_COPPER_ORE</code>。</li>
+<li><strong>深岩冶金</strong>：来源 <code>mine</code>；目标 <code>IRON_ORE</code>、<code>DEEPSLATE_IRON_ORE</code>、<code>GOLD_ORE</code>、<code>DEEPSLATE_GOLD_ORE</code>、<code>REDSTONE_ORE</code>、<code>DEEPSLATE_REDSTONE_ORE</code>、<code>LAPIS_ORE</code>、<code>DEEPSLATE_LAPIS_ORE</code>。</li>
+<li><strong>珍矿勘探</strong>：来源 <code>mine</code>；目标 <code>DIAMOND_ORE</code>、<code>DEEPSLATE_DIAMOND_ORE</code>、<code>EMERALD_ORE</code>、<code>DEEPSLATE_EMERALD_ORE</code>、<code>ANCIENT_DEBRIS</code>。</li>
+</ul>
+<h2>农场主（farmer）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>麦浪千重</td>
+<td>收获 256 株成熟小麦</td>
+<td>35分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>根茎丰收</td>
+<td>收获 384 株成熟胡萝卜或马铃薯</td>
+<td>50分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>田园百味</td>
+<td>收获 512 株成熟甜菜、可可或天然瓜果</td>
+<td>70分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>麦浪千重</strong>：来源 <code>harvest</code>；目标 <code>WHEAT</code>。</li>
+<li><strong>根茎丰收</strong>：来源 <code>harvest</code>；目标 <code>CARROTS</code>、<code>POTATOES</code>。</li>
+<li><strong>田园百味</strong>：来源 <code>harvest</code>；目标 <code>BEETROOTS</code>、<code>COCOA</code>、<code>MELON</code>、<code>PUMPKIN</code>。</li>
+</ul>
+<h2>狩猎者（hunter）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>清剿尸潮</td>
+<td>击败 64 只僵尸、尸壳或溺尸</td>
+<td>35分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>断箭巡夜</td>
+<td>击败 80 只骷髅、流浪者或沼骸</td>
+<td>50分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>险境镇守</td>
+<td>击败 48 只高危敌对生物</td>
+<td>75分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>清剿尸潮</strong>：来源 <code>kill</code>；目标 <code>ZOMBIE</code>、<code>HUSK</code>、<code>DROWNED</code>。</li>
+<li><strong>断箭巡夜</strong>：来源 <code>kill</code>；目标 <code>SKELETON</code>、<code>STRAY</code>、<code>BOGGED</code>。</li>
+<li><strong>险境镇守</strong>：来源 <code>kill</code>；目标 <code>WITCH</code>、<code>ENDERMAN</code>、<code>PILLAGER</code>、<code>VINDICATOR</code>、<code>RAVAGER</code>、<code>EVOKER</code>、<code>BLAZE</code>、<code>WITHER_SKELETON</code>、<code>PIGLIN_BRUTE</code>。</li>
+</ul>
+<h2>料理师（chef）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>田园备餐</td>
+<td>取出 128 份烤马铃薯、干海带或森罗研磨产物</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>鲜鱼上桌</td>
+<td>取出 192 份熟鳕鱼或熟鲑鱼</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>宴席主理</td>
+<td>取出 256 份熟肉或森罗锅具、烤架料理</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>田园备餐</strong>：来源 <code>furnace</code>、<code>millstone</code>；目标 <code>BAKED_POTATO</code>、<code>DRIED_KELP</code>、<code>MILLSTONE_PRODUCT</code>。</li>
+<li><strong>鲜鱼上桌</strong>：来源 <code>furnace</code>；目标 <code>COOKED_COD</code>、<code>COOKED_SALMON</code>。</li>
+<li><strong>宴席主理</strong>：来源 <code>furnace</code>、<code>pot</code>、<code>stockpot</code>、<code>shawarma</code>；目标 <code>COOKED_BEEF</code>、<code>COOKED_PORKCHOP</code>、<code>COOKED_CHICKEN</code>、<code>COOKED_MUTTON</code>、<code>COOKED_RABBIT</code>、<code>COOKERY_DISH</code>。</li>
+</ul>
+<h2>锻造师（blacksmith）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>铁器成列</td>
+<td>制作 16 次铁质工具或防具</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>钻石精工</td>
+<td>制作 12 次钻石工具或防具</td>
+<td>70分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>旧器焕新</td>
+<td>有效触发 32 次经验修补（间隔至少 2 秒）</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>铁器成列</strong>：来源 <code>craft</code>；目标 <code>IRON_SWORD</code>、<code>IRON_PICKAXE</code>、<code>IRON_AXE</code>、<code>IRON_SHOVEL</code>、<code>IRON_HOE</code>、<code>IRON_HELMET</code>、<code>IRON_CHESTPLATE</code>、<code>IRON_LEGGINGS</code>、<code>IRON_BOOTS</code>。</li>
+<li><strong>钻石精工</strong>：来源 <code>craft</code>；目标 <code>DIAMOND_SWORD</code>、<code>DIAMOND_PICKAXE</code>、<code>DIAMOND_AXE</code>、<code>DIAMOND_SHOVEL</code>、<code>DIAMOND_HOE</code>、<code>DIAMOND_HELMET</code>、<code>DIAMOND_CHESTPLATE</code>、<code>DIAMOND_LEGGINGS</code>、<code>DIAMOND_BOOTS</code>。</li>
+<li><strong>旧器焕新</strong>：来源 <code>mend</code>。</li>
+</ul>
+<h2>附魔师（enchanter）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>魔纹练习</td>
+<td>完成 12 次附魔台附魔</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>秘法淬炼</td>
+<td>完成 10 次要求至少 15 级的附魔</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>星辉铭刻</td>
+<td>完成 8 次要求 30 级的附魔</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>魔纹练习</strong>：来源 <code>enchant</code>；附魔选项要求等级至少1。</li>
+<li><strong>秘法淬炼</strong>：来源 <code>enchant</code>；附魔选项要求等级至少15。</li>
+<li><strong>星辉铭刻</strong>：来源 <code>enchant</code>；附魔选项要求等级至少30。</li>
+</ul>
+<h2>杂货商（merchant）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>物资换金</td>
+<td>完成 48 次获得绿宝石的村民交易</td>
+<td>40分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>集市备粮</td>
+<td>完成 64 次购买食物的村民交易</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>珍品采购</td>
+<td>完成 24 次购买钻石装备或附魔书的交易</td>
+<td>90分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>物资换金</strong>：来源 <code>trade</code>；目标 <code>EMERALD</code>。</li>
+<li><strong>集市备粮</strong>：来源 <code>trade</code>；目标 <code>BREAD</code>、<code>APPLE</code>、<code>COOKED_PORKCHOP</code>、<code>COOKED_CHICKEN</code>、<code>COOKIE</code>、<code>CAKE</code>、<code>GOLDEN_CARROT</code>、<code>PUMPKIN_PIE</code>、<code>RABBIT_STEW</code>、<code>SUSPICIOUS_STEW</code>。</li>
+<li><strong>珍品采购</strong>：来源 <code>trade</code>；目标 <code>DIAMOND_SWORD</code>、<code>DIAMOND_PICKAXE</code>、<code>DIAMOND_AXE</code>、<code>DIAMOND_SHOVEL</code>、<code>DIAMOND_HOE</code>、<code>DIAMOND_HELMET</code>、<code>DIAMOND_CHESTPLATE</code>、<code>DIAMOND_LEGGINGS</code>、<code>DIAMOND_BOOTS</code>、<code>ENCHANTED_BOOK</code>。</li>
+</ul>
+<h2>探险家（explorer）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>名称</th>
+<th>目标</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 · 日常委托</td>
+<td>踏遍乡野</td>
+<td>到访 5 种不同的主世界群系</td>
+<td>45分钟</td>
+</tr>
+<tr>
+<td>2 · 进阶委托</td>
+<td>下界勘路</td>
+<td>到访 4 种不同的下界群系</td>
+<td>60分钟</td>
+</tr>
+<tr>
+<td>3 · 挑战委托</td>
+<td>山海行记</td>
+<td>到访 12 种不同群系（维度不限）</td>
+<td>100分钟</td>
+</tr>
+</tbody></table></div>
+<p>匹配条件：</p>
+<ul>
+<li><strong>踏遍乡野</strong>：来源 <code>visit</code>；维度 <code>NORMAL</code>；目标键在本任务内去重，同一键只计一次。</li>
+<li><strong>下界勘路</strong>：来源 <code>visit</code>；维度 <code>NETHER</code>；目标键在本任务内去重，同一键只计一次。</li>
+<li><strong>山海行记</strong>：来源 <code>visit</code>；目标键在本任务内去重，同一键只计一次。</li>
+</ul>
+<h2>计数说明</h2>
+<ul>
+<li>place放置、mine采矿、harvest收获、fish钓鱼、kill击杀、enchant附魔、craft制作、mend修复、furnace原版出炉、trade村民交易、visit群系到访。pot/stockpot/shawarma/millstone/sickle属于厨房/镰刀相关来源，以实际事件和配置为准。</li>
+<li>制作、村民交易按有效操作计次，Shift批量操作计一次；原版烹饪按取出份数，森罗厨房按真实成功事件，不凭空推算第三方批量产量。</li>
+<li>探险委托在每次任务内去重，职业经验的永久首次发现另算，不能混为同一个去重集合。</li>
+<li>附魔30级要求指选项所需等级，不代表扣掉玩家30级。</li>
+<li>修改objective、target和rule应同步，改文案不会自动改真实判定。正在进行任务的目标数和时限取接受时快照；重载会结束当前在线任务。</li>
+<li>矿石/瓜果放置防刷使用有界内存追踪，不能视为跨重启或长期跨服的永久防刷数据库。</li>
+</ul>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article>
+<article id="chapter-10" aria-label="默认商店与强化表"><h1>默认商店与强化表</h1>
+<p><a href="#chapter-0">返回目录</a> · <a href="#chapter-5">比赛规则</a></p>
+<p>适用CloudTeam 0.13.56，直接读取内置YML生成。价格是每次购买的总价，不是单件单价；只接受本局标记的资源。服务器自定义后以实际菜单和交易为准。</p>
+<h2>搭桥与防守</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阵营羊毛</td>
+<td align="right">16</td>
+<td>4 铁锭</td>
+<td><code>wool</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>橡木木板</td>
+<td align="right">16</td>
+<td>4 金锭</td>
+<td><code>wood</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>末地石</td>
+<td align="right">12</td>
+<td>24 铁锭</td>
+<td><code>endstone</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>防爆玻璃</td>
+<td align="right">4</td>
+<td>12 铁锭</td>
+<td><code>glass</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>黑曜石</td>
+<td align="right">4</td>
+<td>4 绿宝石</td>
+<td><code>obsidian</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>梯子</td>
+<td align="right">16</td>
+<td>4 铁锭</td>
+<td><code>ladder</code></td>
+<td><code>ITEM</code></td>
+</tr>
+</tbody></table></div>
+<h2>近战武器</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>石剑</td>
+<td align="right">1</td>
+<td>10 铁锭</td>
+<td><code>stone-sword</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>铁剑</td>
+<td align="right">1</td>
+<td>7 金锭</td>
+<td><code>iron-sword</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>钻石剑</td>
+<td align="right">1</td>
+<td>4 绿宝石</td>
+<td><code>diamond-sword</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>击退棒</td>
+<td align="right">1</td>
+<td>5 金锭</td>
+<td><code>knockback-stick</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>重锤</td>
+<td align="right">1</td>
+<td>12 绿宝石</td>
+<td><code>mace</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>守卫盾牌</td>
+<td align="right">1</td>
+<td>8 金锭</td>
+<td><code>shield</code></td>
+<td><code>ITEM</code></td>
+</tr>
+</tbody></table></div>
+<h2>护甲装备</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>永久锁链护腿与靴子</td>
+<td align="right">1</td>
+<td>40 铁锭</td>
+<td><code>chainmail-armor</code></td>
+<td><code>ARMOR</code></td>
+</tr>
+<tr>
+<td>永久铁护腿与靴子</td>
+<td align="right">1</td>
+<td>12 金锭</td>
+<td><code>iron-armor</code></td>
+<td><code>ARMOR</code></td>
+</tr>
+<tr>
+<td>永久钻石护腿与靴子</td>
+<td align="right">1</td>
+<td>6 绿宝石</td>
+<td><code>diamond-armor</code></td>
+<td><code>ARMOR</code></td>
+</tr>
+</tbody></table></div>
+<h2>拆床工具</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>剪刀</td>
+<td align="right">1</td>
+<td>20 铁锭</td>
+<td><code>shears</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>木镐</td>
+<td align="right">1</td>
+<td>10 铁锭</td>
+<td><code>wood-pickaxe</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>铁镐</td>
+<td align="right">1</td>
+<td>3 金锭</td>
+<td><code>iron-pickaxe</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>钻石镐</td>
+<td align="right">1</td>
+<td>6 金锭</td>
+<td><code>diamond-pickaxe</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>木斧</td>
+<td align="right">1</td>
+<td>10 铁锭</td>
+<td><code>wood-axe</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>铁斧</td>
+<td align="right">1</td>
+<td>3 金锭</td>
+<td><code>iron-axe</code></td>
+<td><code>ITEM</code></td>
+</tr>
+</tbody></table></div>
+<h2>远程武器</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>弓</td>
+<td align="right">1</td>
+<td>12 金锭</td>
+<td><code>bow</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>力量弓</td>
+<td align="right">1</td>
+<td>24 金锭</td>
+<td><code>power-bow</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>箭矢</td>
+<td align="right">8</td>
+<td>2 金锭</td>
+<td><code>arrows</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>速装战弩</td>
+<td align="right">1</td>
+<td>20 金锭</td>
+<td><code>crossbow</code></td>
+<td><code>ITEM</code></td>
+</tr>
+</tbody></table></div>
+<h2>增益药水</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>迅捷药水</td>
+<td align="right">1</td>
+<td>1 绿宝石</td>
+<td><code>speed</code></td>
+<td><code>POTION</code></td>
+</tr>
+<tr>
+<td>跳跃药水</td>
+<td align="right">1</td>
+<td>1 绿宝石</td>
+<td><code>jump</code></td>
+<td><code>POTION</code></td>
+</tr>
+<tr>
+<td>隐身药水</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>invisibility</code></td>
+<td><code>POTION</code></td>
+</tr>
+<tr>
+<td>急救药水</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>healing</code></td>
+<td><code>POTION</code></td>
+</tr>
+<tr>
+<td>回春药水</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>regeneration</code></td>
+<td><code>POTION</code></td>
+</tr>
+<tr>
+<td>坚守药水</td>
+<td align="right">1</td>
+<td>3 绿宝石</td>
+<td><code>resistance</code></td>
+<td><code>POTION</code></td>
+</tr>
+</tbody></table></div>
+<h2>实用道具</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th align="right">数量</th>
+<th>费用</th>
+<th>ID</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>火焰弹</td>
+<td align="right">1</td>
+<td>40 铁锭</td>
+<td><code>fireball</code></td>
+<td><code>FIREBALL</code></td>
+</tr>
+<tr>
+<td>引燃炸药</td>
+<td align="right">1</td>
+<td>4 金锭</td>
+<td><code>tnt</code></td>
+<td><code>TNT</code></td>
+</tr>
+<tr>
+<td>末影珍珠</td>
+<td align="right">1</td>
+<td>4 绿宝石</td>
+<td><code>pearl</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>金苹果</td>
+<td align="right">1</td>
+<td>3 金锭</td>
+<td><code>golden-apple</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>雪球</td>
+<td align="right">8</td>
+<td>16 铁锭</td>
+<td><code>snowballs</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>缠身蛛网</td>
+<td align="right">2</td>
+<td>24 铁锭</td>
+<td><code>cobweb</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>风弹</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>wind-charge</code></td>
+<td><code>WIND_CHARGE</code></td>
+</tr>
+<tr>
+<td>搭桥蛋</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>bridge-egg</code></td>
+<td><code>BRIDGE_EGG</code></td>
+</tr>
+<tr>
+<td>救援平台</td>
+<td align="right">1</td>
+<td>3 绿宝石</td>
+<td><code>rescue-platform</code></td>
+<td><code>RESCUE_PLATFORM</code></td>
+</tr>
+<tr>
+<td>追踪罗盘</td>
+<td align="right">1</td>
+<td>2 绿宝石</td>
+<td><code>tracking-compass</code></td>
+<td><code>TRACKING_COMPASS</code></td>
+</tr>
+</tbody></table></div>
+<h2>团队强化</h2>
+<p>费用统一为钻石；costs每一项是该阶独立价格，例如保护买满四阶需2+4+8+16=30钻石。对本局本队生效，下一局清空。可在任意阵营强化商店购买自己的队伍强化。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>强化</th>
+<th>ID</th>
+<th>逐阶费用（钻石）</th>
+<th>默认说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>锋利附魔</td>
+<td><code>sharpness</code></td>
+<td>[4]</td>
+<td>全队剑类武器获得锋利Ⅰ</td>
+</tr>
+<tr>
+<td>护甲保护</td>
+<td><code>protection</code></td>
+<td>[2, 4, 8, 16]</td>
+<td>全队四件护甲获得保护Ⅰ～Ⅳ</td>
+</tr>
+<tr>
+<td>挖掘急迫</td>
+<td><code>haste</code></td>
+<td>[2, 4]</td>
+<td>全队获得急迫Ⅰ～Ⅱ</td>
+</tr>
+<tr>
+<td>资源熔炉</td>
+<td><code>forge</code></td>
+<td>[2, 4, 6, 8]</td>
+<td>提高基地铁锭与金锭产量；满阶额外生成绿宝石</td>
+</tr>
+<tr>
+<td>基地治疗</td>
+<td><code>heal_pool</code></td>
+<td>[1]</td>
+<td>队员在本队基地内获得生命恢复</td>
+</tr>
+<tr>
+<td>基地陷阱</td>
+<td><code>trap</code></td>
+<td>[1]</td>
+<td>敌人进入基地时触发失明与缓慢；触发消耗后，可再次购买</td>
+</tr>
+</tbody></table></div>
+<h2>装备与药水补充</h2>
+<ul>
+<li>永久锁链/铁/钻石甲只替换裤子和鞋子，权重1/2/3，头胸保留皮革队服；永久指本局死亡保留，不是跨比赛保存。</li>
+<li>普通武器、工具、药水和资源死亡清除；复活保留本局永久甲与团队强化。</li>
+<li>默认速度Ⅱ45秒、跳跃Ⅲ45秒、隐身30秒、瞬间治疗Ⅱ、生命恢复Ⅰ20秒、抗性提升Ⅰ10秒。</li>
+<li>药水等级配置从0开始；隐身药水不等于自动隐藏队服。</li>
+<li>火焰弹/风弹支持左右键；搭桥蛋、救援平台和追踪罗盘主手右键使用。战术参数位于config/比赛道具.yml。</li>
+<li>每分类最多10种，商品通过英文ID和action绑定功能；不要仅改显示名就以为会新增特殊技能。</li>
+<li>管理员木桶模板不属于本商品价目表，按独立固定/随机奖池配置。</li>
+</ul>
+<a class="to-top" href="#chapter-0">返回文档首页 ↑</a></article><footer>CloudTeam 0.13.56 · 默认值以当前配置为准 · 未经本次实服或 MySQL 测试</footer></main>
+<script>
+const search=document.getElementById('search');
+const articles=[...document.querySelectorAll('article')];
+const links=[...document.querySelectorAll('nav a')];
+const content=articles.map(a=>a.textContent.toLocaleLowerCase());
+function filter(){const query=search.value.trim().toLocaleLowerCase();let count=0;articles.forEach((a,i)=>{const show=!query||content[i].includes(query);a.hidden=!show;links[i].hidden=!show;if(show)count++});document.getElementById('result').textContent=query?'找到 '+count+' 个相关章节，使用浏览器 Ctrl+F 定位具体文字':'11 个章节 · 支持关键词筛选';document.getElementById('empty').hidden=count>0}
+search.addEventListener('input',filter);
+document.addEventListener('click',event=>{const a=event.target.closest('a[href^="#chapter-"]');if(!a)return;const target=document.querySelector(a.getAttribute('href'));if(target?.hidden){search.value='';filter()}links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===a.getAttribute('href')))});
+document.querySelectorAll('pre').forEach(pre=>{const button=document.createElement('button');button.className='copy';button.type='button';button.textContent='复制';button.setAttribute('aria-label','复制代码块');button.addEventListener('click',async()=>{const value=pre.querySelector('code').textContent;try{await navigator.clipboard.writeText(value);button.textContent='已复制'}catch{const range=document.createRange();range.selectNodeContents(pre.querySelector('code'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='已选中'}setTimeout(()=>button.textContent='复制',1800)});pre.prepend(button)});
+links[0].classList.add('active');
+</script></body></html>
