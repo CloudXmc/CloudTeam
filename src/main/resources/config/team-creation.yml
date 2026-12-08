@@ -1,0 +1,19 @@
+# 团队创建档位与付费规则
+team-creation:
+  economy-provider: Vault
+  require-capacity-selection: true
+  confirmation-timeout-seconds: 60
+  refund-on-create-failure: true
+  per-player-creation-lock: true
+  persist-payment-state: true
+
+  tiers:
+    '3':
+      member-limit: 3
+      cost: 1000
+    '4':
+      member-limit: 4
+      cost: 5000
+    '5':
+      member-limit: 5
+      cost: 10000
