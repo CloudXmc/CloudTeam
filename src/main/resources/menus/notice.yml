@@ -1,0 +1,71 @@
+# 团队公告查看与编辑
+menu-version: 1
+resource-version: 1
+title: '<gradient:#80DEEA:#B388FF><bold>团队公告</bold></gradient>'
+size: 45
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  summary:
+    slot: 4
+    material: LECTERN
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold>团队公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队信息 · 公告设置</dark_gray>'
+      - '<gray>当前团队</gray> <white><team_name></white>'
+      - '<gray>发布人</gray> <white><notice_author></white>'
+      - '<gray>更新时间</gray> <white><notice_updated_at></white>'
+      - '<gray>公告对所有团队成员可见</gray>'
+    custom-model-data: 0
+    action: NONE
+  notice:
+    slot: 20
+    material: PAINTING
+    isEnchant: false
+    name: '<gradient:#80DEEA:#B388FF><bold><team_name> 的公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队信息 · 当前公告</dark_gray>'
+      - '<gray>发布人</gray> <white><notice_author></white>'
+      - '<gray>更新时间</gray> <white><notice_updated_at></white>'
+      - ''
+      - '<white><team_notice></white>'
+    custom-model-data: 0
+    action: NONE
+  edit:
+    slot: 24
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#69F0AE:#40C4FF><bold>修改公告</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 队长操作 · 团队公告</dark_gray>'
+      - '<gray>点击后在聊天栏输入新公告</gray>'
+      - '<gray>最多 64 个可见字符</gray>'
+      - '<gray>输入 T 可取消本次操作</gray>'
+      - ''
+      - '<gradient:#69F0AE:#40C4FF>➥ 点击修改公告</gradient>'
+    custom-model-data: 0
+    action: INPUT_TEAM_NOTICE
+  back:
+    slot: 40
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore: ['<dark_gray>◆ 界面导航</dark_gray>', '<gray>返回团队主页</gray>', '', '<green>➥ 点击返回</green>']
+    custom-model-data: 0
+    action: BACK

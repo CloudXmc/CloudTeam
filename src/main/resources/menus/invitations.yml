@@ -1,0 +1,77 @@
+# 待处理的团队邀请
+menu-version: 1
+resource-version: 1
+title: '<gradient:#FFD180:#FF8A65><bold>团队邀请</bold></gradient>'
+size: 54
+# 菜单音效：格式为 音效名:音量:音调；留空时使用内置默认音效。
+sounds:
+  open: 'BLOCK_NOTE_BLOCK_PLING:0.55:1.35'
+  click: 'UI_BUTTON_CLICK:0.55:1.2'
+  success: 'ENTITY_EXPERIENCE_ORB_PICKUP:0.55:1.35'
+  error: 'BLOCK_ANVIL_LAND:0.35:1.55'
+  page: 'ITEM_BOOK_PAGE_TURN:0.7:1.2'
+  close: 'UI_BUTTON_CLICK:0.45:0.9'
+filler:
+  mode: BORDER
+  material: WHITE_STAINED_GLASS_PANE
+  isEnchant: false
+  name: '<yellow>✧ 闪闪发光的边框 ✧</yellow>'
+  lore:
+    - '<gray>嘿嘿嘿～</gray>'
+    - '<gray>戳我干嘛呀小坏蛋～</gray>'
+  custom-model-data: 0
+items:
+  intro:
+    slot: 4
+    material: WRITABLE_BOOK
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold>待处理邀请</bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队邀请 · 有效时间</dark_gray>'
+      - '<gray>收到的邀请将在 60 秒后失效</gray>'
+      - '<gray>没有职业时会先进入职业选择</gray>'
+      - '<gray>已经有团队时不能接受新邀请</gray>'
+    custom-model-data: 0
+    action: NONE
+  entry:
+    slots: [20, 21, 22, 23, 24, 29, 30, 31, 32, 33]
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<gradient:#FFD180:#FF8A65><bold><team_name></bold></gradient>'
+    lore:
+      - '<dark_gray>◆ 团队邀请 · 待处理</dark_gray>'
+      - '<gray>邀请人</gray> <white><inviter_name></white>'
+      - '<gray>成员数量</gray> <yellow><member_count>/<member_limit></yellow>'
+      - '<gray>队长</gray> <white><leader_name></white>'
+      - '<gray>剩余时间</gray> <yellow><expires_in> 秒</yellow>'
+      - ''
+      - '<green>➥ 左键接受邀请</green>'
+      - '<red>➥ 右键拒绝邀请</red>'
+    custom-model-data: 0
+    actions:
+      LEFT: ACCEPT_INVITATION
+      RIGHT: DECLINE_INVITATION
+  previous:
+    slot: 47
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>上一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<previous_page_hint>']
+    custom-model-data: 0
+    action: PREVIOUS_PAGE
+  next:
+    slot: 51
+    material: ARROW
+    isEnchant: false
+    name: '<aqua><bold>下一页</bold></aqua>'
+    lore: ['<gray>当前页</gray> <white><page>/<pages></white>', '', '<next_page_hint>']
+    custom-model-data: 0
+    action: NEXT_PAGE
+  back:
+    slot: 49
+    material: PLAYER_HEAD
+    isEnchant: false
+    name: '<green><bold>返回</bold></green>'
+    lore: ['<dark_gray>◆ 界面导航</dark_gray>', '<gray>返回团队系统主菜单</gray>', '', '<green>➥ 点击返回</green>']
+    custom-model-data: 0
+    action: BACK
